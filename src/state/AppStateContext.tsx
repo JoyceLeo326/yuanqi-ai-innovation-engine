@@ -7,9 +7,24 @@ type AppStateContextValue = AppState & {
   selectCandidate: (candidateId: string) => void
   generateLightMarketingPrototype: () => void
   confirmLightMarketingPrototype: () => void
+  runAiJuryReview: () => void
+  launchFirstRoundQuickTest: () => void
+  confirmProjectApproval: () => void
 }
 
 const AppStateContext = createContext<AppStateContextValue | null>(null)
+
+function advanceWorkflow(state: AppState, currentStage: AppState['workflow']['currentStage']) {
+  const activeIndex = state.workflow.stages.findIndex((stage) => stage.id === currentStage)
+
+  return {
+    currentStage,
+    stages: state.workflow.stages.map((stage, index) => ({
+      ...stage,
+      status: index < activeIndex ? ('completed' as const) : index === activeIndex ? ('active' as const) : ('pending' as const),
+    })),
+  }
+}
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(createInitialAppState)
@@ -29,6 +44,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           current.lightMarketingPrototype.candidateId === candidateId
             ? current.lightMarketingPrototype
             : { candidateId: null, status: 'draft' },
+        juryReview: { candidateId: null, status: 'not-run' },
+        firstRoundQuickTest: { candidateId: null, sampleSize: 0, status: 'not-started' },
+        projectApproval: { candidateId: null, status: 'pending' },
+        massProductionUnlocked: false,
       }
     })
   }, [])
@@ -39,6 +58,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         candidateId: current.selectedCandidateId,
         status: 'generated',
       },
+      juryReview: { candidateId: null, status: 'not-run' },
+      firstRoundQuickTest: { candidateId: null, sampleSize: 0, status: 'not-started' },
+      projectApproval: { candidateId: null, status: 'pending' },
+      massProductionUnlocked: false,
     }))
   }, [])
   const confirmLightMarketingPrototype = useCallback(() => {
@@ -56,6 +79,57 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           candidateId: current.selectedCandidateId,
           status: 'confirmed',
         },
+        workflow: advanceWorkflow(current, 'first-validation'),
+      }
+    })
+  }, [])
+  const runAiJuryReview = useCallback(() => {
+    setState((current) => {
+      if (
+        current.lightMarketingPrototype.candidateId !== current.selectedCandidateId ||
+        current.lightMarketingPrototype.status !== 'confirmed'
+      ) {
+        return current
+      }
+
+      return {
+        ...current,
+        juryReview: { candidateId: current.selectedCandidateId, status: 'completed' },
+        workflow: advanceWorkflow(current, 'first-validation'),
+      }
+    })
+  }, [])
+  const launchFirstRoundQuickTest = useCallback(() => {
+    setState((current) => {
+      if (current.juryReview.candidateId !== current.selectedCandidateId || current.juryReview.status !== 'completed') {
+        return current
+      }
+
+      return {
+        ...current,
+        firstRoundQuickTest: {
+          candidateId: current.selectedCandidateId,
+          sampleSize: 48,
+          status: 'completed',
+        },
+        workflow: advanceWorkflow(current, 'first-validation'),
+      }
+    })
+  }, [])
+  const confirmProjectApproval = useCallback(() => {
+    setState((current) => {
+      if (
+        current.firstRoundQuickTest.candidateId !== current.selectedCandidateId ||
+        current.firstRoundQuickTest.status !== 'completed'
+      ) {
+        return current
+      }
+
+      return {
+        ...current,
+        projectApproval: { candidateId: current.selectedCandidateId, status: 'approved' },
+        massProductionUnlocked: true,
+        workflow: advanceWorkflow(current, 'mass-marketing'),
       }
     })
   }, [])
@@ -66,8 +140,20 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       selectCandidate,
       generateLightMarketingPrototype,
       confirmLightMarketingPrototype,
+      runAiJuryReview,
+      launchFirstRoundQuickTest,
+      confirmProjectApproval,
     }),
-    [confirmLightMarketingPrototype, generateLightMarketingPrototype, selectCandidate, selectTrend, state],
+    [
+      confirmLightMarketingPrototype,
+      confirmProjectApproval,
+      generateLightMarketingPrototype,
+      launchFirstRoundQuickTest,
+      runAiJuryReview,
+      selectCandidate,
+      selectTrend,
+      state,
+    ],
   )
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>

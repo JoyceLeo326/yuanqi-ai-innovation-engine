@@ -11,6 +11,22 @@ export type LightMarketingPrototypeState = {
   status: LightMarketingPrototypeStatus
 }
 
+export type JuryReviewState = {
+  candidateId: string | null
+  status: 'not-run' | 'completed'
+}
+
+export type FirstRoundQuickTestState = {
+  candidateId: string | null
+  sampleSize: number
+  status: 'not-started' | 'completed'
+}
+
+export type ProjectApprovalState = {
+  candidateId: string | null
+  status: 'pending' | 'approved'
+}
+
 export type WorkflowStageId =
   | 'trend-discovery'
   | 'product-concept'
@@ -41,6 +57,10 @@ export type AppState = {
   selectedCandidateId: string
   selectedTrendId: string
   lightMarketingPrototype: LightMarketingPrototypeState
+  juryReview: JuryReviewState
+  firstRoundQuickTest: FirstRoundQuickTestState
+  projectApproval: ProjectApprovalState
+  massProductionUnlocked: boolean
   workflow: WorkflowState
 }
 
@@ -80,6 +100,20 @@ export function createInitialAppState(): AppState {
       candidateId: null,
       status: 'draft',
     },
+    juryReview: {
+      candidateId: null,
+      status: 'not-run',
+    },
+    firstRoundQuickTest: {
+      candidateId: null,
+      sampleSize: 0,
+      status: 'not-started',
+    },
+    projectApproval: {
+      candidateId: null,
+      status: 'pending',
+    },
+    massProductionUnlocked: false,
     workflow: {
       currentStage: 'trend-discovery',
       stages: workflowStages.map((stage, index) => ({

@@ -18,6 +18,10 @@ describe('createInitialAppState', () => {
       candidateId: null,
       status: 'draft',
     })
+    expect(state.juryReview).toEqual({ candidateId: null, status: 'not-run' })
+    expect(state.firstRoundQuickTest).toEqual({ candidateId: null, sampleSize: 0, status: 'not-started' })
+    expect(state.projectApproval).toEqual({ candidateId: null, status: 'pending' })
+    expect(state.massProductionUnlocked).toBe(false)
   })
 
   it('starts a complete workflow at trend discovery', () => {

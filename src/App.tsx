@@ -1,8 +1,10 @@
 import { useState } from 'react'
 
 import { ProductConcept } from './features/concepts/ProductConcept'
+import { AiJury } from './features/jury/AiJury'
 import { MarketingWorkshop } from './features/marketing/MarketingWorkshop'
 import { TrendInsights } from './features/trends/TrendInsights'
+import { FirstRoundValidation } from './features/validation/FirstRoundValidation'
 import { getWorkspace, workspaces, type WorkspaceId } from './navigation/workspaces'
 import { AppStateProvider, useAppState } from './state/AppStateContext'
 import './styles.css'
@@ -79,6 +81,10 @@ function AppShell() {
             <ProductConcept />
           ) : active.id === 'marketing' ? (
             <MarketingWorkshop />
+          ) : active.id === 'jury' ? (
+            <AiJury />
+          ) : active.id === 'validation' ? (
+            <FirstRoundValidation />
           ) : (
             <section className="panel workspace-placeholder">
               <p className="eyebrow">MODULE READY</p>
