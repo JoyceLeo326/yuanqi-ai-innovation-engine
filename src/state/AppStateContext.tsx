@@ -1,13 +1,21 @@
-import { createContext, type ReactNode, useContext, useMemo } from 'react'
+import { createContext, type ReactNode, useCallback, useContext, useMemo, useState } from 'react'
 
 import { createInitialAppState, type AppState } from './app-state'
 
-const AppStateContext = createContext<AppState | null>(null)
+type AppStateContextValue = AppState & {
+  selectTrend: (trendId: string) => void
+}
+
+const AppStateContext = createContext<AppStateContextValue | null>(null)
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
-  const state = useMemo(createInitialAppState, [])
+  const [state, setState] = useState(createInitialAppState)
+  const selectTrend = useCallback((trendId: string) => {
+    setState((current) => ({ ...current, selectedTrendId: trendId }))
+  }, [])
+  const value = useMemo(() => ({ ...state, selectTrend }), [selectTrend, state])
 
-  return <AppStateContext.Provider value={state}>{children}</AppStateContext.Provider>
+  return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>
 }
 
 export function useAppState() {

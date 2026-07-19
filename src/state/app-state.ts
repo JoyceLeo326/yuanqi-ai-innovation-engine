@@ -37,6 +37,7 @@ export type AppState = {
   dataProvenance: DataProvenance
   candidates: CandidateProduct[]
   selectedCandidateId: string
+  selectedTrendId: string
   workflow: WorkflowState
 }
 
@@ -84,6 +85,7 @@ export function createInitialAppState(): AppState {
     dataProvenance: 'demo',
     candidates: candidates.map((candidate) => ({ ...candidate })),
     selectedCandidateId: candidates[0].id,
+    selectedTrendId: 'trend-tea-fizz',
     workflow: {
       currentStage: 'trend-discovery',
       stages: workflowStages.map((stage, index) => ({

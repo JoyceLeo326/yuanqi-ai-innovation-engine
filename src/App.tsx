@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { TrendInsights } from './features/trends/TrendInsights'
 import { getWorkspace, workspaces, type WorkspaceId } from './navigation/workspaces'
 import { AppStateProvider, useAppState } from './state/AppStateContext'
 import './styles.css'
@@ -70,6 +71,8 @@ function AppShell() {
                 ))}
               </ol>
             </section>
+          ) : active.id === 'trends' ? (
+            <TrendInsights />
           ) : (
             <section className="panel workspace-placeholder">
               <p className="eyebrow">MODULE READY</p>
