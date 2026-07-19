@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest'
+
+import { createInitialAppState } from './app-state'
+
+describe('createInitialAppState', () => {
+  it('creates three coherent demo candidates and selects the first one', () => {
+    const state = createInitialAppState()
+
+    expect(state.dataProvenance).toBe('demo')
+    expect(state.candidates).toHaveLength(3)
+    expect(state.candidates.map((candidate) => candidate.id)).toEqual([
+      'candidate-citrus-fizz',
+      'candidate-herbal-tea',
+      'candidate-electrolyte-water',
+    ])
+    expect(state.selectedCandidateId).toBe(state.candidates[0].id)
+  })
+
+  it('starts a complete workflow at trend discovery', () => {
+    const state = createInitialAppState()
+
+    expect(state.workflow.currentStage).toBe('trend-discovery')
+    expect(state.workflow.stages.map((stage) => stage.id)).toEqual([
+      'trend-discovery',
+      'product-concept',
+      'light-marketing',
+      'first-validation',
+      'project-approval',
+      'mass-marketing',
+      'second-validation',
+      'feedback-loop',
+      'feishu-collaboration',
+    ])
+    expect(state.workflow.stages[0].status).toBe('active')
+    expect(state.workflow.stages.slice(1).every((stage) => stage.status === 'pending')).toBe(true)
+  })
+})

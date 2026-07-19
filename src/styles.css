@@ -1,0 +1,251 @@
+:root {
+  color: #e9f4ef;
+  background: #07120f;
+  font-family:
+    Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 75% 0%, rgb(40 145 104 / 18%), transparent 32rem),
+    #07120f;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  padding: 14px 28px;
+  border-bottom: 1px solid #1c332b;
+  background: rgb(7 18 15 / 82%);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #65d6a2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.brand {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.data-badge,
+.candidate-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid #2d5e4d;
+  border-radius: 999px;
+  color: #b9d6ca;
+  background: #0e201a;
+  font-size: 12px;
+}
+
+.data-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #65d6a2;
+  box-shadow: 0 0 12px #65d6a2;
+}
+
+.workspace-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: calc(100vh - 76px);
+}
+
+.sidebar {
+  padding: 24px 16px;
+  border-right: 1px solid #1c332b;
+  background: rgb(5 15 12 / 60%);
+}
+
+.nav-label {
+  margin: 0 12px 12px;
+  color: #6f8a7f;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.nav-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  margin: 3px 0;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #9db3aa;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item:hover,
+.nav-item[aria-current="page"] {
+  border-color: #275441;
+  color: #effff8;
+  background: #11291f;
+}
+
+.nav-index {
+  color: #4e7968;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+}
+
+.workspace {
+  padding: 32px;
+}
+
+.workspace-heading,
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(26px, 3vw, 40px);
+}
+
+h2 {
+  font-size: 20px;
+}
+
+.panel {
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid #203c32;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgb(18 41 32 / 92%), rgb(9 24 19 / 92%));
+  box-shadow: 0 22px 70px rgb(0 0 0 / 22%);
+}
+
+.panel-heading > span,
+.workspace-placeholder > p:last-child {
+  color: #89a79a;
+  font-size: 13px;
+}
+
+.workflow-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workflow-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 11px 13px;
+  border: 1px solid #254237;
+  border-radius: 9px;
+  color: #8fa99e;
+  background: #0a1b15;
+  font-size: 13px;
+}
+
+.workflow-list li span {
+  color: #527264;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+}
+
+.workflow-list li.active {
+  border-color: #43b985;
+  color: #f1fff8;
+  background: #123a2b;
+}
+
+.workspace-placeholder {
+  min-height: 240px;
+}
+
+.workspace-placeholder h2 {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    padding: 14px 18px;
+  }
+
+  .workspace-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    overflow-x: auto;
+    padding: 10px 14px;
+    border-right: 0;
+    border-bottom: 1px solid #1c332b;
+  }
+
+  .sidebar nav {
+    display: flex;
+    width: max-content;
+    gap: 4px;
+  }
+
+  .nav-label,
+  .nav-index {
+    display: none;
+  }
+
+  .nav-item {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .workspace {
+    padding: 24px 18px;
+  }
+
+  .workspace-heading,
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workflow-list {
+    grid-template-columns: 1fr;
+  }
+}
