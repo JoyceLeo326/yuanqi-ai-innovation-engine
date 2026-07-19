@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+import { ProductConcept } from './features/concepts/ProductConcept'
+import { MarketingWorkshop } from './features/marketing/MarketingWorkshop'
 import { TrendInsights } from './features/trends/TrendInsights'
 import { getWorkspace, workspaces, type WorkspaceId } from './navigation/workspaces'
 import { AppStateProvider, useAppState } from './state/AppStateContext'
@@ -73,6 +75,10 @@ function AppShell() {
             </section>
           ) : active.id === 'trends' ? (
             <TrendInsights />
+          ) : active.id === 'concepts' ? (
+            <ProductConcept />
+          ) : active.id === 'marketing' ? (
+            <MarketingWorkshop />
           ) : (
             <section className="panel workspace-placeholder">
               <p className="eyebrow">MODULE READY</p>

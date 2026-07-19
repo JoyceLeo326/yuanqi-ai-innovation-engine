@@ -1,12 +1,14 @@
+import { demoCandidates, type CandidateProduct } from '../features/concepts/demo-candidates'
+
 export type DataProvenance = 'demo' | 'ai-simulation' | 'human-validation'
 
-export type CandidateProduct = {
-  id: string
-  name: string
-  audience: string
-  scenario: string
-  flavor: string
-  valueProposition: string
+export type { CandidateProduct }
+
+export type LightMarketingPrototypeStatus = 'draft' | 'generated' | 'confirmed'
+
+export type LightMarketingPrototypeState = {
+  candidateId: string | null
+  status: LightMarketingPrototypeStatus
 }
 
 export type WorkflowStageId =
@@ -38,35 +40,9 @@ export type AppState = {
   candidates: CandidateProduct[]
   selectedCandidateId: string
   selectedTrendId: string
+  lightMarketingPrototype: LightMarketingPrototypeState
   workflow: WorkflowState
 }
-
-const candidates: CandidateProduct[] = [
-  {
-    id: 'candidate-citrus-fizz',
-    name: '青柚气泡茶',
-    audience: '轻负担饮品用户',
-    scenario: '午后提神',
-    flavor: '青柚与茉莉茶',
-    valueProposition: '清爽茶感与细腻气泡兼得',
-  },
-  {
-    id: 'candidate-herbal-tea',
-    name: '晚安草本水',
-    audience: '高压办公人群',
-    scenario: '晚间放松',
-    flavor: '洋甘菊与白桃',
-    valueProposition: '无负担的夜间放松仪式',
-  },
-  {
-    id: 'candidate-electrolyte-water',
-    name: '山野电解质水',
-    audience: '轻运动用户',
-    scenario: '通勤与轻运动补水',
-    flavor: '海盐与青提',
-    valueProposition: '日常场景也好喝的电解质补给',
-  },
-]
 
 const workflowStages: Array<Pick<WorkflowStage, 'id' | 'label'>> = [
   { id: 'trend-discovery', label: '趋势洞察' },
@@ -83,9 +59,27 @@ const workflowStages: Array<Pick<WorkflowStage, 'id' | 'label'>> = [
 export function createInitialAppState(): AppState {
   return {
     dataProvenance: 'demo',
-    candidates: candidates.map((candidate) => ({ ...candidate })),
-    selectedCandidateId: candidates[0].id,
+    candidates: demoCandidates.map((candidate) => ({
+      ...candidate,
+      channels: [...candidate.channels],
+      keywords: [...candidate.keywords],
+      risks: [...candidate.risks],
+      trendEvidence: candidate.trendEvidence.map((evidence) => ({ ...evidence })),
+      visual: { ...candidate.visual },
+      marketingPrototype: {
+        ...candidate.marketingPrototype,
+        xiaohongshuTitles: [...candidate.marketingPrototype.xiaohongshuTitles],
+        packagingDetails: [...candidate.marketingPrototype.packagingDetails],
+        script15Seconds: candidate.marketingPrototype.script15Seconds.map((beat) => ({ ...beat })),
+        scenarioTalkTracks: candidate.marketingPrototype.scenarioTalkTracks.map((track) => ({ ...track })),
+      },
+    })),
+    selectedCandidateId: demoCandidates[0].id,
     selectedTrendId: 'trend-tea-fizz',
+    lightMarketingPrototype: {
+      candidateId: null,
+      status: 'draft',
+    },
     workflow: {
       currentStage: 'trend-discovery',
       stages: workflowStages.map((stage, index) => ({

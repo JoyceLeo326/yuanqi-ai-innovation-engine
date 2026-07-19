@@ -9,11 +9,15 @@ describe('createInitialAppState', () => {
     expect(state.dataProvenance).toBe('demo')
     expect(state.candidates).toHaveLength(3)
     expect(state.candidates.map((candidate) => candidate.id)).toEqual([
-      'candidate-citrus-fizz',
-      'candidate-herbal-tea',
-      'candidate-electrolyte-water',
+      'candidate-plum-salt',
+      'candidate-peach-oolong',
+      'candidate-lychee-mint',
     ])
     expect(state.selectedCandidateId).toBe(state.candidates[0].id)
+    expect(state.lightMarketingPrototype).toEqual({
+      candidateId: null,
+      status: 'draft',
+    })
   })
 
   it('starts a complete workflow at trend discovery', () => {
