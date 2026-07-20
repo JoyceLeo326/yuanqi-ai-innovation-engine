@@ -153,6 +153,7 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
           <p>{profile.response}</p>
         </div>
         <div aria-label="感官雷达" className="climate-sensory-bars">
+          <small>AI 感官预判 · 等真人试喝</small>
           {Object.entries(profile.metrics).map(([label, value]) => (
             <div key={label}>
               <span>{label}</span>

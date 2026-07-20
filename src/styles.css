@@ -7671,6 +7671,12 @@ body {
   background: linear-gradient(0deg, rgb(2 8 10 / 65%), transparent 50%);
   pointer-events: none;
 }
+.package-share-stage > img {
+  object-position: center top;
+  clip-path: inset(0 0 55% 0);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 28%, transparent 44%);
+  mask-image: linear-gradient(to bottom, #000 0 28%, transparent 44%);
+}
 .package-cold-mist {
   position: absolute;
   right: -10%;
@@ -8140,6 +8146,12 @@ body {
 }
 .story-canvas[data-scene="2"] > img { filter: saturate(1.15) contrast(1.05); transform: scale(1.035); }
 .story-canvas[data-scene="3"] > img { filter: saturate(1.08) brightness(0.88); transform: scale(1.02); }
+.story-canvas[data-scene="3"] > img {
+  object-position: center top;
+  clip-path: inset(0 0 55% 0);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 28%, transparent 44%);
+  mask-image: linear-gradient(to bottom, #000 0 28%, transparent 44%);
+}
 .story-canvas-weather {
   position: absolute;
   z-index: -2;
@@ -8197,6 +8209,19 @@ body {
   cursor: pointer;
 }
 .story-canvas-copy button[aria-pressed="true"] { border-color: #d7f657; color: #efffb6; }
+.climate-sensory-bars > small {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.3rem;
+  padding: 0.28rem 0.48rem;
+  border: 1px solid rgb(215 246 87 / 24%);
+  border-radius: 999px;
+  color: #cfe895;
+  font-size: 0.56rem;
+  font-weight: 760;
+  letter-spacing: 0.04em;
+  background: rgb(215 246 87 / 7%);
+}
 .story-stage-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
 .story-stage-picker button {
   position: relative;

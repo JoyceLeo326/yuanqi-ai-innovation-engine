@@ -78,4 +78,17 @@ describe('ProductConcept', () => {
     expect(screen.getByRole('img', { name: '元気森林' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: '轻气候 Light Climate' })).toBeInTheDocument()
   })
+
+  it('uses the dedicated social portrait when the bottle is shared with a friend', async () => {
+    const user = userEvent.setup()
+    renderProductConcept()
+
+    await user.click(screen.getByRole('button', { name: '发给朋友' }))
+
+    expect(screen.getByRole('img', { name: '晴风青梅的生活分享场景' })).toHaveAttribute(
+      'src',
+      '/social/qingmei-share.webp',
+    )
+    expect(screen.getByRole('img', { name: '青梅盐气泡轻补水完整瓶身概念设计' })).toBeInTheDocument()
+  })
 })
