@@ -1,67 +1,71 @@
+import type { CSSProperties } from 'react'
+
+import { GenkiForestOfficialMark } from '../../components/BrandMarks'
 import type { CandidateProduct } from './demo-candidates'
 
+const productArt = {
+  'candidate-plum-salt': {
+    climate: '晴风青梅',
+    image: '/products/qingmei-family-v3.webp',
+    mood: '从燥热，回到清醒',
+    shortFlavor: '青梅盐气',
+    volume: '480 mL',
+  },
+  'candidate-peach-oolong': {
+    climate: '桃雾微晴',
+    image: '/products/peach-family-v3.webp',
+    mood: '从迟钝，回到从容',
+    shortFlavor: '白桃乌龙',
+    volume: '480 mL',
+  },
+  'candidate-lychee-mint': {
+    climate: '冰雨荔枝',
+    image: '/products/lychee-family-v3-normalized.webp',
+    mood: '从沸腾，回到通透',
+    shortFlavor: '荔枝薄荷',
+    volume: '480 mL',
+  },
+} as const
+
+function ProductLightClimateLockup() {
+  return (
+    <span aria-label="轻气候" className="product-family-lockup" role="img">
+      <svg aria-hidden="true" className="product-light-glyph" viewBox="0 0 800 960">
+        <g transform="translate(0 880) scale(1 -1)">
+          <path d="M70 96 61 177Q97 183 132.5 189Q168 195 205 203L222 371H168Q158 346 147 322L75 363Q146 511 202 694H127L135 779H227Q240 828 252 878L328 865Q318 821 307 779H405L397 694H283Q267 639 249 585H326L312 450H377L370 371H304L288 223Q326 233 366 245L377 169Q324 153 280 141L257 -80H176L196 120Q134 106 70 96ZM413 420 376 500Q457 534 524 603Q591 672 630 763H434L445 853H648Q698 853 717.5 823.5Q737 794 715 747Q698 711 680 678.5Q662 646 641 616Q700 548 754 469L691 417Q642 489 590 552Q554 512 510 479Q466 446 413 420ZM200 450H232L245 572Q224 510 200 450ZM701 21 692 -61H311L320 21H469L497 287H377L386 369H712L703 287H581L553 21Z" />
+        </g>
+        <path className="product-light-glyph__breeze" d="M92 844C284 790 480 800 724 704" />
+        <path className="product-light-glyph__breeze product-light-glyph__breeze--small" d="M318 906C472 878 602 845 758 784" />
+      </svg>
+      <strong className="light-climate-mark__climate">气候</strong>
+    </span>
+  )
+}
+
 export function ProductVisual({ candidate, compact = false }: { candidate: CandidateProduct; compact?: boolean }) {
-  const gradientId = `${candidate.id}-gradient`
-  const glowId = `${candidate.id}-glow`
+  const art = productArt[candidate.id as keyof typeof productArt] ?? productArt['candidate-plum-salt']
 
   return (
-    <svg
-      aria-label={`${candidate.name}原创包装概念视觉`}
-      className={compact ? 'product-visual compact' : 'product-visual'}
+    <figure
+      aria-label={`${candidate.name}完整瓶身概念设计`}
+      className={`product-visual${compact ? ' compact' : ''}`}
+      data-product={candidate.visual.motif}
       role="img"
-      viewBox="0 0 260 300"
+      style={{ '--product-accent': candidate.visual.primary } as CSSProperties}
     >
-      <defs>
-        <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0%" stopColor={candidate.visual.accent} />
-          <stop offset="54%" stopColor={candidate.visual.primary} />
-          <stop offset="100%" stopColor={candidate.visual.secondary} />
-        </linearGradient>
-        <filter id={glowId} height="160%" width="160%" x="-30%" y="-30%">
-          <feGaussianBlur stdDeviation="9" />
-        </filter>
-      </defs>
-      <ellipse cx="130" cy="267" fill={candidate.visual.primary} filter={`url(#${glowId})`} opacity="0.2" rx="70" ry="14" />
-      <circle cx="54" cy="58" fill="none" r="18" stroke={candidate.visual.primary} strokeWidth="2" opacity="0.42" />
-      <circle cx="213" cy="93" fill={candidate.visual.accent} opacity="0.35" r="10" />
-      <circle cx="38" cy="170" fill={candidate.visual.primary} opacity="0.25" r="7" />
-      <rect fill="#dbe4df" height="16" rx="4" width="74" x="93" y="22" />
-      <rect fill={`url(#${gradientId})`} height="218" rx="33" stroke="#ffffff" strokeOpacity="0.38" width="104" x="78" y="34" />
-      <path d="M80 91 C112 68 148 116 181 88 L181 215 C148 240 111 198 79 224 Z" fill="#07120f" opacity="0.72" />
-      {candidate.visual.motif === 'plum' ? (
-        <g>
-          <circle cx="130" cy="123" fill={candidate.visual.primary} r="24" />
-          <path d="M130 97 C136 84 148 82 155 87 C148 96 139 100 130 97 Z" fill={candidate.visual.secondary} />
-          <circle cx="111" cy="160" fill="none" r="9" stroke={candidate.visual.accent} strokeWidth="3" />
-          <circle cx="151" cy="177" fill="none" r="6" stroke={candidate.visual.accent} strokeWidth="2" />
-        </g>
-      ) : candidate.visual.motif === 'peach' ? (
-        <g>
-          <path d="M130 96 C92 108 99 153 130 159 C161 153 168 108 130 96 Z" fill={candidate.visual.primary} />
-          <path d="M130 98 C125 119 126 139 130 156" fill="none" stroke={candidate.visual.secondary} strokeWidth="3" />
-          <path d="M132 96 C141 82 154 85 159 91 C151 99 141 101 132 96 Z" fill={candidate.visual.secondary} />
-        </g>
-      ) : (
-        <g>
-          <circle cx="130" cy="127" fill={candidate.visual.secondary} r="27" />
-          <circle cx="130" cy="127" fill={candidate.visual.accent} r="18" />
-          <path d="M130 99 C134 84 147 83 154 88 C148 96 140 100 130 99 Z" fill={candidate.visual.primary} />
-          <path d="M102 163 L115 149 L123 166 L139 148 L153 165 L165 151" fill="none" stroke={candidate.visual.primary} strokeWidth="4" />
-        </g>
-      )}
-      <g aria-hidden="true" transform="translate(101 184)">
-        <circle cx="7" cy="7" fill="#f4fff9" r="7" />
-        <text fill="#0a2118" fontFamily="sans-serif" fontSize="7" fontWeight="900" textAnchor="middle" x="7" y="9.5">気</text>
-        <text fill="#f4fff9" fontFamily="sans-serif" fontSize="8" fontWeight="800" letterSpacing="1" x="18" y="10">元气森林</text>
-      </g>
-      <g aria-hidden="true" transform="translate(100 204)">
-        <circle cx="7" cy="7" fill="none" r="6.3" stroke={candidate.visual.accent} strokeWidth="1" />
-        <path d="M2.5 8c2-2.6 3.6-2.6 5.5 0s3.8 2.6 5.5 0" fill="none" stroke={candidate.visual.accent} strokeLinecap="round" strokeWidth="1.1" />
-        <text fill={candidate.visual.accent} fontFamily="sans-serif" fontSize="12" fontWeight="800" letterSpacing="1" x="18" y="10.5">轻气候</text>
-      </g>
-      <text fill="#e8f2ed" fontFamily="monospace" fontSize="7" letterSpacing="1" textAnchor="middle" x="130" y="235">
-        CONCEPT STUDY / NOT FOR SALE
-      </text>
-    </svg>
+      <img alt="" className="product-photo" decoding="async" src={art.image} />
+      <figcaption className="product-label-art" aria-hidden="true">
+        <GenkiForestOfficialMark className="product-parent-wordmark" />
+        <div className="product-label-hero">
+          <ProductLightClimateLockup />
+        </div>
+        <div className="product-flavor-block">
+          <strong className="product-flavor-name">{art.shortFlavor}</strong>
+          <span className="product-climate-name">{art.climate}</span>
+        </div>
+        <span className="product-mood-line">{art.mood}</span>
+        <span className="product-volume">{art.volume}</span>
+      </figcaption>
+    </figure>
   )
 }

@@ -1,80 +1,48 @@
 import { render, screen, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
-import { AppStateProvider, useAppState } from '../../state/AppStateContext'
+import { AppStateProvider } from '../../state/AppStateContext'
 import { FeishuCollaboration } from './FeishuCollaboration'
 
-function CollaborationHarness() {
-  const { assignTasks, feishuSync, loadCompleteCase } = useAppState()
-
-  return (
-    <>
-      <button onClick={loadCompleteCase} type="button">载入协同前置案例</button>
-      <button onClick={assignTasks} type="button">重复分派测试</button>
-      <FeishuCollaboration />
-      <output data-testid="feishu-state">
-        {feishuSync.projectDoc.status}:{feishuSync.bitable.status}:{feishuSync.approval.status}:
-        {feishuSync.tasks.status}:{feishuSync.reminders.status}:{feishuSync.timeline.length}
-      </output>
-    </>
-  )
-}
-
 describe('FeishuCollaboration', () => {
-  it('shows a candidate-bound collaboration package without claiming a real Feishu connection', async () => {
-    const user = userEvent.setup()
-    render(<AppStateProvider><CollaborationHarness /></AppStateProvider>)
+  it('shows the real shared document, repository, and deployment instead of simulated sync buttons', () => {
+    render(<AppStateProvider><FeishuCollaboration /></AppStateProvider>)
 
-    await user.click(screen.getByRole('button', { name: '载入协同前置案例' }))
-
-    expect(screen.getAllByText('飞书连接模拟').length).toBeGreaterThan(0)
-    expect(screen.getByText(/不会写入真实飞书/)).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: '青梅盐气泡轻补水 · V1.1' })).toBeInTheDocument()
-    expect(screen.getByText('综合指数 92')).toBeInTheDocument()
-    for (const heading of [
-      '立项建议书摘要',
-      '候选产品多维表',
-      '双轮验证记录',
-      '审批节点',
-      '职责分工',
-      '任务看板',
-      '自动提醒',
-      '执行时间线',
-    ]) {
-      expect(screen.getByRole('region', { name: heading })).toBeInTheDocument()
-    }
-    expect(screen.getAllByText('Joyce').length).toBeGreaterThan(0)
-    expect(screen.getByText(/技术调研与方案/)).toBeInTheDocument()
-    expect(screen.getAllByText('Jerry').length).toBeGreaterThan(0)
-    expect(screen.getByText(/产品实现与部署/)).toBeInTheDocument()
-    expect(screen.getByText('第一轮 · 48 人')).toBeInTheDocument()
-    expect(screen.getByText('第二轮 · 240 人')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '让好想法，在同一份文档里继续长' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '轻气候共创工作室' })).toHaveAttribute('src', '/scenes/co-creation-studio.webp')
+    expect(screen.getByRole('img', { name: '元气森林' }).querySelector('img')).toHaveAttribute(
+      'src',
+      '/brand/yuanqi-forest-official-transparent.png',
+    )
+    const links = screen.getByRole('region', { name: '从文档、代码到线上体验' })
+    expect(within(links).getByRole('link', { name: '打开共创文档' })).toHaveAttribute(
+      'href',
+      'https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc?from=from_copylink',
+    )
+    expect(within(links).getByRole('link', { name: '查看代码' })).toHaveAttribute(
+      'href',
+      'https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine',
+    )
+    expect(within(links).getByRole('link', { name: '打开产品' })).toHaveAttribute(
+      'href',
+      'https://yuanqi-ai-innovation-engine.vercel.app',
+    )
+    expect(screen.queryByText(/48 人|240 人|流程演示|不会真的写进飞书/)).not.toBeInTheDocument()
   })
 
-  it('enforces the simulated collaboration gates and records each idempotent action on a timeline', async () => {
-    const user = userEvent.setup()
-    render(<AppStateProvider><CollaborationHarness /></AppStateProvider>)
+  it('keeps Joyce and Jerry responsibilities and the complete delivery map visible', () => {
+    render(<AppStateProvider><FeishuCollaboration /></AppStateProvider>)
 
-    expect(screen.getByRole('button', { name: '创建立项建议书' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: '同步候选产品多维表' })).toBeDisabled()
-    await user.click(screen.getByRole('button', { name: '载入协同前置案例' }))
-    expect(screen.getByRole('button', { name: '创建立项建议书' })).toBeEnabled()
+    const sharedWork = screen.getByRole('region', { name: 'Joyce 和 Jerry，接下来怎么接力' })
+    expect(within(sharedWork).getByText('JOYCE')).toBeInTheDocument()
+    expect(within(sharedWork).getByText('JERRY')).toBeInTheDocument()
+    expect(within(sharedWork).getByText('研究、连接、把依据说清楚')).toBeInTheDocument()
+    expect(within(sharedWork).getByText('体验、实现、把产品做得好用')).toBeInTheDocument()
+    expect(within(sharedWork).getAllByRole('img', { name: /完整瓶身概念设计/ })).toHaveLength(3)
 
-    await user.click(screen.getByRole('button', { name: '创建立项建议书' }))
-    expect(screen.getByRole('button', { name: '同步候选产品多维表' })).toBeEnabled()
-    await user.click(screen.getByRole('button', { name: '同步候选产品多维表' }))
-    await user.click(screen.getByRole('button', { name: '发起飞书审批模拟' }))
-    await user.click(screen.getByRole('button', { name: '分派 Joyce 与 Jerry 任务' }))
-    await user.click(screen.getByRole('button', { name: '启用自动提醒模拟' }))
-
-    expect(screen.getByTestId('feishu-state')).toHaveTextContent('created:synced:launched:assigned:enabled:5')
-    const timeline = screen.getByRole('region', { name: '执行时间线' })
-    expect(within(timeline).getAllByRole('listitem')).toHaveLength(5)
-    expect(within(timeline).getAllByText('演示记录')).toHaveLength(5)
-    expect(screen.getByText('自动提醒模拟已启用', { selector: '.collaboration-live-status' })).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: '重复分派测试' }))
-    expect(screen.getByTestId('feishu-state')).toHaveTextContent('created:synced:launched:assigned:enabled:5')
+    const map = screen.getByRole('region', { name: '从一口天气，到一套能继续用的产品' })
+    for (const item of ['三款完整包装', '三条独立故事', '真实反馈入口', '公开来源可回看', '三端线上体验']) {
+      expect(within(map).getByText(item)).toBeInTheDocument()
+    }
   })
 })

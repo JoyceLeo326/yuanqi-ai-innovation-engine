@@ -33,7 +33,7 @@ describe('AiJury', () => {
       </AppStateProvider>,
     )
 
-    const runReview = screen.getByRole('button', { name: '运行 AI 新品陪审团' })
+    const runReview = screen.getByRole('button', { name: '请 9 位 AI 来聊聊' })
     expect(runReview).toBeDisabled()
 
     await user.click(screen.getByRole('button', { name: '准备轻量原型' }))
@@ -43,9 +43,16 @@ describe('AiJury', () => {
     await user.click(runReview)
 
     expect(screen.getByTestId('jury-state')).toHaveTextContent('candidate-plum-salt:completed')
-    expect(screen.getByText('AI 陪审团评审已完成')).toBeInTheDocument()
-    expect(screen.getAllByText('AI 模拟验证').length).toBeGreaterThan(0)
-    expect(screen.getByText('本页基础产品与评分数据均为演示数据')).toBeInTheDocument()
+    expect(screen.getByText('9 位 AI 都聊完了')).toBeInTheDocument()
+    expect(screen.getAllByText('AI 角色模拟').length).toBeGreaterThan(0)
+    expect(screen.getByRole('img', { name: '九位不同生活视角围坐讨论三款饮料' })).toHaveAttribute(
+      'src',
+      '/scenes/ai-jury-roundtable.webp',
+    )
+    const perspectiveGallery = screen.getByRole('region', { name: '一张圆桌，慢慢听完三组声音' })
+    expect(within(perspectiveGallery).getByRole('img', { name: /大学生、健身用户和办公白领/ })).toHaveAttribute('src', '/jury/perspectives-life.webp')
+    expect(within(perspectiveGallery).getByRole('img', { name: /内容分享者、货架消费者和产品经理/ })).toHaveAttribute('src', '/jury/perspectives-decisions.webp')
+    expect(within(perspectiveGallery).getByRole('img', { name: /饮料研发、品牌设计和渠道运营/ })).toHaveAttribute('src', '/jury/perspectives-operations.webp')
   })
 
   it('shows required consumer and enterprise roles, dual scores, dimensions, opinions, risks, and suggestions', async () => {
@@ -58,7 +65,7 @@ describe('AiJury', () => {
 
     await user.click(screen.getByRole('button', { name: '准备轻量原型' }))
     await user.click(screen.getByRole('button', { name: '确认轻量原型测试状态' }))
-    await user.click(screen.getByRole('button', { name: '运行 AI 新品陪审团' }))
+    await user.click(screen.getByRole('button', { name: '请 9 位 AI 来聊聊' }))
 
     const consumers = screen.getByRole('region', { name: 'AI 消费者陪审员' })
     for (const role of ['大学生', '健身用户', '办公白领', '小红书种草用户', '价格敏感用户']) {
@@ -70,15 +77,15 @@ describe('AiJury', () => {
       expect(within(enterprise).getByText(role)).toBeInTheDocument()
     }
 
-    expect(screen.getByRole('region', { name: '产品力评分' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: '营销力评分' })).toBeInTheDocument()
-    expect(screen.getByText('综合立项指数')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: '产品本身打几分' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: '故事好不好记' })).toBeInTheDocument()
+    expect(screen.getByText('值不值得继续')).toBeInTheDocument()
     for (const dimension of ['趋势热度', '用户吸引力', '研发可行性', '品牌契合度', '营销传播力', '渠道适配度']) {
       expect(screen.getByText(dimension)).toBeInTheDocument()
     }
 
-    expect(screen.getByRole('region', { name: '角色意见' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: '评审风险' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: '优化建议' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: '每个人怎么说' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: '还要小心这几件事' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: '试着这样改一改' })).toBeInTheDocument()
   })
 })
