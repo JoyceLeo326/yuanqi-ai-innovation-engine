@@ -30,6 +30,15 @@ describe('OverviewDashboard', () => {
       }),
     ).toHaveAttribute('src', '/concept-drinks-hero.png')
     expect(screen.getByText('AI 生成概念图 · 非上市产品')).toBeInTheDocument()
+    const brandSystem = screen.getByRole('group', { name: '竞赛概念商标体系' })
+    expect(within(brandSystem).getByText('元气森林')).toBeInTheDocument()
+    expect(within(brandSystem).getByText('轻气候')).toBeInTheDocument()
+    expect(within(brandSystem).getByText('LIGHT CLIMATE')).toBeInTheDocument()
+    expect(within(brandSystem).getByText('竞赛概念商标体系')).toBeInTheDocument()
+    for (const flavor of ['青梅盐气', '白桃乌龙', '荔枝薄荷']) {
+      expect(within(brandSystem).getByText(flavor)).toBeInTheDocument()
+    }
+    expect(within(brandSystem).queryByText(/注册商标|已上市包装/)).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: '青梅盐气泡轻补水' })).toBeInTheDocument()
     expect(screen.getByText('V1.0')).toBeInTheDocument()
     expect(screen.getByText('综合指数 90')).toBeInTheDocument()

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { useAppState } from '../../state/AppStateContext'
+import { ConceptBrandSystem } from '../concepts/ConceptBrandSystem'
 import { getCandidateById } from '../concepts/demo-candidates'
 
 const kpis = [
@@ -84,6 +85,10 @@ export function OverviewDashboard({ onOpenFeishu }: { onOpenFeishu: () => void }
           <img
             alt="青梅盐气泡轻补水、白桃乌龙轻醒气泡茶与荔枝薄荷冰感气泡水三款 AI 生成概念饮品组合图"
             src="/concept-drinks-hero.png"
+          />
+          <ConceptBrandSystem
+            className="overview-brand-system"
+            flavorLabels={['青梅盐气', '白桃乌龙', '荔枝薄荷']}
           />
           <figcaption>AI 生成概念图 · 非上市产品</figcaption>
         </figure>

@@ -1,5 +1,12 @@
 import { useAppState } from '../../state/AppStateContext'
+import { ConceptBrandSystem } from './ConceptBrandSystem'
 import { ProductVisual } from './ProductVisual'
+
+const flavorMarkByCandidateId: Record<string, string> = {
+  'candidate-plum-salt': '青梅盐气',
+  'candidate-peach-oolong': '白桃乌龙',
+  'candidate-lychee-mint': '荔枝薄荷',
+}
 
 const comparisonFields = [
   ['目标人群', 'audience'],
@@ -49,6 +56,11 @@ export function ProductConcept() {
 
               <div className="concept-visual-frame">
                 <ProductVisual candidate={candidate} />
+                <ConceptBrandSystem
+                  className="concept-brand-system"
+                  flavorLabels={[flavorMarkByCandidateId[candidate.id] ?? candidate.name]}
+                  testId="concept-brand-system"
+                />
                 <span>{selected ? '当前主推概念' : '候选概念'}</span>
               </div>
 

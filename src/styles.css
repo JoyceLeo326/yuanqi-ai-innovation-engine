@@ -4901,3 +4901,208 @@ th {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Controllable concept-brand layer; text remains HTML instead of image pixels. */
+.overview-concept-visual {
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+  align-self: start;
+}
+
+.overview-concept-visual img {
+  min-height: 0;
+  object-position: center;
+}
+
+.overview-brand-system {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 2;
+  display: grid;
+  width: min(52%, 230px);
+  max-width: 230px;
+  gap: 0.4rem;
+  padding: 0.8rem;
+  border: 1px solid rgb(191 241 216 / 34%);
+  border-left: 3px solid #8ee7bd;
+  border-radius: 10px;
+  color: #f4fff9;
+  background: linear-gradient(125deg, rgb(4 20 14 / 94%), rgb(7 31 22 / 76%));
+  box-shadow: 0 14px 34px rgb(0 0 0 / 28%);
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.concept-parent-brand {
+  color: #f1fff8;
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+}
+
+.concept-family-mark {
+  display: grid;
+  width: fit-content;
+  gap: 0.05rem;
+}
+
+.concept-family-mark strong {
+  color: #caffdf;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-shadow: 0 0 18px rgb(101 214 162 / 28%);
+}
+
+.concept-family-mark span {
+  color: #9bc9b5;
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.13em;
+  line-height: 1.3;
+}
+
+.concept-trademark-note {
+  color: #86a99a;
+  font-size: 0.62rem;
+  line-height: 1.35;
+}
+
+.overview-brand-system ul,
+.concept-brand-system ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overview-brand-system li,
+.concept-brand-system li {
+  padding: 0.2rem 0.38rem;
+  border: 1px solid #426858;
+  border-radius: 999px;
+  color: #d8eee4;
+  background: rgb(13 47 34 / 88%);
+  font-size: 0.62rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.overview-brand-system li:nth-child(1) {
+  border-color: rgb(211 242 90 / 52%);
+  color: #efffb2;
+}
+
+.overview-brand-system li:nth-child(2) {
+  border-color: rgb(255 183 178 / 52%);
+  color: #ffd7d3;
+}
+
+.overview-brand-system li:nth-child(3) {
+  border-color: rgb(157 242 223 / 52%);
+  color: #c9fff3;
+}
+
+.concept-visual-frame {
+  align-content: start;
+}
+
+.concept-brand-system {
+  display: grid;
+  width: calc(100% - 1.5rem);
+  justify-self: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+  margin: -0.2rem 0 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #355a4b;
+  border-radius: 9px;
+  background: linear-gradient(120deg, rgb(10 35 25 / 96%), rgb(17 55 40 / 86%));
+  box-shadow: inset 0 1px rgb(255 255 255 / 4%);
+}
+
+.concept-brand-system .concept-parent-brand {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 0.78rem;
+}
+
+.concept-brand-system .concept-family-mark {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.concept-brand-system .concept-family-mark strong {
+  font-size: 1.15rem;
+}
+
+.concept-brand-system .concept-family-mark span {
+  font-size: 0.48rem;
+}
+
+.concept-brand-system .concept-trademark-note {
+  grid-column: 1 / -1;
+}
+
+.concept-brand-system ul {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1280px) {
+  .overview-brand-system {
+    top: var(--space-3);
+    left: var(--space-3);
+    width: min(52%, 210px);
+    max-width: 210px;
+  }
+}
+
+@media (max-width: 390px) {
+  .overview-concept-visual {
+    min-height: 220px;
+  }
+
+  .overview-brand-system {
+    top: 0.6rem;
+    left: 0.6rem;
+    width: 46%;
+    max-width: 150px;
+    gap: 0.24rem;
+    padding: 0.55rem;
+  }
+
+  .overview-brand-system .concept-parent-brand {
+    font-size: 0.72rem;
+  }
+
+  .overview-brand-system .concept-family-mark strong {
+    font-size: 1.28rem;
+  }
+
+  .overview-brand-system .concept-family-mark span {
+    font-size: 0.45rem;
+  }
+
+  .overview-brand-system .concept-trademark-note,
+  .overview-brand-system li {
+    font-size: 0.52rem;
+  }
+
+  .overview-brand-system ul {
+    display: grid;
+    gap: 0.18rem;
+    justify-items: start;
+  }
+
+  .overview-concept-visual figcaption {
+    font-size: 0.58rem;
+  }
+}

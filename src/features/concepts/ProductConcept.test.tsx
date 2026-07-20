@@ -32,6 +32,15 @@ describe('ProductConcept', () => {
       expect(within(comparison).getByRole('img', { name: `${candidateName}原创包装概念视觉` })).toBeInTheDocument()
     }
 
+    const conceptBrandSystems = within(comparison).getAllByTestId('concept-brand-system')
+    expect(conceptBrandSystems).toHaveLength(3)
+    for (const [brandSystem, flavor] of conceptBrandSystems.map((element, index) => [element, ['青梅盐气', '白桃乌龙', '荔枝薄荷'][index]] as const)) {
+      expect(within(brandSystem).getByText('元气森林')).toBeInTheDocument()
+      expect(within(brandSystem).getByText('轻气候')).toBeInTheDocument()
+      expect(within(brandSystem).getByText('LIGHT CLIMATE')).toBeInTheDocument()
+      expect(within(brandSystem).getByText(flavor)).toBeInTheDocument()
+    }
+
     for (const field of [
       '目标人群',
       '使用场景',
