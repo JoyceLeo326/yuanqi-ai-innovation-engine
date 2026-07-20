@@ -36,7 +36,10 @@
 - `npm test`：14 个测试文件、52 项测试通过。
 - `npm run build`：TypeScript 与 Vite 生产构建通过。
 - 静态资产检查：33 个被引用资产全部存在，33 个栅格资产全部可解码，0 缺失，0 解码失败。
-- `git diff --check` 与线上检查将在发布步骤完成后记录。
+- `git diff --check`：通过。
+- GitHub：发布 PR #1 已合并到 `main`，功能发布提交为 `a137268`。
+- Vercel：生产部署 `dpl_BX3WitZey729zUtiXPF8pNiU4A3u` 为 `READY`，正式地址返回 HTTP 200，近 1 小时无运行时错误。
+- 飞书：最终交付内容写入 revision 1007；标题、提交、部署和 52 项测试信息均已回读确认。
 
 ## 线上入口
 
