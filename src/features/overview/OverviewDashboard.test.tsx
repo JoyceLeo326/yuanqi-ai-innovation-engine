@@ -5,12 +5,24 @@ import { describe, expect, it, vi } from 'vitest'
 import { AppStateProvider, useAppState } from '../../state/AppStateContext'
 import { OverviewDashboard } from './OverviewDashboard'
 
-function OverviewHarness({ onOpenFeishu }: { onOpenFeishu: () => void }) {
+function OverviewHarness({
+  onOpenFeishu,
+  onOpenJury = () => undefined,
+  onOpenTrends = () => undefined,
+}: {
+  onOpenFeishu: () => void
+  onOpenJury?: () => void
+  onOpenTrends?: () => void
+}) {
   const { feedbackLoop, firstRoundQuickTest, juryReview, massMarketing, secondRoundValidation, workflow } = useAppState()
 
   return (
     <>
-      <OverviewDashboard onOpenFeishu={onOpenFeishu} />
+      <OverviewDashboard
+        onOpenFeishu={onOpenFeishu}
+        onOpenJury={onOpenJury}
+        onOpenTrends={onOpenTrends}
+      />
       <output data-testid="case-state">
         {juryReview.status}:{firstRoundQuickTest.status}:{massMarketing.status}:{secondRoundValidation.status}:
         {feedbackLoop.currentVersion}:{feedbackLoop.scoreHistory.at(-1)?.score}:{workflow.currentStage}
@@ -20,41 +32,30 @@ function OverviewHarness({ onOpenFeishu }: { onOpenFeishu: () => void }) {
 }
 
 describe('OverviewDashboard', () => {
-  it('renders a competition-ready first screen with product, KPI, workflow, agents, evidence, risk, and next action', () => {
+  it('leads with the guided climate story and keeps the full system in progressive disclosure', async () => {
+    const user = userEvent.setup()
     render(<AppStateProvider><OverviewHarness onOpenFeishu={() => undefined} /></AppStateProvider>)
 
-    expect(screen.getByText('AI 驱动的饮品新品闭环决策与协同系统')).toBeInTheDocument()
-    expect(
-      screen.getByRole('img', {
-        name: '青梅盐气泡轻补水、白桃乌龙轻醒气泡茶与荔枝薄荷冰感气泡水三款 AI 生成概念饮品组合图',
-      }),
-    ).toHaveAttribute('src', '/concept-drinks-hero.webp')
-    expect(screen.getByText('AI 生成概念图 · 非上市产品')).toBeInTheDocument()
-    const brandSystem = screen.getByRole('group', { name: '竞赛概念商标体系' })
-    expect(within(brandSystem).getByText('元气森林')).toBeInTheDocument()
-    expect(within(brandSystem).getByText('轻气候')).toBeInTheDocument()
-    expect(within(brandSystem).getByText('LIGHT CLIMATE')).toBeInTheDocument()
-    expect(within(brandSystem).getByText('竞赛概念商标体系')).toBeInTheDocument()
-    expect(within(brandSystem).getByRole('img', { name: '元气森林母品牌字标' })).toBeInTheDocument()
-    expect(within(brandSystem).getByRole('img', { name: '轻气候原创商标图形' })).toBeInTheDocument()
-    for (const flavor of ['青梅盐气', '白桃乌龙', '荔枝薄荷']) {
-      expect(within(brandSystem).getByText(flavor)).toBeInTheDocument()
-    }
-    expect(within(brandSystem).queryByText(/注册商标|已上市包装/)).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: '青梅盐气泡轻补水' })).toBeInTheDocument()
-    expect(screen.getByText('V1.0')).toBeInTheDocument()
-    expect(screen.getByText('综合指数 90')).toBeInTheDocument()
-    const kpiRegion = screen.getByRole('region', { name: '关键 KPI' })
-    for (const kpi of ['候选产品', 'AI 陪审角色', '首轮快测', '二轮验证']) {
+    expect(screen.getByRole('heading', { name: '把今天的状态，调成一瓶饮料' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '轻气候三种感官气候原创艺术图' })).toHaveAttribute(
+      'src',
+      '/light-climate-atlas-v2.webp',
+    )
+    expect(screen.getByRole('group', { name: '选择今天的气候' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '让这瓶饮料讲个故事' })).toBeInTheDocument()
+
+    const advanced = screen.getByTestId('advanced-system')
+    expect(advanced).not.toHaveAttribute('open')
+    await user.click(within(advanced).getByText('想看看这段体验是怎么做出来的？'))
+    expect(advanced).toHaveAttribute('open')
+
+    const kpiRegion = within(advanced).getByRole('region', { name: '四个数字，刚好看懂' })
+    for (const kpi of ['3 款气候产品', '6 个公开市场数字', '9 个 AI 观察视角', '2 轮真人快测方案']) {
       expect(within(kpiRegion).getByText(kpi)).toBeInTheDocument()
     }
-    expect(within(screen.getByRole('region', { name: '九阶段创新闭环' })).getAllByRole('listitem')).toHaveLength(9)
-    const agents = screen.getByRole('region', { name: '四类 Agent 编排' })
-    for (const agent of ['趋势洞察 Agent', '产品策略 Agent', '消费者陪审 Agent', '项目协同 Agent']) {
-      expect(within(agents).getByText(agent)).toBeInTheDocument()
-    }
-    expect(screen.getByRole('region', { name: '风险与来源' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: '下一步行动' })).toBeInTheDocument()
+    expect(within(advanced).getByRole('region', { name: '九步，把好点子送进真人测试' })).toBeInTheDocument()
+    expect(within(advanced).getByRole('region', { name: '四位 AI 搭档，在幕后接力' })).toBeInTheDocument()
+    expect(within(advanced).getByRole('region', { name: '还有哪些事，我们不确定？' })).toBeInTheDocument()
   })
 
   it('loads the deterministic completed case, opens collaboration, and resets idempotently', async () => {
@@ -62,14 +63,15 @@ describe('OverviewDashboard', () => {
     const onOpenFeishu = vi.fn()
     render(<AppStateProvider><OverviewHarness onOpenFeishu={onOpenFeishu} /></AppStateProvider>)
 
-    await user.click(screen.getByRole('button', { name: '一键载入完整案例' }))
-    expect(screen.getByTestId('case-state')).toHaveTextContent('completed:completed:generated:completed:V1.1:92:feishu-collaboration')
-    expect(screen.getByText(/完整案例已载入/, { selector: '[role="status"]' })).toBeInTheDocument()
+    await user.click(screen.getByText('想看看这段体验是怎么做出来的？'))
+    await user.click(screen.getByRole('button', { name: '直接看完整交付' }))
+    expect(screen.getByTestId('case-state')).toHaveTextContent('completed:not-started:generated:not-started:V1.0:90:feishu-collaboration')
+    expect(screen.getByText(/完整结局准备好了/, { selector: '[role="status"]' })).toBeInTheDocument()
     expect(onOpenFeishu).toHaveBeenCalledTimes(1)
 
-    await user.click(screen.getByRole('button', { name: '从头演示' }))
-    await user.click(screen.getByRole('button', { name: '从头演示' }))
+    await user.click(screen.getByRole('button', { name: '从头再玩一次' }))
+    await user.click(screen.getByRole('button', { name: '从头再玩一次' }))
     expect(screen.getByTestId('case-state')).toHaveTextContent('not-run:not-started:locked:not-started:V1.0:90:trend-discovery')
-    expect(screen.getByText(/演示状态已重置/, { selector: '[role="status"]' })).toBeInTheDocument()
+    expect(screen.getByText(/又是新的一天/, { selector: '[role="status"]' })).toBeInTheDocument()
   })
 })

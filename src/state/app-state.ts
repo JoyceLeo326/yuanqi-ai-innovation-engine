@@ -47,7 +47,7 @@ export type ProductScoreRecord = {
 
 export type TrendFeedbackRecord = {
   id: string
-  source: 'second-round-demo'
+  source: 'human-feedback-round'
   sampleSize: 240
   trendIds: string[]
   signal: string
@@ -77,7 +77,7 @@ export type FeishuTimelineRecord = {
   detail: string
   actor: string
   timestamp: string
-  source: 'feishu-connection-simulation'
+  source: 'local-working-copy'
 }
 
 export type FeishuSyncState = {
@@ -136,7 +136,7 @@ const workflowStages: Array<Pick<WorkflowStage, 'id' | 'label'>> = [
   { id: 'light-marketing', label: '轻量营销' },
   { id: 'first-validation', label: '首轮验证' },
   { id: 'project-approval', label: '确认立项' },
-  { id: 'mass-marketing', label: '量产营销' },
+  { id: 'mass-marketing', label: '上新传播' },
   { id: 'second-validation', label: '二轮验证' },
   { id: 'feedback-loop', label: '结果回流' },
   { id: 'feishu-collaboration', label: '飞书协同' },
@@ -229,30 +229,12 @@ export function createCompleteCaseState(): AppState {
     selectedCandidateId: candidate.id,
     lightMarketingPrototype: { candidateId: candidate.id, status: 'confirmed' },
     juryReview: { candidateId: candidate.id, status: 'completed' },
-    firstRoundQuickTest: { candidateId: candidate.id, sampleSize: 48, status: 'completed' },
-    projectApproval: { candidateId: candidate.id, status: 'approved' },
-    massProductionUnlocked: true,
+    firstRoundQuickTest: { candidateId: candidate.id, sampleSize: 0, status: 'not-started' },
+    projectApproval: { candidateId: candidate.id, status: 'pending' },
+    massProductionUnlocked: false,
     massMarketing: { candidateId: candidate.id, status: 'generated' },
-    secondRoundValidation: { candidateId: candidate.id, sampleSize: 240, status: 'completed' },
-    feedbackLoop: {
-      candidateId: candidate.id,
-      status: 'applied',
-      currentVersion: 'V1.1',
-      scoreHistory: [
-        { version: 'V1.0', score: 90 },
-        { version: 'V1.1', score: 92 },
-      ],
-      trendFeedbackRecords: [
-        {
-          id: `feedback-${candidate.id}-v1-1`,
-          source: 'second-round-demo',
-          sampleSize: 240,
-          trendIds: candidate.trendEvidence.map((evidence) => evidence.trendId),
-          signal: '概念记忆 84%，分享意愿 72%；清爽风味与场景表达形成稳定记忆。',
-          decision: '青梅盐感下调，包装正面强化轻补水场景，渠道首购话术保留酸爽记忆点。',
-        },
-      ],
-    },
+    secondRoundValidation: { candidateId: candidate.id, sampleSize: 0, status: 'not-started' },
+    feedbackLoop: createFeedbackLoopState(),
     feishuSync: createInitialFeishuSyncState(),
     workflow: {
       currentStage: 'feishu-collaboration',

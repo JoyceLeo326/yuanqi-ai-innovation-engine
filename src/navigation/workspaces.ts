@@ -1,11 +1,11 @@
 export const workspaces = [
-  { id: 'overview', label: '总览', heading: '创新全链路总览' },
-  { id: 'trends', label: '趋势洞察', heading: '趋势洞察工作台' },
-  { id: 'concepts', label: '产品概念', heading: '产品概念工作台' },
-  { id: 'marketing', label: '营销工坊', heading: '营销工坊工作台' },
-  { id: 'jury', label: 'AI 陪审团', heading: 'AI 陪审团工作台' },
-  { id: 'validation', label: '用户验证', heading: '用户验证工作台' },
-  { id: 'feishu', label: '飞书协同', heading: '飞书协同工作台' },
+  { id: 'overview', label: '首页', heading: '从今天的感觉开始' },
+  { id: 'trends', label: '找灵感', heading: '看看大家最近在喝什么' },
+  { id: 'concepts', label: '选产品', heading: '挑一瓶最值得继续的' },
+  { id: 'marketing', label: '讲故事', heading: '让这瓶饮料会说话' },
+  { id: 'jury', label: '听听 AI', heading: '先听听 9 位 AI 怎么说' },
+  { id: 'validation', label: '去快测', heading: '让真实反馈说了算' },
+  { id: 'feishu', label: '回到飞书', heading: '把好想法带回飞书' },
 ] as const
 
 export type WorkspaceId = (typeof workspaces)[number]['id']

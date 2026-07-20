@@ -1,76 +1,47 @@
-# 产品验收报告
+# 轻气候最终验收记录
 
-验收日期：2026-07-20  
-验收环境：Codex In-app Browser、Chromium 内核、本地 Vite 开发服务、Vercel 生产环境
+验收日期：2026-07-21
 
-## 自动化质量门禁
+验收对象：轻气候沉浸式新品共创体验
 
-- `npm run lint`：ESLint 质量门禁通过，0 error / 0 warning。
-- `npm test`：12 个测试文件、40 个测试全部通过。
-- `npm run test:coverage`：语句 95.12%、分支 88.18%、函数 99.42%、行 94.75%，全部超过门槛。
-- `npm run build`：TypeScript 检查与 Vite 8.1.5 生产构建通过，35 个模块完成构建。
-- `npm audit --audit-level=moderate`：0 个已知漏洞。
-- `git diff --check`：通过，无空白错误。
-- 控制台错误：桌面与移动端完整案例流程均为 0 条。
+## 当前交付
 
-## 浏览器端到端验收
+- 三种完整口味：晴风青梅、桃雾微晴、冰雨荔枝。
+- 每款都有独立全瓶包装、风味画面和三张生活故事图，共九张互不重复的故事图。
+- 瓶身顶部使用来自元气森林官网的母品牌字形；中部以重新绘制的大号「轻」作为主识别，竖向「气候」保持稳定位置，口味名与容量另成层级。
+- 七个页面串起气候开场、真实趋势、包装体验、三段故事、九视角 AI 讨论、真人反馈与飞书共创。
+- 气候声景由浏览器实时合成，默认关闭，开启与关闭均由访问者主动控制。
 
-已从初始态点击“一键载入完整案例”，确认流程进入“飞书协同工作台”，且页面显示“协同前置条件已完成，可创建立项建议书”。随后逐一访问全部七个工作台：
+## 数据边界
 
-1. 总览
-2. 趋势洞察
-3. 产品概念
-4. 营销工坊
-5. AI 陪审团
-6. 用户验证
-7. 飞书协同
+- 市场数字来自页面所列公开原始来源，并提供回看入口。
+- 感官分数明确标记为「AI 感官预判」，等待真人试喝验证。
+- AI 陪审结果始终标记为「AI 角色模拟」。
+- 真人反馈从 0 开始，只统计访问者实际提交的表单，支持本机保存与 CSV 导出。
+- 页面不预填虚构人数或虚构真人样本。
 
-每个工作台均能显示独立一级标题与完成态内容，无空白页、无失效主操作。
+## 视觉与交互检查
 
-## 响应式与溢出检查
+- 在桌面应用浏览器逐页访问七个入口：页面级横向溢出为 0，所有引用图片成功加载，可见按钮与链接均不小于 40 px。
+- 三款瓶身逐层测量：官网母品牌字形、大号「轻」、竖向「气候」、口味名与容量均保持在标签安全区内。
+- 三口味各有三张不同地点、人物、气候和光线的生活图；三张社交图的人物与场景互不复用。
+- 冰雨荔枝第三张图通过人物焦点裁切与渐隐隐藏旧空白瓶区域，页面前景只显示当前正确包装的产品瓶；对应视觉规则由测试锁定。
+- 桌面、平板、手机样式覆盖 1280、1024、768、390 px 等关键断点，包含移动导航、横滑卡片、触控目标、键盘焦点与 `prefers-reduced-motion`。
+- 浏览器运行日志无业务错误或警告；仅出现开发工具提示。
 
-| 视口 | 页面范围 | 结果 |
-| --- | --- | --- |
-| 1440 × 900 | 七个工作台 | 所有页面 `scrollWidth === clientWidth`，无页面级横向溢出 |
-| 390 × 844 | 七个工作台 | 所有页面 `scrollWidth === clientWidth`，无页面级横向溢出 |
+## 自动化结果
 
-移动端工作台导航采用局部横向滚动，这是预期的触控交互；正文和整页均无横向溢出。
+- `npm run quality`：完整通过。
+- `npm run lint`：0 error / 0 warning。
+- `npm test`：14 个测试文件、52 项测试通过。
+- `npm run build`：TypeScript 与 Vite 生产构建通过。
+- 静态资产检查：33 个被引用资产全部存在，33 个栅格资产全部可解码，0 缺失，0 解码失败。
+- `git diff --check` 与线上检查将在发布步骤完成后记录。
 
-## 视觉与内容核验
+## 线上入口
 
-- 首页主视觉已包含“元气森林 × 轻气候 LIGHT CLIMATE”竞赛概念商标体系。
-- 三款概念产品统一使用“青梅盐气、白桃乌龙、荔枝薄荷”口味标识。
-- AI 生成图、模拟数据、真人演示样本与飞书连接模拟均有清晰边界标签。
-- 桌面端信息密度、移动端字号层级、颜色对比、焦点态与点击区域均完成检查。
+- 产品：https://yuanqi-ai-innovation-engine.vercel.app
+- 代码：https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine
+- 共创文档：https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc
 
-## 截图索引
-
-- [桌面端初始总览](screenshots/01-overview-desktop.png)
-- [桌面端完整案例总览](screenshots/02-overview-complete.png)
-- [趋势洞察](screenshots/03-trends-desktop.png)
-- [产品概念](screenshots/04-concepts-desktop.png)
-- [营销工坊](screenshots/05-marketing-desktop.png)
-- [AI 陪审团](screenshots/06-jury-desktop.png)
-- [用户验证](screenshots/07-validation-desktop.png)
-- [飞书协同](screenshots/08-feishu-desktop.png)
-- [移动端总览](screenshots/09-overview-mobile.png)
-- [移动端营销工坊](screenshots/10-marketing-mobile.png)
-- [移动端飞书协同](screenshots/11-feishu-mobile.png)
-- [新版双层商标总览](screenshots/12-overview-brand-desktop.png)
-- [五步协同执行完成态](screenshots/13-feishu-executed-desktop.png)
-- [九角色 AI 陪审结果](screenshots/14-jury-nine-roles-desktop.png)
-- [全渠道量产营销素材](screenshots/15-mass-marketing-desktop.png)
-- [双轮验证与 V1.1 回流](screenshots/16-validation-feedback-desktop.png)
-- [移动端验证结果](screenshots/17-validation-feedback-mobile.png)
-- [移动端品牌首屏](screenshots/18-overview-brand-mobile.png)
-
-## 生产环境验收
-
-- 生产地址：[https://yuanqi-ai-innovation-engine.vercel.app](https://yuanqi-ai-innovation-engine.vercel.app)
-- Vercel 项目：`yuanqi-ai-innovation-engine`；目标环境 `production`，框架识别为 Vite。
-- 在线首页：HTTP 200；HTML 标题、中文描述、JS/CSS 指纹资源与概念主视觉引用完整。
-- GitHub `main` 更新后由 Vercel 自动完成生产构建；最终交付以线上 `main` 和 Production 最新版本为准。
-
-## 当前验收结论
-
-当前版本达到比赛演示、源码交付与线上部署门槛。本地浏览器已完成七工作台、桌面/窄屏、完整案例与 0 控制台错误验收；Vercel 生产部署已就绪并完成服务端 HTTP 200 与静态入口核验。
+本记录只描述当前版本，不引用早期后台式页面与旧截图。

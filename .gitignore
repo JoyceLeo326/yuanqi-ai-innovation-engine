@@ -7,3 +7,12 @@ coverage/
 *.log
 *.tsbuildinfo
 .DS_Store
+
+# Local research and rejected visual iterations
+docs/assets/yuanqi-logo-reference.rar
+docs/assets/yuanqi-logo-reference/
+docs/assets/*-climate-source.png
+docs/assets/*-climate-v2-source.png
+public/brand/yuanqi-forest-official-dark.png
+public/products/*-climate*.webp
+public/products/lychee-family-v3.webp
