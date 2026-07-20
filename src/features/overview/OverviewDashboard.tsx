@@ -57,27 +57,36 @@ export function OverviewDashboard({ onOpenFeishu }: { onOpenFeishu: () => void }
   return (
     <div className="overview-dashboard">
       <section className="overview-hero">
-        <div className="overview-positioning">
-          <p className="eyebrow">COMPETITION DEMO / END-TO-END DECISION OS</p>
-          <span>AI 驱动的饮品新品闭环决策与协同系统</span>
-          <h2>{candidate.name}</h2>
-          <p>从趋势证据、产品概念、营销素材和双轮验证，到版本回流与协同执行，用一套共享状态串联新品决策。</p>
-          <div className="overview-current-case">
-            <strong>{feedbackLoop.currentVersion}</strong>
-            <span>综合指数 {currentScore}</span>
-            <small>当前阶段：{currentStage?.label}</small>
+        <div className="overview-hero-copy">
+          <div className="overview-positioning">
+            <p className="eyebrow">COMPETITION DEMO / END-TO-END DECISION OS</p>
+            <span>AI 驱动的饮品新品闭环决策与协同系统</span>
+            <h2>{candidate.name}</h2>
+            <p>从趋势证据、产品概念、营销素材和双轮验证，到版本回流与协同执行，用一套共享状态串联新品决策。</p>
+            <div className="overview-current-case">
+              <strong>{feedbackLoop.currentVersion}</strong>
+              <span>综合指数 {currentScore}</span>
+              <small>当前阶段：{currentStage?.label}</small>
+            </div>
+          </div>
+          <div className="overview-demo-controls">
+            <p className="eyebrow">DEMO CONTROL</p>
+            <strong>3 分钟完整演示路径</strong>
+            <p>逐步体验每个决策门禁，或载入青梅盐主案例直接演示协同闭环。</p>
+            <div>
+              <button className="secondary" onClick={handleReset} type="button">从头演示</button>
+              <button onClick={handleLoadCompleteCase} type="button">一键载入完整案例</button>
+            </div>
+            <span aria-live="polite" role="status">{demoStatus}</span>
           </div>
         </div>
-        <div className="overview-demo-controls">
-          <p className="eyebrow">DEMO CONTROL</p>
-          <strong>3 分钟完整演示路径</strong>
-          <p>逐步体验每个决策门禁，或载入青梅盐主案例直接演示协同闭环。</p>
-          <div>
-            <button className="secondary" onClick={handleReset} type="button">从头演示</button>
-            <button onClick={handleLoadCompleteCase} type="button">一键载入完整案例</button>
-          </div>
-          <span aria-live="polite" role="status">{demoStatus}</span>
-        </div>
+        <figure className="overview-concept-visual">
+          <img
+            alt="青梅盐气泡轻补水、白桃乌龙轻醒气泡茶与荔枝薄荷冰感气泡水三款 AI 生成概念饮品组合图"
+            src="/concept-drinks-hero.png"
+          />
+          <figcaption>AI 生成概念图 · 非上市产品</figcaption>
+        </figure>
       </section>
 
       <section aria-label="关键 KPI" className="overview-kpis">

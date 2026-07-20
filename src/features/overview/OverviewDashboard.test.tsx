@@ -24,6 +24,12 @@ describe('OverviewDashboard', () => {
     render(<AppStateProvider><OverviewHarness onOpenFeishu={() => undefined} /></AppStateProvider>)
 
     expect(screen.getByText('AI 驱动的饮品新品闭环决策与协同系统')).toBeInTheDocument()
+    expect(
+      screen.getByRole('img', {
+        name: '青梅盐气泡轻补水、白桃乌龙轻醒气泡茶与荔枝薄荷冰感气泡水三款 AI 生成概念饮品组合图',
+      }),
+    ).toHaveAttribute('src', '/concept-drinks-hero.png')
+    expect(screen.getByText('AI 生成概念图 · 非上市产品')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: '青梅盐气泡轻补水' })).toBeInTheDocument()
     expect(screen.getByText('V1.0')).toBeInTheDocument()
     expect(screen.getByText('综合指数 90')).toBeInTheDocument()
