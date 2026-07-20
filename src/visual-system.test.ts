@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import indexHtml from '../index.html?raw'
+import brandMarks from './components/BrandMarks.tsx?raw'
+import climateJourney from './features/climate/ClimateJourney.tsx?raw'
 import conceptWorkspace from './features/concepts/ProductConcept.tsx?raw'
 import juryWorkspace from './features/jury/AiJury.tsx?raw'
 import marketingWorkspace from './features/marketing/MarketingWorkshop.tsx?raw'
@@ -11,14 +13,14 @@ import css from './styles.css?raw'
 
 describe('visual system delivery contracts', () => {
   it('publishes stable competition metadata and the production concept image for link previews', () => {
-    expect(indexHtml).toContain('<title>元气森林 AI 饮品创新引擎｜新品闭环决策系统</title>')
+    expect(indexHtml).toContain('<title>轻气候｜把今天调成一瓶饮料</title>')
     expect(indexHtml).toMatch(/<meta name="description" content="[^"]+" \/>/)
     expect(indexHtml).toContain('<meta name="theme-color" content="#07120f" />')
     expect(indexHtml).toContain('<meta property="og:type" content="website" />')
-    expect(indexHtml).toContain('<meta property="og:title" content="元气森林 AI 饮品创新引擎" />')
+    expect(indexHtml).toContain('<meta property="og:title" content="轻气候 · 元气森林命题创新概念" />')
     expect(indexHtml).toMatch(/<meta property="og:description" content="[^"]+" \/>/)
     expect(indexHtml).toContain(
-      '<meta property="og:image" content="https://yuanqi-ai-innovation-engine.vercel.app/concept-drinks-hero.webp" />',
+      '<meta property="og:image" content="https://yuanqi-ai-innovation-engine.vercel.app/light-climate-atlas-v2.webp" />',
     )
     expect(indexHtml).toContain(
       '<link rel="canonical" href="https://yuanqi-ai-innovation-engine.vercel.app" />',
@@ -58,16 +60,25 @@ describe('visual system delivery contracts', () => {
     expect(css).toMatch(/button[\s\S]*?min-height:\s*var\(--touch-target\)/)
   })
 
-  it('keeps the HTML concept-brand layer on a safe visual rail at jury and phone widths', () => {
-    expect(css).toMatch(/\.overview-brand-system\s*\{[\s\S]*?position:\s*absolute[\s\S]*?max-width:/)
-    expect(css).toMatch(/\.concept-brand-system\s*\{[\s\S]*?display:\s*grid/)
-    expect(css).toMatch(/@media \(max-width: 1280px\)[\s\S]*?\.overview-brand-system\s*\{/)
-    expect(css).toMatch(/@media \(max-width: 390px\)[\s\S]*?\.overview-brand-system\s*\{/)
+  it('keeps the climate art, Japanese 気 product mark, motion, and stacked family logo responsive', () => {
+    expect(climateJourney).toContain('/light-climate-atlas-v2.webp')
+    expect(climateJourney).toContain('GenkiForestLegacyMark')
+    expect(climateJourney).toContain('LightClimateMark')
+    expect(brandMarks).toContain('元気森林')
+    expect(brandMarks).toContain('light-climate-mark__light')
+    expect(conceptWorkspace).toContain('light-climate-multipack.webp')
+    expect(css).toContain('.climate-art-stage')
+    expect(css).toContain('@keyframes climate-product-float')
+    expect(css).toContain('@keyframes climate-rain-fall')
+    expect(css).toMatch(/@media \(max-width: 820px\)[\s\S]*?\.climate-art-stage/)
+    expect(css).toMatch(/@media \(max-width: 390px\)[\s\S]*?\.climate-art-stage/)
   })
 
-  it('presents a complete competition edition while keeping simulated outputs explicit', () => {
-    expect(overviewWorkspace).toContain('COMPETITION EDITION / END-TO-END DECISION OS')
-    expect(overviewWorkspace).toContain('FLOW CONTROL')
+  it('leads with friendly story language while keeping AI and human evidence separate', () => {
+    expect(climateJourney).toContain('把今天的状态，调成一瓶饮料')
+    expect(climateJourney).toContain('七月的城市热得发亮')
+    expect(overviewWorkspace).toContain('想看看这段体验是怎么做出来的？')
+    expect(overviewWorkspace).toContain('你只管感受故事，繁琐的事交给它们')
 
     const workspaceSources = [
       overviewWorkspace,
@@ -92,8 +103,9 @@ describe('visual system delivery contracts', () => {
       expect(workspaceSources).not.toContain(demoOnlyLabel)
     }
 
-    expect(workspaceSources).toContain('SIMULATED DATA')
-    expect(workspaceSources).toContain('AI SIMULATION')
-    expect(workspaceSources).toContain('FIXED SAMPLE · NOT LIVE RESEARCH')
+    expect(workspaceSources).toContain('这里的市场数字，都能点回原文')
+    expect(workspaceSources).toContain('AI 角色模拟')
+    expect(workspaceSources).toContain('这里还在等第一份真人反馈')
+    expect(workspaceSources).not.toMatch(/48 人|240 人|固定体验结果/)
   })
 })

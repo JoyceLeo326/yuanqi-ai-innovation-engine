@@ -14,7 +14,7 @@ function WorkflowHarness() {
       <button onClick={state.generateLightMarketingPrototype} type="button">生成轻量原型</button>
       <button onClick={state.confirmLightMarketingPrototype} type="button">确认轻量原型</button>
       <button onClick={state.runAiJuryReview} type="button">运行陪审</button>
-      <button onClick={state.launchFirstRoundQuickTest} type="button">完成首轮快测</button>
+      <button onClick={() => state.launchFirstRoundQuickTest(1)} type="button">完成首轮快测</button>
       <button onClick={state.confirmProjectApproval} type="button">确认立项</button>
       <button onClick={state.loadCompleteCase} type="button">载入完整案例</button>
 

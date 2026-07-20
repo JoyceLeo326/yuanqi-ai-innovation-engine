@@ -5,13 +5,13 @@ import { describe, expect, it } from 'vitest'
 import App from './App'
 
 const workspaces = [
-  { label: '总览', heading: '创新全链路总览' },
-  { label: '趋势洞察', heading: '趋势洞察工作台' },
-  { label: '产品概念', heading: '产品概念工作台' },
-  { label: '营销工坊', heading: '营销工坊工作台' },
-  { label: 'AI 陪审团', heading: 'AI 陪审团工作台' },
-  { label: '用户验证', heading: '用户验证工作台' },
-  { label: '飞书协同', heading: '飞书协同工作台' },
+  { label: '首页', heading: '从今天的感觉开始' },
+  { label: '找灵感', heading: '看看大家最近在喝什么' },
+  { label: '选产品', heading: '冰柜门一打开，哪瓶先被你看见？' },
+  { label: '讲故事', heading: '这瓶，会在哪个时刻被记住？' },
+  { label: '听听 AI', heading: '同一瓶，听见九种生活' },
+  { label: '去快测', heading: '把第一口，交给真的人' },
+  { label: '回到飞书', heading: '让好想法，在同一份文档里继续长' },
 ] as const
 
 describe('App shell', () => {
@@ -22,8 +22,12 @@ describe('App shell', () => {
       expect(screen.getByRole('button', { name: workspace.label })).toBeInTheDocument()
     }
 
-    expect(screen.getByRole('heading', { name: '创新全链路总览' })).toBeInTheDocument()
-    expect(screen.getAllByText('演示数据').length).toBeGreaterThan(0)
+    expect(screen.queryByRole('heading', { name: '从今天的感觉开始' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '把今天的状态，调成一瓶饮料' })).toBeInTheDocument()
+    const banner = screen.getByRole('banner')
+    expect(banner).toHaveTextContent('轻气候')
+    expect(banner).toHaveTextContent('把今天，调成一瓶饮料')
+    expect(screen.getByRole('navigation', { name: '继续探索' })).toBeInTheDocument()
   })
 
   it.each(workspaces.slice(1))('switches to $label', async ({ label, heading }) => {
@@ -40,10 +44,21 @@ describe('App shell', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    await user.click(screen.getByRole('button', { name: '一键载入完整案例' }))
+    await user.click(screen.getByText('想看看这段体验是怎么做出来的？'))
+    await user.click(screen.getByRole('button', { name: '直接看完整交付' }))
 
-    expect(screen.getByRole('heading', { name: '飞书协同工作台' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: '青梅盐气泡轻补水 · V1.1' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '飞书协同' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('heading', { name: '让好想法，在同一份文档里继续长' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '回到飞书' })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('hands the climate story to the AI jury without leaving the guided flow early', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: '让这瓶饮料讲个故事' }))
+    await user.click(screen.getByRole('button', { name: '就这个故事，听听 AI 怎么说' }))
+
+    expect(screen.getByRole('heading', { name: '同一瓶，听见九种生活' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '听听 AI' })).toHaveAttribute('aria-current', 'page')
   })
 })

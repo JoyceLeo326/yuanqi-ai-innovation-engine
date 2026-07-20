@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { VERIFIED_RESEARCH_DATE, verifiedSources } from './verified-sources'
+import { publicMarketFacts, VERIFIED_RESEARCH_DATE, verifiedSources } from './verified-sources'
 
 describe('verifiedSources', () => {
   it('keeps the authoritative research pack complete, dated, and traceable', () => {
-    expect(VERIFIED_RESEARCH_DATE).toBe('2026-07-20')
+    expect(VERIFIED_RESEARCH_DATE).toBe('2026-07-21')
     expect(verifiedSources.length).toBeGreaterThanOrEqual(9)
 
     expect(verifiedSources.map((source) => source.title)).toEqual(
@@ -23,10 +23,19 @@ describe('verifiedSources', () => {
 
     verifiedSources.forEach((source) => {
       expect(source.url).toMatch(/^https:\/\//)
-      expect(source.publishedOrAccessed).toContain('访问 2026-07-20')
+      expect(source.publishedOrAccessed).toContain('访问 2026-07-21')
       expect(source.supports.length).toBeGreaterThan(20)
       expect(source.useBoundary.length).toBeGreaterThan(10)
       expect(['市场', '品牌', '法规']).toContain(source.category)
+    })
+  })
+
+  it('publishes only traceable real-number cards on the market overview', () => {
+    expect(publicMarketFacts.map((fact) => fact.value)).toEqual(['90%+', '双位数', '182%', '71%', '65%', '26%'])
+    publicMarketFacts.forEach((fact) => {
+      expect(fact.sourceUrl).toMatch(/^https:\/\//)
+      expect(fact.detail.length).toBeGreaterThan(20)
+      expect(fact.sourceTitle).toContain('尼尔森IQ')
     })
   })
 })

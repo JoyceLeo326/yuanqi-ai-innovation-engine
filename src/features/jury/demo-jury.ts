@@ -41,7 +41,7 @@ function average(values: number[]) {
 export function getJuryReview(candidate: CandidateProduct): JuryReview {
   const scores = scoreProfiles[candidate.id] ?? scoreProfiles['candidate-plum-salt']
   const dimensions: JuryScoreDimension[] = [
-    { id: 'trend-heat', label: '趋势热度', group: 'product', score: scores[0], note: '所选趋势与公开内容演示信号高度匹配' },
+    { id: 'trend-heat', label: '趋势热度', group: 'product', score: scores[0], note: '所选趋势与公开内容信号高度匹配' },
     { id: 'user-appeal', label: '用户吸引力', group: 'product', score: scores[1], note: '核心风味与场景利益点易于理解' },
     { id: 'rd-feasibility', label: '研发可行性', group: 'product', score: scores[2], note: '配方方向可行，仍需感官与稳定性验证' },
     { id: 'brand-fit', label: '品牌契合度', group: 'product', score: scores[3], note: '轻负担、气泡感与品牌资产契合' },
@@ -117,7 +117,7 @@ export function getJuryReview(candidate: CandidateProduct): JuryReview {
         code: 'E03',
         score: 91,
         opinion: '轻量原型已覆盖种草、包装与短口播，适合低成本验证。',
-        concern: '传播需坚持体验语言，避免将演示利益点表达为功效承诺。',
+        concern: '传播需坚持体验语言，避免将创意利益点表达为功效承诺。',
       },
       {
         name: '渠道运营',
@@ -129,7 +129,7 @@ export function getJuryReview(candidate: CandidateProduct): JuryReview {
     ],
     risks: [
       ...candidate.risks,
-      'AI 陪审意见来自预设演示画像，不能替代真实消费者研究。',
+      'AI 陪审意见来自预设观察视角，不能替代真实消费者研究。',
       '建议价格、渠道与传播效果尚未经过真实市场检验。',
     ],
     suggestions: [

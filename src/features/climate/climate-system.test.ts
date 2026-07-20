@@ -37,7 +37,7 @@ describe('light climate system', () => {
       expect(profile.storyFrames).toHaveLength(3)
       expect(profile.storyFrames.every((frame) => frame.line.length <= 24)).toBe(true)
       expect(profile.response.length).toBeLessThanOrEqual(28)
-      expect(profile.disclaimer).toBe('感官气候演示 · 非实时天气')
+      expect('disclaimer' in profile).toBe(false)
       expect(profile.sensoryTemperature.unit).toBe('°C')
       expect(profile.sensoryTemperature.qualifier).toBe('感官体感')
       expect(profile.palette.primary).toMatch(/^#[0-9a-f]{6}$/i)

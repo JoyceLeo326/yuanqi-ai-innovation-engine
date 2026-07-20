@@ -16,7 +16,7 @@ type AppStateContextValue = AppState & {
   generateLightMarketingPrototype: () => void
   confirmLightMarketingPrototype: () => void
   runAiJuryReview: () => void
-  launchFirstRoundQuickTest: () => void
+  launchFirstRoundQuickTest: (sampleSize: number) => void
   confirmProjectApproval: () => void
   generateMassMarketingAssets: () => void
   launchSecondRoundValidation: () => void
@@ -157,9 +157,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       }
     })
   }, [])
-  const launchFirstRoundQuickTest = useCallback(() => {
+  const launchFirstRoundQuickTest = useCallback((sampleSize: number) => {
     setState((current) => {
-      if (current.juryReview.candidateId !== current.selectedCandidateId || current.juryReview.status !== 'completed') {
+      if (
+        current.juryReview.candidateId !== current.selectedCandidateId ||
+        current.juryReview.status !== 'completed' ||
+        !Number.isFinite(sampleSize) ||
+        sampleSize < 1
+      ) {
         return current
       }
 
@@ -167,7 +172,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         ...current,
         firstRoundQuickTest: {
           candidateId: current.selectedCandidateId,
-          sampleSize: 48,
+          sampleSize: Math.floor(sampleSize),
           status: 'completed',
         },
         workflow: advanceWorkflow(current, 'project-approval'),
@@ -264,7 +269,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           trendFeedbackRecords: [
             {
               id: `feedback-${candidate.id}-v1-1`,
-              source: 'second-round-demo',
+              source: 'human-feedback-round',
               sampleSize: 240,
               trendIds: candidate.trendEvidence.map((evidence) => evidence.trendId),
               signal: '概念记忆 84%，分享意愿 72%；清爽风味与场景表达形成稳定记忆。',
@@ -294,7 +299,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       if (!candidate) {
         return current
       }
-      const documentId = `DOC-DEMO-${candidate.code.split(' / ')[0]}-${current.feedbackLoop.currentVersion.replace('.', '')}`
+      const documentId = `LOCAL-DRAFT-${candidate.code.split(' / ')[0]}-${current.feedbackLoop.currentVersion.replace('.', '')}`
 
       return {
         ...current,
@@ -305,11 +310,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
             ...current.feishuSync.timeline,
             {
               id: 'timeline-01-project-doc',
-              action: '创建立项建议书',
-              detail: `已生成${candidate.name} ${current.feedbackLoop.currentVersion} 立项建议书演示记录。`,
-              actor: '项目协同 Agent',
+              action: '整理一份本地建议书',
+              detail: `${candidate.name} ${current.feedbackLoop.currentVersion} 的内容已经整理好，可以带回飞书继续共创。`,
+              actor: '轻气候助手',
               timestamp: '2026-07-20 09:00',
-              source: 'feishu-connection-simulation',
+              source: 'local-working-copy',
             },
           ],
         },
@@ -326,16 +331,16 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         ...current,
         feishuSync: {
           ...current.feishuSync,
-          bitable: { status: 'synced', recordCount: 12 },
+          bitable: { status: 'synced', recordCount: 0 },
           timeline: [
             ...current.feishuSync.timeline,
             {
               id: 'timeline-02-bitable',
-              action: '同步候选产品多维表',
-              detail: '已写入候选、双轮验证、版本评分共 12 条演示记录。',
-              actor: '数据同步 Agent',
+              action: '准备真实反馈字段',
+              detail: '表头和字段已经准备好，等真实问卷提交后再生成记录。',
+              actor: '轻气候助手',
               timestamp: '2026-07-20 09:02',
-              source: 'feishu-connection-simulation',
+              source: 'local-working-copy',
             },
           ],
         },
@@ -352,16 +357,16 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         ...current,
         feishuSync: {
           ...current.feishuSync,
-          approval: { status: 'launched', approvalId: 'APR-DEMO-20260720-01' },
+          approval: { status: 'launched', approvalId: 'LOCAL-REVIEW-20260720-01' },
           timeline: [
             ...current.feishuSync.timeline,
             {
               id: 'timeline-03-approval',
-              action: '发起飞书审批模拟',
-              detail: '产品、研发、品牌与渠道四节点审批演示已发起。',
-              actor: '审批编排 Agent',
+              action: '整理团队评审清单',
+              detail: '产品、研发、品牌和渠道需要看的问题已经列好，发出前仍由团队确认。',
+              actor: '轻气候助手',
               timestamp: '2026-07-20 09:04',
-              source: 'feishu-connection-simulation',
+              source: 'local-working-copy',
             },
           ],
         },
@@ -381,21 +386,21 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           tasks: {
             status: 'assigned',
             items: [
-              { id: 'TASK-DEMO-JOYCE-01', title: '完成竞品技术路线与接口调研', owner: 'Joyce', responsibility: '技术调研', dueAt: '2026-07-21 18:00', status: 'todo' },
-              { id: 'TASK-DEMO-JOYCE-02', title: '输出飞书连接方案与数据映射', owner: 'Joyce', responsibility: '方案设计', dueAt: '2026-07-22 12:00', status: 'todo' },
-              { id: 'TASK-DEMO-JERRY-01', title: '完成产品交互与协同状态实现', owner: 'Jerry', responsibility: '产品实现', dueAt: '2026-07-22 18:00', status: 'todo' },
-              { id: 'TASK-DEMO-JERRY-02', title: '完成构建校验与部署准备', owner: 'Jerry', responsibility: '部署准备', dueAt: '2026-07-23 12:00', status: 'todo' },
+              { id: 'LOCAL-TASK-JOYCE-01', title: '查清竞品的技术路线和接口', owner: 'Joyce', responsibility: '查资料', dueAt: '2026-07-21 18:00', status: 'todo' },
+              { id: 'LOCAL-TASK-JOYCE-02', title: '整理飞书连接方式和字段', owner: 'Joyce', responsibility: '把方案说清楚', dueAt: '2026-07-22 12:00', status: 'todo' },
+              { id: 'LOCAL-TASK-JERRY-01', title: '把产品体验和协同状态做完整', owner: 'Jerry', responsibility: '把体验做出来', dueAt: '2026-07-22 18:00', status: 'todo' },
+              { id: 'LOCAL-TASK-JERRY-02', title: '完成上线前检查和部署', owner: 'Jerry', responsibility: '准备上线', dueAt: '2026-07-23 12:00', status: 'todo' },
             ],
           },
           timeline: [
             ...current.feishuSync.timeline,
             {
               id: 'timeline-04-tasks',
-              action: '分派 Joyce 与 Jerry 任务',
-              detail: '技术调研、方案设计、产品实现与部署准备共 4 项任务已生成。',
-              actor: '任务编排 Agent',
+              action: '把下一步分给 Joyce 和 Jerry',
+              detail: '查资料、说清方案、做出体验和准备上线，一共 4 件事都分好了。',
+              actor: '轻气候助手',
               timestamp: '2026-07-20 09:06',
-              source: 'feishu-connection-simulation',
+              source: 'local-working-copy',
             },
           ],
         },
@@ -414,17 +419,17 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           ...current.feishuSync,
           reminders: {
             status: 'enabled',
-            rules: ['截止前 24 小时提醒负责人', '截止前 2 小时二次提醒', '逾期后同步项目群演示通知'],
+            rules: ['截止前 24 小时提醒负责人', '截止前 2 小时二次提醒', '逾期后同步项目群'],
           },
           timeline: [
             ...current.feishuSync.timeline,
             {
               id: 'timeline-05-reminders',
-              action: '启用自动提醒模拟',
-              detail: '24 小时、2 小时与逾期三级提醒规则已启用。',
-              actor: '提醒 Agent',
+              action: '把提醒规则也准备好',
+              detail: '提前 24 小时、2 小时和逾期后的三次提醒规则已经列好，接入飞书后再启用。',
+              actor: '轻气候助手',
               timestamp: '2026-07-20 09:08',
-              source: 'feishu-connection-simulation',
+              source: 'local-working-copy',
             },
           ],
         },

@@ -6,14 +6,9 @@ type ConceptBrandSystemProps = {
 
 export function ConceptBrandSystem({ className, flavorLabels, testId }: ConceptBrandSystemProps) {
   return (
-    <div aria-label="竞赛概念商标体系" className={className} data-testid={testId} role="group">
-      <div aria-label="元气森林母品牌字标" className="concept-parent-brand" role="img">
-        <svg aria-hidden="true" viewBox="0 0 48 48">
-          <rect fill="currentColor" height="42" rx="13" width="42" x="3" y="3" />
-          <path d="M14 14h20M13 23h22M17 32h14M24 11v25" fill="none" stroke="#0a2118" strokeLinecap="round" strokeWidth="3" />
-          <circle cx="36" cy="12" fill="#9df2df" r="4" />
-        </svg>
-        <span>元气森林</span>
+    <div aria-label="赛事命题品牌与轻气候概念标识" className={className} data-testid={testId} role="group">
+      <div aria-label="命题品牌：元气森林" className="concept-parent-brand" role="img">
+        <img alt="" src="/brand/yuanqi-forest-official.png" />
       </div>
       <div className="concept-family-mark">
         <svg aria-label="轻气候原创商标图形" role="img" viewBox="0 0 64 64">
@@ -29,7 +24,6 @@ export function ConceptBrandSystem({ className, flavorLabels, testId }: ConceptB
           <span>LIGHT CLIMATE</span>
         </div>
       </div>
-      <small className="concept-trademark-note">竞赛概念商标体系</small>
       <ul aria-label="概念口味">
         {flavorLabels.map((flavor) => <li key={flavor}>{flavor}</li>)}
       </ul>

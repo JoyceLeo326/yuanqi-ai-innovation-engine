@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { ClimateGlyph } from './components/ClimateGlyph'
 import { ProductConcept } from './features/concepts/ProductConcept'
 import { AiJury } from './features/jury/AiJury'
 import { MarketingWorkshop } from './features/marketing/MarketingWorkshop'
@@ -13,26 +14,25 @@ import './styles.css'
 
 function AppShell() {
   const [activeWorkspace, setActiveWorkspace] = useState<WorkspaceId>('overview')
-  const { candidates, dataProvenance } = useAppState()
+  const { candidates } = useAppState()
   const active = getWorkspace(activeWorkspace)
 
   return (
     <div className="app-shell">
       <header className="topbar">
-        <div>
-          <p className="eyebrow">AI PRODUCT INNOVATION OS</p>
-          <p className="brand">元气森林 AI 饮品创新引擎</p>
+        <div className="topbar-story-brand">
+          <span aria-hidden="true" className="topbar-weather-mark"><ClimateGlyph name="sun" /></span>
+          <div>
+            <p className="brand">轻气候</p>
+            <span>把今天，调成一瓶饮料</span>
+          </div>
         </div>
-        <span className="data-badge">
-          <span aria-hidden="true" className="data-dot" />
-          {dataProvenance === 'demo' ? '演示数据' : dataProvenance}
-        </span>
       </header>
 
       <div className="workspace-layout">
         <aside className="sidebar">
-          <nav aria-label="工作台导航">
-            <p className="nav-label">工作台</p>
+          <nav aria-label="继续探索">
+            <p className="nav-label">想多看一点？</p>
             {workspaces.map((workspace, index) => (
               <button
                 aria-current={activeWorkspace === workspace.id ? 'page' : undefined}
@@ -50,17 +50,23 @@ function AppShell() {
           </nav>
         </aside>
 
-        <main className="workspace">
-          <div className="workspace-heading">
-            <div>
-              <p className="eyebrow">WORKSPACE / {active.id.toUpperCase()}</p>
-              <h1>{active.heading}</h1>
+        <main className={active.id === 'overview' ? 'workspace overview-workspace' : 'workspace'}>
+          {active.id !== 'overview' && !['concepts', 'marketing', 'jury', 'validation', 'feishu'].includes(active.id) ? (
+            <div className="workspace-heading">
+              <div>
+                <p className="eyebrow">想多看一点 / {active.id.toUpperCase()}</p>
+                <h1>{active.heading}</h1>
+              </div>
+              <span className="candidate-count">这里有 {candidates.length} 款饮料等你挑</span>
             </div>
-            <span className="candidate-count">{candidates.length} 款候选产品已接入</span>
-          </div>
+          ) : null}
 
           {active.id === 'overview' ? (
-            <OverviewDashboard onOpenFeishu={() => setActiveWorkspace('feishu')} />
+            <OverviewDashboard
+              onOpenFeishu={() => setActiveWorkspace('feishu')}
+              onOpenJury={() => setActiveWorkspace('jury')}
+              onOpenTrends={() => setActiveWorkspace('trends')}
+            />
           ) : active.id === 'trends' ? (
             <TrendInsights />
           ) : active.id === 'concepts' ? (
