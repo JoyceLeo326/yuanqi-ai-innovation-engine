@@ -84,7 +84,7 @@ describe('FirstRoundValidation', () => {
     expect(screen.getByTestId('validation-state')).toHaveTextContent('completed:completed:48:pending:locked:first-validation')
   })
 
-  it('confirms project approval, advances shared workflow, and unlocks Task 5 without rendering mass assets', async () => {
+  it('confirms project approval, advances shared workflow, and unlocks mass production without rendering assets early', async () => {
     const user = userEvent.setup()
     render(
       <AppStateProvider>

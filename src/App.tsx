@@ -5,13 +5,15 @@ import { AiJury } from './features/jury/AiJury'
 import { MarketingWorkshop } from './features/marketing/MarketingWorkshop'
 import { TrendInsights } from './features/trends/TrendInsights'
 import { FirstRoundValidation } from './features/validation/FirstRoundValidation'
+import { FeishuCollaboration } from './features/collaboration/FeishuCollaboration'
+import { OverviewDashboard } from './features/overview/OverviewDashboard'
 import { getWorkspace, workspaces, type WorkspaceId } from './navigation/workspaces'
 import { AppStateProvider, useAppState } from './state/AppStateContext'
 import './styles.css'
 
 function AppShell() {
   const [activeWorkspace, setActiveWorkspace] = useState<WorkspaceId>('overview')
-  const { candidates, dataProvenance, workflow } = useAppState()
+  const { candidates, dataProvenance } = useAppState()
   const active = getWorkspace(activeWorkspace)
 
   return (
@@ -58,23 +60,7 @@ function AppShell() {
           </div>
 
           {active.id === 'overview' ? (
-            <section aria-labelledby="workflow-title" className="panel">
-              <div className="panel-heading">
-                <div>
-                  <p className="eyebrow">SHARED WORKFLOW</p>
-                  <h2 id="workflow-title">端到端创新进度</h2>
-                </div>
-                <span>当前：趋势洞察</span>
-              </div>
-              <ol className="workflow-list">
-                {workflow.stages.map((stage, index) => (
-                  <li className={stage.status} key={stage.id}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    {stage.label}
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <OverviewDashboard onOpenFeishu={() => setActiveWorkspace('feishu')} />
           ) : active.id === 'trends' ? (
             <TrendInsights />
           ) : active.id === 'concepts' ? (
@@ -85,13 +71,9 @@ function AppShell() {
             <AiJury />
           ) : active.id === 'validation' ? (
             <FirstRoundValidation />
-          ) : (
-            <section className="panel workspace-placeholder">
-              <p className="eyebrow">MODULE READY</p>
-              <h2>{active.label}模块骨架已就绪</h2>
-              <p>该工作台已连接共享候选产品与流程状态，业务内容将在对应任务中补齐。</p>
-            </section>
-          )}
+          ) : active.id === 'feishu' ? (
+            <FeishuCollaboration />
+          ) : null}
         </main>
       </div>
     </div>

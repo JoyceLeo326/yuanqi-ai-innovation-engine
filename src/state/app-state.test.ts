@@ -31,6 +31,14 @@ describe('createInitialAppState', () => {
     })
     expect(state.feedbackLoop.scoreHistory).toEqual([{ version: 'V1.0', score: 90 }])
     expect(state.feedbackLoop.trendFeedbackRecords).toEqual([])
+    expect(state.feishuSync).toEqual({
+      projectDoc: { status: 'not-created', documentId: null },
+      bitable: { status: 'not-synced', recordCount: 0 },
+      approval: { status: 'not-launched', approvalId: null },
+      tasks: { status: 'not-assigned', items: [] },
+      reminders: { status: 'not-enabled', rules: [] },
+      timeline: [],
+    })
   })
 
   it('starts a complete workflow at trend discovery', () => {

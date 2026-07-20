@@ -62,6 +62,33 @@ export type FeedbackLoopState = {
   trendFeedbackRecords: TrendFeedbackRecord[]
 }
 
+export type FeishuTaskItem = {
+  id: string
+  title: string
+  owner: 'Joyce' | 'Jerry'
+  responsibility: string
+  dueAt: string
+  status: 'todo'
+}
+
+export type FeishuTimelineRecord = {
+  id: string
+  action: string
+  detail: string
+  actor: string
+  timestamp: string
+  source: 'feishu-connection-simulation'
+}
+
+export type FeishuSyncState = {
+  projectDoc: { status: 'not-created' | 'created'; documentId: string | null }
+  bitable: { status: 'not-synced' | 'synced'; recordCount: number }
+  approval: { status: 'not-launched' | 'launched'; approvalId: string | null }
+  tasks: { status: 'not-assigned' | 'assigned'; items: FeishuTaskItem[] }
+  reminders: { status: 'not-enabled' | 'enabled'; rules: string[] }
+  timeline: FeishuTimelineRecord[]
+}
+
 export type WorkflowStageId =
   | 'trend-discovery'
   | 'product-concept'
@@ -99,6 +126,7 @@ export type AppState = {
   massMarketing: MassMarketingState
   secondRoundValidation: SecondRoundValidationState
   feedbackLoop: FeedbackLoopState
+  feishuSync: FeishuSyncState
   workflow: WorkflowState
 }
 
@@ -125,6 +153,17 @@ export function createFeedbackLoopState(candidateId?: string): FeedbackLoopState
     currentVersion: 'V1.0',
     scoreHistory: [{ version: 'V1.0', score: getCandidateBaselineScore(candidateId ?? demoCandidates[0].id) }],
     trendFeedbackRecords: [],
+  }
+}
+
+export function createInitialFeishuSyncState(): FeishuSyncState {
+  return {
+    projectDoc: { status: 'not-created', documentId: null },
+    bitable: { status: 'not-synced', recordCount: 0 },
+    approval: { status: 'not-launched', approvalId: null },
+    tasks: { status: 'not-assigned', items: [] },
+    reminders: { status: 'not-enabled', rules: [] },
+    timeline: [],
   }
 }
 
@@ -169,11 +208,57 @@ export function createInitialAppState(): AppState {
     massMarketing: { candidateId: null, status: 'locked' },
     secondRoundValidation: { candidateId: null, sampleSize: 0, status: 'not-started' },
     feedbackLoop: createFeedbackLoopState(),
+    feishuSync: createInitialFeishuSyncState(),
     workflow: {
       currentStage: 'trend-discovery',
       stages: workflowStages.map((stage, index) => ({
         ...stage,
         status: index === 0 ? 'active' : 'pending',
+      })),
+    },
+  }
+}
+
+export function createCompleteCaseState(): AppState {
+  const state = createInitialAppState()
+  const candidate = state.candidates[0]
+
+  return {
+    ...state,
+    selectedTrendId: 'trend-daily-electrolyte',
+    selectedCandidateId: candidate.id,
+    lightMarketingPrototype: { candidateId: candidate.id, status: 'confirmed' },
+    juryReview: { candidateId: candidate.id, status: 'completed' },
+    firstRoundQuickTest: { candidateId: candidate.id, sampleSize: 48, status: 'completed' },
+    projectApproval: { candidateId: candidate.id, status: 'approved' },
+    massProductionUnlocked: true,
+    massMarketing: { candidateId: candidate.id, status: 'generated' },
+    secondRoundValidation: { candidateId: candidate.id, sampleSize: 240, status: 'completed' },
+    feedbackLoop: {
+      candidateId: candidate.id,
+      status: 'applied',
+      currentVersion: 'V1.1',
+      scoreHistory: [
+        { version: 'V1.0', score: 90 },
+        { version: 'V1.1', score: 92 },
+      ],
+      trendFeedbackRecords: [
+        {
+          id: `feedback-${candidate.id}-v1-1`,
+          source: 'second-round-demo',
+          sampleSize: 240,
+          trendIds: candidate.trendEvidence.map((evidence) => evidence.trendId),
+          signal: '概念记忆 84%，分享意愿 72%；清爽风味与场景表达形成稳定记忆。',
+          decision: '青梅盐感下调，包装正面强化轻补水场景，渠道首购话术保留酸爽记忆点。',
+        },
+      ],
+    },
+    feishuSync: createInitialFeishuSyncState(),
+    workflow: {
+      currentStage: 'feishu-collaboration',
+      stages: state.workflow.stages.map((stage) => ({
+        ...stage,
+        status: stage.id === 'feishu-collaboration' ? 'active' : 'completed',
       })),
     },
   }
