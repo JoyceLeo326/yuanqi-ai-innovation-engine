@@ -4,9 +4,10 @@
 
 ## 直接打开
 
-- 🌐 完整作品：https://yuanqi-ai-innovation-engine.vercel.app
-- 💻 GitHub：https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine
-- 📚 当前共创文档：https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc
+- 完整作品：https://yuanqi-ai-innovation-engine.vercel.app
+- GitHub：https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine
+- 发布 PR：https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine/pull/1
+- 当前共创文档：https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc
 
 ## 我们做出了什么
 
@@ -107,8 +108,9 @@ AI 多角色内容是一场提前展开的讨论。真人快测区只展示访�
 - 三口味 × 三故事，共九张独立画面已完成。
 - 趋势、产品、故事、AI、快测与飞书七个页面已完成。
 - 电脑、平板与手机响应式设计已完成。
-- 自动化测试、生产构建与素材引用检查已通过。
-- GitHub 与 Vercel 已进入最终同步流程。
+- `npm run quality` 已通过：14 个测试文件、52 项测试、0 lint error / warning，Vite 生产构建成功。
+- GitHub 发布 PR #1 已合并到 `main`，功能发布提交为 `a137268`。
+- Vercel 生产部署 `dpl_BX3WitZey729zUtiXPF8pNiU4A3u` 已进入 `READY`，正式地址返回 HTTP 200。
 
 ## 下一轮可以继续做什么
 
