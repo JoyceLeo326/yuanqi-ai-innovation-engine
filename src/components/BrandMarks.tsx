@@ -4,15 +4,14 @@ type MarkProps = {
   inverted?: boolean
 }
 
-export function GenkiForestLegacyMark({ className = '', inverted = false }: Omit<MarkProps, 'compact'>) {
+export function GenkiForestOfficialMark({ className = '', inverted = false }: Omit<MarkProps, 'compact'>) {
   return (
     <span
-      aria-label="元気森林"
-      className={`genki-legacy-mark${inverted ? ' is-inverted' : ''}${className ? ` ${className}` : ''}`}
+      aria-label="元气森林"
+      className={`genki-official-mark${inverted ? ' is-inverted' : ''}${className ? ` ${className}` : ''}`}
       role="img"
     >
-      <strong>元<span>気</span>森林</strong>
-      <small>GENKI FOREST</small>
+      <img alt="" decoding="async" src="/brand/yuanqi-forest-official-transparent.png" />
     </span>
   )
 }

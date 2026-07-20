@@ -37,7 +37,7 @@ describe('ClimateJourney', () => {
     renderJourney()
 
     expect(screen.getByRole('heading', { name: '把今天的状态，调成一瓶饮料' })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: '元気森林' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '元气森林' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: '轻气候 Light Climate' })).toBeInTheDocument()
     expect(screen.queryByText('竞赛概念 · 非官方发布 · 非上市产品')).not.toBeInTheDocument()
     expect(screen.getByRole('img', { name: '轻气候三种感官气候原创艺术图' })).toHaveAttribute(

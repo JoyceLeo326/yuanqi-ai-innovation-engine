@@ -12,6 +12,30 @@ import {
   type VerifiedSourceCategory,
 } from './verified-sources'
 
+const trendVisualStories = [
+  {
+    alt: '夜间便利店里，通勤者站在冷饮冰柜前挑选饮料',
+    copy: '下班路过的人往往只停几秒。颜色先把目光接住，熟悉的口味再给他一个拿起这瓶的理由。',
+    eyebrow: '货架的一眼',
+    src: '/trends/convenience-fridge-observation.webp',
+    title: '冰柜门前，选择已经开始',
+  },
+  {
+    alt: '工作、通勤和朋友聚餐三种年轻人生活场景拼贴',
+    copy: '电脑前想清醒一点，路上想透口气，热闹时想把温度降下来。一天里，每个人都会遇见自己的小气候。',
+    eyebrow: '一天的三场天气',
+    src: '/trends/life-climate-collage.webp',
+    title: '情绪跟着场景慢慢换挡',
+  },
+  {
+    alt: '青梅、盐晶、茶样和饮料研发工具组成的食饮研究桌',
+    copy: '青梅的酸、盐晶的亮、茶香的回甘都要落回杯中。好看的故事，最后仍要经得起一口一口地试。',
+    eyebrow: '回到味道本身',
+    src: '/trends/food-research-desk.webp',
+    title: '灵感来到桌上，就该动手尝尝',
+  },
+] as const
+
 function VerifiedResearch() {
   const [activeCategory, setActiveCategory] = useState<VerifiedSourceCategory>('市场')
   const activeSources = getVerifiedSourcesByCategory(activeCategory)
@@ -102,6 +126,29 @@ export function TrendInsights() {
         <strong>这里的市场数字，都能点回原文</strong>
         <p>数字来自公开报告；口味和产品方向由 AI 整理，仍要经过打样和真人测试。</p>
       </div>
+
+      <section aria-labelledby="trend-life-title" className="trend-visual-stories">
+        <header>
+          <div>
+            <p className="eyebrow">先走进生活，再看数字</p>
+            <h2 id="trend-life-title">一瓶饮料，先在这些时刻被需要</h2>
+          </div>
+          <p>画面帮助我们找到场景，公开资料帮助我们判断方向，最后再把答案交给真实试喝。</p>
+        </header>
+        <div>
+          {trendVisualStories.map((story, index) => (
+            <article key={story.src}>
+              <img alt={story.alt} decoding="async" loading="lazy" src={story.src} />
+              <span>0{index + 1}</span>
+              <div>
+                <small>{story.eyebrow}</small>
+                <h3>{story.title}</h3>
+                <p>{story.copy}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section aria-labelledby="platform-sources-title" className="trend-panel source-panel real-facts-panel">
         <div className="section-heading">

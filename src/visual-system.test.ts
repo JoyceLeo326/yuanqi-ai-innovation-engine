@@ -4,6 +4,7 @@ import indexHtml from '../index.html?raw'
 import brandMarks from './components/BrandMarks.tsx?raw'
 import climateJourney from './features/climate/ClimateJourney.tsx?raw'
 import conceptWorkspace from './features/concepts/ProductConcept.tsx?raw'
+import productVisual from './features/concepts/ProductVisual.tsx?raw'
 import juryWorkspace from './features/jury/AiJury.tsx?raw'
 import marketingWorkspace from './features/marketing/MarketingWorkshop.tsx?raw'
 import overviewWorkspace from './features/overview/OverviewDashboard.tsx?raw'
@@ -17,7 +18,7 @@ describe('visual system delivery contracts', () => {
     expect(indexHtml).toMatch(/<meta name="description" content="[^"]+" \/>/)
     expect(indexHtml).toContain('<meta name="theme-color" content="#07120f" />')
     expect(indexHtml).toContain('<meta property="og:type" content="website" />')
-    expect(indexHtml).toContain('<meta property="og:title" content="轻气候 · 元气森林命题创新概念" />')
+    expect(indexHtml).toContain('<meta property="og:title" content="轻气候 · 三种生活里的天气" />')
     expect(indexHtml).toMatch(/<meta property="og:description" content="[^"]+" \/>/)
     expect(indexHtml).toContain(
       '<meta property="og:image" content="https://yuanqi-ai-innovation-engine.vercel.app/light-climate-atlas-v2.webp" />',
@@ -25,6 +26,8 @@ describe('visual system delivery contracts', () => {
     expect(indexHtml).toContain(
       '<link rel="canonical" href="https://yuanqi-ai-innovation-engine.vercel.app" />',
     )
+    expect(indexHtml).not.toContain('竞赛概念')
+    expect(indexHtml).not.toContain('非官方发布')
   })
 
   it('defines shared typography, spacing, surface, border, shadow, status, and touch tokens', () => {
@@ -60,11 +63,11 @@ describe('visual system delivery contracts', () => {
     expect(css).toMatch(/button[\s\S]*?min-height:\s*var\(--touch-target\)/)
   })
 
-  it('keeps the climate art, Japanese 気 product mark, motion, and stacked family logo responsive', () => {
+  it('keeps the climate art, motion, official parent brand, and stacked family logo responsive', () => {
     expect(climateJourney).toContain('/light-climate-atlas-v2.webp')
-    expect(climateJourney).toContain('GenkiForestLegacyMark')
+    expect(climateJourney).toContain('GenkiForestOfficialMark')
     expect(climateJourney).toContain('LightClimateMark')
-    expect(brandMarks).toContain('元気森林')
+    expect(brandMarks).toContain('元气森林')
     expect(brandMarks).toContain('light-climate-mark__light')
     expect(conceptWorkspace).toContain('light-climate-multipack.webp')
     expect(css).toContain('.climate-art-stage')
@@ -72,6 +75,25 @@ describe('visual system delivery contracts', () => {
     expect(css).toContain('@keyframes climate-rain-fall')
     expect(css).toMatch(/@media \(max-width: 820px\)[\s\S]*?\.climate-art-stage/)
     expect(css).toMatch(/@media \(max-width: 390px\)[\s\S]*?\.climate-art-stage/)
+  })
+
+  it('uses a dedicated airy light glyph on every bottle without moving the climate signature', () => {
+    expect(productVisual).toContain('ProductLightClimateLockup')
+    expect(productVisual).toContain('className="product-light-glyph"')
+    expect(productVisual).toContain('className="light-climate-mark__climate">气候</strong>')
+    expect(productVisual).not.toContain('<LightClimateMark className="product-family-lockup"')
+    expect(css).toContain('.product-light-glyph__breeze')
+  })
+
+  it('keeps all nine story scenes distinct and hides the obsolete lychee bottle below the live product layer', () => {
+    const storySources = [...marketingWorkspace.matchAll(/src: '([^']+)'/g)].map((match) => match[1])
+
+    expect(storySources).toHaveLength(9)
+    expect(new Set(storySources).size).toBe(9)
+    expect(css).toContain(
+      '.story-stage-picker button:nth-child(3):has(.product-visual[data-product="lychee"]) > img',
+    )
+    expect(css).toMatch(/data-product="lychee"[\s\S]*?clip-path:\s*inset\(0 0 47% 0\)/)
   })
 
   it('leads with friendly story language while keeping AI and human evidence separate', () => {

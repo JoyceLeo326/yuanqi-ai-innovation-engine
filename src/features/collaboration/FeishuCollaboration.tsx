@@ -1,4 +1,5 @@
 import { useAppState } from '../../state/AppStateContext'
+import { GenkiForestOfficialMark, LightClimateMark } from '../../components/BrandMarks'
 import { getCandidateById } from '../concepts/demo-candidates'
 import { ProductVisual } from '../concepts/ProductVisual'
 
@@ -32,6 +33,10 @@ export function FeishuCollaboration() {
       <section className="delivery-hub-hero">
         <img alt="轻气候共创工作室" src="/scenes/co-creation-studio.webp" />
         <div className="delivery-hub-copy">
+          <div className="delivery-brand-lockup">
+            <GenkiForestOfficialMark inverted />
+            <LightClimateMark compact inverted />
+          </div>
           <p className="eyebrow">Joyce × Jerry × 轻气候</p>
           <h2>让好想法，在同一份文档里继续长</h2>
           <p>故事、包装、真实反馈和下一步都收在一起。打开链接，团队看到的就是同一版。</p>
@@ -57,6 +62,9 @@ export function FeishuCollaboration() {
       <section aria-labelledby="shared-work-title" className="shared-work-section">
         <div className="shared-work-visual">
           <img alt="轻气候三款包装材料板" src="/scenes/package-material-board.webp" />
+          <div aria-label="同步展示三款最新瓶身" className="shared-work-products">
+            {candidates.map((item) => <ProductVisual candidate={item} compact key={item.id} />)}
+          </div>
           <span>三种气候，一套家族骨架</span>
         </div>
         <div className="shared-work-copy">

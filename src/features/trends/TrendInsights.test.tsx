@@ -26,6 +26,11 @@ describe('TrendInsights', () => {
 
     expect(screen.getByText('这里的市场数字，都能点回原文')).toBeInTheDocument()
 
+    const lifeStories = screen.getByRole('region', { name: '一瓶饮料，先在这些时刻被需要' })
+    expect(within(lifeStories).getByRole('img', { name: /通勤者站在冷饮冰柜前/ })).toHaveAttribute('src', '/trends/convenience-fridge-observation.webp')
+    expect(within(lifeStories).getByRole('img', { name: /工作、通勤和朋友聚餐/ })).toHaveAttribute('src', '/trends/life-climate-collage.webp')
+    expect(within(lifeStories).getByRole('img', { name: /食饮研究桌/ })).toHaveAttribute('src', '/trends/food-research-desk.webp')
+
     const sources = screen.getByRole('region', { name: '六个真数字，把机会讲明白' })
     for (const value of ['90%+', '双位数', '182%', '71%', '65%', '26%']) {
       expect(within(sources).getByText(value)).toBeInTheDocument()

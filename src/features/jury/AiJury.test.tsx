@@ -49,6 +49,10 @@ describe('AiJury', () => {
       'src',
       '/scenes/ai-jury-roundtable.webp',
     )
+    const perspectiveGallery = screen.getByRole('region', { name: '一张圆桌，慢慢听完三组声音' })
+    expect(within(perspectiveGallery).getByRole('img', { name: /大学生、健身用户和办公白领/ })).toHaveAttribute('src', '/jury/perspectives-life.webp')
+    expect(within(perspectiveGallery).getByRole('img', { name: /内容分享者、货架消费者和产品经理/ })).toHaveAttribute('src', '/jury/perspectives-decisions.webp')
+    expect(within(perspectiveGallery).getByRole('img', { name: /饮料研发、品牌设计和渠道运营/ })).toHaveAttribute('src', '/jury/perspectives-operations.webp')
   })
 
   it('shows required consumer and enterprise roles, dual scores, dimensions, opinions, risks, and suggestions', async () => {

@@ -23,16 +23,24 @@ function renderMarketing() {
 }
 
 describe('MarketingWorkshop', () => {
-  it('opens as an image-led three-scene story instead of a wall of asset descriptions', () => {
+  it('opens as three complete image-led story chapters', () => {
     renderMarketing()
 
     expect(screen.getByRole('heading', { name: '这瓶，会在哪个时刻被记住？' })).toBeInTheDocument()
-    const stagePicker = screen.getByRole('group', { name: '故事的三个画面' })
-    for (const scene of ['热浪里的第一眼', '打开以后的一口', '想发给朋友的瞬间']) {
+    const stagePicker = screen.getByRole('group', { name: '三段完整饮料故事' })
+    for (const scene of ['通勤清风', '运动回气', '分享一阵风']) {
       expect(within(stagePicker).getByRole('button', { name: scene })).toBeInTheDocument()
     }
-    expect(screen.getByRole('img', { name: '晴风青梅故事主画面' })).toHaveAttribute('src', '/stories/qingmei-commute.webp')
+    expect(screen.getByRole('img', { name: '晴风青梅盛夏通勤故事' })).toHaveAttribute('src', '/campaign/qingmei-transit-gate.webp')
     expect(screen.getByRole('img', { name: '青梅盐气泡轻补水完整瓶身概念设计' })).toBeInTheDocument()
+    expect(stagePicker.querySelectorAll('.story-card-product .product-visual')).toHaveLength(3)
+    const sceneImages = Array.from(stagePicker.querySelectorAll(':scope > button > img'))
+      .map((image) => image.getAttribute('src'))
+    expect(sceneImages).toEqual([
+      '/campaign/qingmei-transit-gate.webp',
+      '/campaign/qingmei-post-workout.webp',
+      '/social/qingmei-share.webp',
+    ])
     expect(screen.queryByText('演示数据')).not.toBeInTheDocument()
   })
 
@@ -40,9 +48,9 @@ describe('MarketingWorkshop', () => {
     const user = userEvent.setup()
     renderMarketing()
 
-    await user.click(screen.getByRole('button', { name: '打开以后的一口' }))
-    expect(screen.getByRole('img', { name: '青梅盐气的原料气泡微距' })).toHaveAttribute('src', '/details/qingmei-macro.webp')
-    expect(screen.getByText('盐晶闪一下，细气泡把酸香推近。')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '运动回气' }))
+    expect(screen.getByRole('img', { name: '晴风青梅运动后回气故事' })).toHaveAttribute('src', '/campaign/qingmei-post-workout.webp')
+    expect(screen.getAllByText('最后一组结束，青梅的酸和细气泡把呼吸一寸寸放松。')).toHaveLength(2)
 
     await user.click(screen.getByRole('button', { name: '听听这一幕' }))
     expect(playClimateTransition).toHaveBeenCalledWith('sunlit-breeze')
@@ -54,8 +62,8 @@ describe('MarketingWorkshop', () => {
 
     await user.click(screen.getByRole('button', { name: '换成桃雾微晴' }))
     expect(screen.getByTestId('marketing-state')).toHaveTextContent('candidate-peach-oolong:draft')
-    expect(screen.getByRole('img', { name: '桃雾微晴故事主画面' })).toHaveAttribute('src', '/stories/peach-afternoon.webp')
-    expect(screen.getByText('下午三点，雾散了一点')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '桃雾微晴午后工作故事' })).toHaveAttribute('src', '/campaign/peach-office-afternoon.webp')
+    expect(screen.getAllByText('光标停了一会儿，窗边的桃色光先慢慢亮起来。')).toHaveLength(2)
   })
 
   it('keeps the gentle story action connected to the shared workflow', async () => {

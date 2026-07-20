@@ -10,29 +10,26 @@ import { ProductVisual } from '../concepts/ProductVisual'
 const storyKitByCandidateId = {
   'candidate-plum-salt': {
     shortName: '晴风青梅',
-    title: '风从地铁口追上来',
     scenes: [
-      { label: '热浪里的第一眼', src: '/stories/qingmei-commute.webp', alt: '晴风青梅故事主画面', line: '鞋底还留着路面的热，树荫已经替你留了一阵风。' },
-      { label: '打开以后的一口', src: '/details/qingmei-macro.webp', alt: '青梅盐气的原料气泡微距', line: '盐晶闪一下，细气泡把酸香推近。' },
-      { label: '想发给朋友的瞬间', src: '/social/qingmei-share.webp', alt: '晴风青梅的朋友分享画面', line: '“刚出地铁，这口风来得正好。”' },
+      { label: '通勤清风', title: '风从地铁口追上来', src: '/campaign/qingmei-transit-gate.webp', alt: '晴风青梅盛夏通勤故事', line: '鞋底还留着路面的热，树荫已经替你留了一阵风。' },
+      { label: '运动回气', title: '汗停下，清醒慢慢回来', src: '/campaign/qingmei-post-workout.webp', alt: '晴风青梅运动后回气故事', line: '最后一组结束，青梅的酸和细气泡把呼吸一寸寸放松。' },
+      { label: '分享一阵风', title: '把这口风发给朋友', src: '/social/qingmei-share.webp', alt: '晴风青梅朋友分享故事', line: '刚出地铁，这口风来得正好。' },
     ],
   },
   'candidate-peach-oolong': {
     shortName: '桃雾微晴',
-    title: '下午三点，雾散了一点',
     scenes: [
-      { label: '低气压里的第一眼', src: '/stories/peach-afternoon.webp', alt: '桃雾微晴故事主画面', line: '光标停了一会儿，窗边的桃色光先慢慢亮起来。' },
-      { label: '打开以后的一口', src: '/details/peach-macro.webp', alt: '白桃乌龙的原料气泡微距', line: '桃香很轻，乌龙的焙火把思绪一页页翻回来。' },
-      { label: '想发给朋友的瞬间', src: '/social/peach-share.webp', alt: '桃雾微晴的朋友分享画面', line: '“下午没那么难熬了，分你一口晴天。”' },
+      { label: '午后三点', title: '低气压停在第三封邮件', src: '/campaign/peach-office-afternoon.webp', alt: '桃雾微晴午后工作故事', line: '光标停了一会儿，窗边的桃色光先慢慢亮起来。' },
+      { label: '露台微晴', title: '风把桃雾吹散了一点', src: '/campaign/peach-city-terrace.webp', alt: '桃雾微晴城市露台故事', line: '桃香很轻，乌龙的焙火把思绪一页页翻回来。' },
+      { label: '递一口晴天', title: '下午没那么难熬了', src: '/social/peach-share.webp', alt: '桃雾微晴朋友分享故事', line: '分你一口晴天，剩下的工作慢慢来。' },
     ],
   },
   'candidate-lychee-mint': {
     shortName: '冰雨荔枝',
-    title: '火锅正沸，冰雨刚好落下',
     scenes: [
-      { label: '热闹里的第一眼', src: '/stories/lychee-hotpot.webp', alt: '冰雨荔枝故事主画面', line: '热气和笑声一起冲高，窗外的雨把夜色洗亮。' },
-      { label: '打开以后的一口', src: '/details/lychee-macro.webp', alt: '荔枝薄荷的原料气泡微距', line: '荔枝甜香先到，薄荷和冰裂紧跟着落下。' },
-      { label: '想发给朋友的瞬间', src: '/social/lychee-share.webp', alt: '冰雨荔枝的朋友分享画面', line: '“锅还在沸，下一口已经凉快了。”' },
+      { label: '火锅正沸', title: '冰雨刚好落下来', src: '/campaign/lychee-hotpot-gathering.webp', alt: '冰雨荔枝火锅聚餐故事', line: '热气和笑声一起冲高，窗外的雨把夜色洗亮。' },
+      { label: '雨夜补给', title: '便利店的蓝光像一场雨', src: '/campaign/lychee-rainy-convenience.webp', alt: '冰雨荔枝雨夜便利店故事', line: '推开门，荔枝甜香先到，薄荷和冰感紧跟着落下。' },
+      { label: '笑声降温', title: '锅还在沸，下一口已经凉快了', src: '/social/lychee-share.webp', alt: '冰雨荔枝朋友分享故事', line: '雨落在肩上，笑声和气泡一起变得更清亮。' },
     ],
   },
 } as const
@@ -99,7 +96,7 @@ export function MarketingWorkshop() {
         <div className="story-canvas-product"><ProductVisual candidate={candidate} compact /></div>
         <div className="story-canvas-copy">
           <span>{storyKit.shortName}</span>
-          <h3>{storyKit.title}</h3>
+          <h3>{scene.title}</h3>
           <p>{scene.line}</p>
           <button aria-label="听听这一幕" aria-pressed={soundEnabled} onClick={toggleSound} type="button">
             <ClimateGlyph name={soundEnabled ? 'sound' : 'quiet'} />
@@ -108,7 +105,13 @@ export function MarketingWorkshop() {
         </div>
       </section>
 
-      <div aria-label="故事的三个画面" className="story-stage-picker" role="group">
+      <section className="story-chapter-heading">
+        <p className="eyebrow">三段生活，各有自己的画面</p>
+        <h3>同一瓶，在三个时刻被记住</h3>
+        <p>每一段都有自己的地点、人物、气候和画面。点开哪一张，哪一段就回到上面的主舞台。</p>
+      </section>
+
+      <div aria-label="三段完整饮料故事" className="story-stage-picker" role="group">
         {storyKit.scenes.map((item, index) => (
           <button
             aria-label={item.label}
@@ -118,8 +121,13 @@ export function MarketingWorkshop() {
             type="button"
           >
             <img alt="" src={item.src} />
-            <span>0{index + 1}</span>
-            <strong>{item.label}</strong>
+            <span>STORY 0{index + 1}</span>
+            <div aria-hidden="true" className="story-card-product"><ProductVisual candidate={candidate} compact /></div>
+            <div className="story-card-copy">
+              <small>{item.label}</small>
+              <strong>{item.title}</strong>
+              <p>{item.line}</p>
+            </div>
           </button>
         ))}
       </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { GenkiForestLegacyMark, LightClimateMark } from '../../components/BrandMarks'
+import { GenkiForestOfficialMark, LightClimateMark } from '../../components/BrandMarks'
 import { useAppState } from '../../state/AppStateContext'
 import { ProductVisual } from './ProductVisual'
 
@@ -43,7 +43,7 @@ const presentationByCandidateId = {
 function LightClimatePackMark() {
   return (
     <div className="package-brand-mark">
-      <GenkiForestLegacyMark className="package-parent-wordmark" />
+      <GenkiForestOfficialMark className="package-parent-wordmark" />
       <LightClimateMark className="package-light-climate" />
       <b>青梅 · 白桃乌龙 · 荔枝薄荷</b>
     </div>

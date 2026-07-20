@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { ClimateGlyph } from './components/ClimateGlyph'
+import { LightClimateMark } from './components/BrandMarks'
 import { ProductConcept } from './features/concepts/ProductConcept'
 import { AiJury } from './features/jury/AiJury'
 import { MarketingWorkshop } from './features/marketing/MarketingWorkshop'
@@ -21,11 +21,11 @@ function AppShell() {
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-story-brand">
-          <span aria-hidden="true" className="topbar-weather-mark"><ClimateGlyph name="sun" /></span>
-          <div>
-            <p className="brand">轻气候</p>
-            <span>把今天，调成一瓶饮料</span>
+          <div className="topbar-climate-emblem">
+            <i aria-hidden="true" className="topbar-climate-orbit" />
+            <LightClimateMark compact inverted />
           </div>
+          <p>把今天，调成一瓶饮料</p>
         </div>
       </header>
 

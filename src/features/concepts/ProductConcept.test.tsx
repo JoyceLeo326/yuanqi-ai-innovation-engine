@@ -75,7 +75,7 @@ describe('ProductConcept', () => {
       'src',
       '/scenes/light-climate-multipack.webp',
     )
-    expect(screen.getByRole('img', { name: '元気森林' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '元气森林' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: '轻气候 Light Climate' })).toBeInTheDocument()
   })
 

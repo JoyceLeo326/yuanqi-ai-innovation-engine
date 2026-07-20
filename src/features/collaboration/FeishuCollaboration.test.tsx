@@ -9,6 +9,11 @@ describe('FeishuCollaboration', () => {
     render(<AppStateProvider><FeishuCollaboration /></AppStateProvider>)
 
     expect(screen.getByRole('heading', { name: '让好想法，在同一份文档里继续长' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '轻气候共创工作室' })).toHaveAttribute('src', '/scenes/co-creation-studio.webp')
+    expect(screen.getByRole('img', { name: '元气森林' }).querySelector('img')).toHaveAttribute(
+      'src',
+      '/brand/yuanqi-forest-official-transparent.png',
+    )
     const links = screen.getByRole('region', { name: '从文档、代码到线上体验' })
     expect(within(links).getByRole('link', { name: '打开共创文档' })).toHaveAttribute(
       'href',
@@ -33,6 +38,7 @@ describe('FeishuCollaboration', () => {
     expect(within(sharedWork).getByText('JERRY')).toBeInTheDocument()
     expect(within(sharedWork).getByText('研究、连接、把依据说清楚')).toBeInTheDocument()
     expect(within(sharedWork).getByText('体验、实现、把产品做得好用')).toBeInTheDocument()
+    expect(within(sharedWork).getAllByRole('img', { name: /完整瓶身概念设计/ })).toHaveLength(3)
 
     const map = screen.getByRole('region', { name: '从一口天气，到一套能继续用的产品' })
     for (const item of ['三款完整包装', '三条独立故事', '真实反馈入口', '公开来源可回看', '三端线上体验']) {

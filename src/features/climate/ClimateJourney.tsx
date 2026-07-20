@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 
-import { GenkiForestLegacyMark, LightClimateMark } from '../../components/BrandMarks'
+import { GenkiForestOfficialMark, LightClimateMark } from '../../components/BrandMarks'
 import { ClimateGlyph } from '../../components/ClimateGlyph'
 import { useAppState } from '../../state/AppStateContext'
 import { getCandidateById } from '../concepts/demo-candidates'
@@ -83,7 +83,7 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
 
       <div className="climate-brandline">
         <div className="climate-brand-lockup">
-          <GenkiForestLegacyMark inverted />
+          <GenkiForestOfficialMark inverted />
           <i aria-hidden="true" />
           <LightClimateMark inverted />
         </div>
