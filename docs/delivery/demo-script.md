@@ -6,7 +6,7 @@
 
 ## 演示前准备
 
-1. 打开在线地址 `{{VERCEL_URL}}`（待发布后替换并提前验证）。
+1. 打开在线地址 [https://yuanqi-ai-innovation-engine.vercel.app](https://yuanqi-ai-innovation-engine.vercel.app)；该地址已完成生产部署与 HTTP 200 验证。
 2. 使用桌面浏览器，建议窗口宽度不低于 1280px；把页面缩放调整为可同时看到左侧导航和主操作区。
 3. 在“总览”点击“从头演示”，确认当前阶段为“趋势洞察”。
 4. 关闭无关标签页与通知；准备第二个标签页停留在“总览”，作为失败备用入口。

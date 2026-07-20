@@ -6,11 +6,11 @@
 
 ## 访问入口
 
-- 在线演示：[{{VERCEL_URL}}]({{VERCEL_URL}})
-- GitHub 仓库：[{{GITHUB_URL}}]({{GITHUB_URL}})
-- 飞书共创文档：[{{FEISHU_URL}}]({{FEISHU_URL}})
+- 在线演示：[https://yuanqi-ai-innovation-engine.vercel.app](https://yuanqi-ai-innovation-engine.vercel.app)
+- GitHub 仓库：[https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine](https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine)
+- 飞书共创文档：[元气森林 AI 饮品创新共创页](https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc)
 
-以上三个双花括号字段是交付链接占位符：发布完成后应全文替换为已验证的真实地址，不代表当前已经部署、推送或回填。
+Vercel 生产版本已于 2026-07-20 部署并返回 HTTP 200；GitHub 仓库已同步完整源码与交付材料。飞书链接用于团队共创归档。
 
 ## 功能矩阵
 

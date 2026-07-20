@@ -59,7 +59,7 @@
 
 - 技术栈：React 19、TypeScript 5、Vite 7、Vitest、Testing Library。
 - 运行方式：纯前端、确定性状态流、可重置、可载入完整案例。
-- 交付入口：在线演示 `{{VERCEL_URL}}`；源码 `{{GITHUB_URL}}`；飞书共创文档 `{{FEISHU_URL}}`。三者均为发布前待替换占位符，不表示已完成线上交付。
+- 交付入口：在线演示 [yuanqi-ai-innovation-engine.vercel.app](https://yuanqi-ai-innovation-engine.vercel.app)；源码 [JoyceLeo326/yuanqi-ai-innovation-engine](https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine)；[飞书共创文档](https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc)。
 
 ## 研究依据与使用边界
 

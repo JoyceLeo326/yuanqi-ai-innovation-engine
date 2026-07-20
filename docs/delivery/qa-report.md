@@ -1,7 +1,7 @@
 # 产品验收报告
 
 验收日期：2026-07-20  
-验收环境：Codex In-app Browser、Chromium 内核、本地 Vite 开发服务
+验收环境：Codex In-app Browser、Chromium 内核、本地 Vite 开发服务、Vercel 生产环境
 
 ## 自动化质量门禁
 
@@ -54,6 +54,14 @@
 - [移动端营销工坊](screenshots/10-marketing-mobile.png)
 - [移动端飞书协同](screenshots/11-feishu-mobile.png)
 
+## 生产环境验收
+
+- 生产地址：[https://yuanqi-ai-innovation-engine.vercel.app](https://yuanqi-ai-innovation-engine.vercel.app)
+- Vercel 部署：`dpl_8Ckb4gYZEkm9N9BZxMG3KGq2s7QQ`
+- 部署状态：`READY`，目标环境 `production`，框架识别为 Vite。
+- 在线首页：HTTP 200；HTML 标题、中文描述、JS/CSS 指纹资源与概念主视觉引用完整。
+- 对应远端版本：GitHub `main` 快照提交 `6ec2366142871253acc9cf6feed11a1c3710a92d`；链接回填后的最终文档提交将继续触发生产更新。
+
 ## 当前验收结论
 
-本地版本达到比赛演示与线上部署门槛。生产环境部署后仍需补做一次线上 URL、静态资源、刷新与核心交互冒烟测试，并将结果更新到本报告。
+当前版本达到比赛演示、源码交付与线上部署门槛。本地浏览器已完成七工作台、桌面/窄屏、完整案例与 0 控制台错误验收；Vercel 生产部署已就绪并完成服务端 HTTP 200 与静态入口核验。

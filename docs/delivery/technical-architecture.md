@@ -149,4 +149,4 @@ npm run build
 - 当前无需运行时环境变量。
 - 上线后验证：直接访问首页、刷新不报错、七工作台可切换、完整案例可载入、窄屏关键按钮可操作、控制台无敏感信息。
 
-线上地址使用 `{{VERCEL_URL}}`，源码地址使用 `{{GITHUB_URL}}`，飞书共创文档使用 `{{FEISHU_URL}}`；三者是发布清单中的显式占位符，只有在对应操作完成并验收后才能替换。
+生产地址为 [yuanqi-ai-innovation-engine.vercel.app](https://yuanqi-ai-innovation-engine.vercel.app)，源码位于 [JoyceLeo326/yuanqi-ai-innovation-engine](https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine)，项目过程与交付说明归档在[飞书共创文档](https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc)。

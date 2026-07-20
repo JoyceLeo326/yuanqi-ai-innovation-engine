@@ -4,14 +4,19 @@ import indexHtml from '../index.html?raw'
 import css from './styles.css?raw'
 
 describe('visual system delivery contracts', () => {
-  it('publishes stable competition metadata and the local concept image for link previews', () => {
+  it('publishes stable competition metadata and the production concept image for link previews', () => {
     expect(indexHtml).toContain('<title>元气森林 AI 饮品创新引擎｜新品闭环决策系统</title>')
     expect(indexHtml).toMatch(/<meta name="description" content="[^"]+" \/>/)
     expect(indexHtml).toContain('<meta name="theme-color" content="#07120f" />')
     expect(indexHtml).toContain('<meta property="og:type" content="website" />')
     expect(indexHtml).toContain('<meta property="og:title" content="元气森林 AI 饮品创新引擎" />')
     expect(indexHtml).toMatch(/<meta property="og:description" content="[^"]+" \/>/)
-    expect(indexHtml).toContain('<meta property="og:image" content="/concept-drinks-hero.png" />')
+    expect(indexHtml).toContain(
+      '<meta property="og:image" content="https://yuanqi-ai-innovation-engine.vercel.app/concept-drinks-hero.png" />',
+    )
+    expect(indexHtml).toContain(
+      '<link rel="canonical" href="https://yuanqi-ai-innovation-engine.vercel.app" />',
+    )
   })
 
   it('defines shared typography, spacing, surface, border, shadow, status, and touch tokens', () => {

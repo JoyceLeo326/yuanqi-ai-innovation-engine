@@ -1,6 +1,6 @@
 # 飞书共创文档回填稿
 
-> 用法：以下内容可整体追加到现有飞书共创文档。回填前请先把 `{{VERCEL_URL}}`、`{{GITHUB_URL}}`、`{{FEISHU_URL}}` 替换成验收通过的真实地址；三个字段当前只是显式占位符，不代表已经部署、推送或回填。
+> 归档说明：以下内容用于追加到现有飞书共创文档；在线演示、源码仓库与共创页均已替换为真实地址。
 
 ## 元气森林 AI 饮品创新引擎｜最终交付说明
 
@@ -73,16 +73,16 @@
 
 ### 7. 交付链接
 
-- 在线演示：`{{VERCEL_URL}}`
-- GitHub 源码：`{{GITHUB_URL}}`
-- 飞书共创文档：`{{FEISHU_URL}}`
+- 在线演示：[https://yuanqi-ai-innovation-engine.vercel.app](https://yuanqi-ai-innovation-engine.vercel.app)
+- GitHub 源码：[https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine](https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine)
+- 飞书共创文档：[https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc](https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc)
 
 链接替换完成后应分别验证：在线首页和刷新可访问；仓库权限符合提交要求且提交 SHA 可追溯；飞书文档已追加本段并保留编辑权限。
 
 ### 8. 待最终验收项
 
-- 执行完整测试与生产构建，保存最终通过记录。
-- 推送指定 GitHub 仓库并核对可见性。
-- 部署 Vercel 生产版本并完成桌面/窄屏冒烟测试。
+- 已完成 11 个测试文件、35 个测试与生产构建，并保存验收记录。
+- 已同步 GitHub 私有仓库并核对远端源码和 2.24 MB 主视觉资产。
+- 已部署 Vercel 生产版本；部署状态为 `READY`，首页与静态资源返回 HTTP 200。
 - 将本回填稿追加至现有飞书文档并替换全部链接占位符。
 - 在真实飞书接入前完成应用授权、最小权限、服务端密钥、幂等写入与审计设计。
