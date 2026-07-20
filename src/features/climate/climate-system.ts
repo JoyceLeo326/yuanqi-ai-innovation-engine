@@ -1,4 +1,6 @@
 export type ClimateProfileId = 'sunlit-breeze' | 'peach-haze' | 'ice-shower'
+export type ClimateCandidateId = 'candidate-plum-salt' | 'candidate-peach-oolong' | 'candidate-lychee-mint'
+export type ClimateTrendId = 'trend-daily-electrolyte' | 'trend-low-caffeine-focus' | 'trend-oriental-aroma'
 
 export type ClimateStoryFrame = {
   stage: '环境张力' | '开罐转场' | '情绪落点'
@@ -15,31 +17,35 @@ export type ClimateSoundRecipe = {
 
 export type ClimateProfile = {
   id: ClimateProfileId
-  candidateId: string
-  trendId: string
+  candidateId: ClimateCandidateId
+  trendId: ClimateTrendId
   name: string
   englishName: string
   moment: string
   response: string
-  sensoryTemperature: number
+  sensoryTemperature: {
+    value: number
+    unit: '°C'
+    qualifier: '感官体感'
+  }
   tasteFormula: string
   icon: 'sun' | 'cloud' | 'rain'
-  palette: {
+  palette: Readonly<{
     primary: string
     secondary: string
     glow: string
-  }
-  metrics: {
+  }>
+  metrics: Readonly<{
     清爽感: number
     气泡感: number
     情绪转场: number
-  }
+  }>
   sound: ClimateSoundRecipe
-  storyFrames: ClimateStoryFrame[]
+  storyFrames: readonly ClimateStoryFrame[]
   disclaimer: '感官气候演示 · 非实时天气'
 }
 
-export const climateProfiles: ClimateProfile[] = [
+export const climateProfiles = [
   {
     id: 'sunlit-breeze',
     candidateId: 'candidate-plum-salt',
@@ -48,7 +54,7 @@ export const climateProfiles: ClimateProfile[] = [
     englishName: 'SUNLIT BREEZE',
     moment: '暴晒通勤',
     response: '酸香像一阵风，把燥热轻轻切开。',
-    sensoryTemperature: 18,
+    sensoryTemperature: { value: 18, unit: '°C', qualifier: '感官体感' },
     tasteFormula: '青梅酸香 × 海盐回甘 × 细气泡',
     icon: 'sun',
     palette: { primary: '#d3f25a', secondary: '#5da86e', glow: '#f0ff9f' },
@@ -69,7 +75,7 @@ export const climateProfiles: ClimateProfile[] = [
     englishName: 'PEACH HAZE',
     moment: '午后低气压',
     response: '桃香透过茶雾，让思绪慢慢放晴。',
-    sensoryTemperature: 22,
+    sensoryTemperature: { value: 22, unit: '°C', qualifier: '感官体感' },
     tasteFormula: '白桃清甜 × 乌龙焙香 × 轻气泡',
     icon: 'cloud',
     palette: { primary: '#ff9f96', secondary: '#c88b6f', glow: '#ffe1cf' },
@@ -90,7 +96,7 @@ export const climateProfiles: ClimateProfile[] = [
     englishName: 'MINT SHOWER',
     moment: '热闹升温',
     response: '荔枝先甜，薄荷雨随后把情绪降温。',
-    sensoryTemperature: 12,
+    sensoryTemperature: { value: 12, unit: '°C', qualifier: '感官体感' },
     tasteFormula: '荔枝甜香 × 薄荷冰感 × 强气泡',
     icon: 'rain',
     palette: { primary: '#67e4d0', secondary: '#df6f87', glow: '#c4fff4' },
@@ -103,16 +109,16 @@ export const climateProfiles: ClimateProfile[] = [
     ],
     disclaimer: '感官气候演示 · 非实时天气',
   },
-]
+] as const satisfies readonly ClimateProfile[]
 
-export function getClimateProfileById(profileId: string) {
+export function getClimateProfileByIdOrDefault(profileId: string): ClimateProfile {
   return climateProfiles.find((profile) => profile.id === profileId) ?? climateProfiles[0]
 }
 
-export function getClimateProfileByCandidateId(candidateId: string) {
+export function getClimateProfileByCandidateIdOrDefault(candidateId: string): ClimateProfile {
   return climateProfiles.find((profile) => profile.candidateId === candidateId) ?? climateProfiles[0]
 }
 
 export function getClimateSoundRecipe(profileId: string) {
-  return getClimateProfileById(profileId).sound
+  return getClimateProfileByIdOrDefault(profileId).sound
 }
