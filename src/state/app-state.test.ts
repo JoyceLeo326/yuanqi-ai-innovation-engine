@@ -22,6 +22,15 @@ describe('createInitialAppState', () => {
     expect(state.firstRoundQuickTest).toEqual({ candidateId: null, sampleSize: 0, status: 'not-started' })
     expect(state.projectApproval).toEqual({ candidateId: null, status: 'pending' })
     expect(state.massProductionUnlocked).toBe(false)
+    expect(state.massMarketing).toEqual({ candidateId: null, status: 'locked' })
+    expect(state.secondRoundValidation).toEqual({ candidateId: null, sampleSize: 0, status: 'not-started' })
+    expect(state.feedbackLoop).toMatchObject({
+      candidateId: null,
+      status: 'not-applied',
+      currentVersion: 'V1.0',
+    })
+    expect(state.feedbackLoop.scoreHistory).toEqual([{ version: 'V1.0', score: 90 }])
+    expect(state.feedbackLoop.trendFeedbackRecords).toEqual([])
   })
 
   it('starts a complete workflow at trend discovery', () => {

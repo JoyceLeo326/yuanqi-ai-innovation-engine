@@ -27,6 +27,41 @@ export type ProjectApprovalState = {
   status: 'pending' | 'approved'
 }
 
+export type MassMarketingState = {
+  candidateId: string | null
+  status: 'locked' | 'ready' | 'generated'
+}
+
+export type SecondRoundValidationState = {
+  candidateId: string | null
+  sampleSize: number
+  status: 'not-started' | 'completed'
+}
+
+export type ProductVersion = 'V1.0' | 'V1.1'
+
+export type ProductScoreRecord = {
+  version: ProductVersion
+  score: number
+}
+
+export type TrendFeedbackRecord = {
+  id: string
+  source: 'second-round-demo'
+  sampleSize: 240
+  trendIds: string[]
+  signal: string
+  decision: string
+}
+
+export type FeedbackLoopState = {
+  candidateId: string | null
+  status: 'not-applied' | 'applied'
+  currentVersion: ProductVersion
+  scoreHistory: ProductScoreRecord[]
+  trendFeedbackRecords: TrendFeedbackRecord[]
+}
+
 export type WorkflowStageId =
   | 'trend-discovery'
   | 'product-concept'
@@ -61,6 +96,9 @@ export type AppState = {
   firstRoundQuickTest: FirstRoundQuickTestState
   projectApproval: ProjectApprovalState
   massProductionUnlocked: boolean
+  massMarketing: MassMarketingState
+  secondRoundValidation: SecondRoundValidationState
+  feedbackLoop: FeedbackLoopState
   workflow: WorkflowState
 }
 
@@ -75,6 +113,20 @@ const workflowStages: Array<Pick<WorkflowStage, 'id' | 'label'>> = [
   { id: 'feedback-loop', label: '结果回流' },
   { id: 'feishu-collaboration', label: '飞书协同' },
 ]
+
+export function getCandidateBaselineScore(candidateId: string) {
+  return candidateId === 'candidate-plum-salt' ? 90 : candidateId === 'candidate-peach-oolong' ? 91 : 88
+}
+
+export function createFeedbackLoopState(candidateId?: string): FeedbackLoopState {
+  return {
+    candidateId: null,
+    status: 'not-applied',
+    currentVersion: 'V1.0',
+    scoreHistory: [{ version: 'V1.0', score: getCandidateBaselineScore(candidateId ?? demoCandidates[0].id) }],
+    trendFeedbackRecords: [],
+  }
+}
 
 export function createInitialAppState(): AppState {
   return {
@@ -114,6 +166,9 @@ export function createInitialAppState(): AppState {
       status: 'pending',
     },
     massProductionUnlocked: false,
+    massMarketing: { candidateId: null, status: 'locked' },
+    secondRoundValidation: { candidateId: null, sampleSize: 0, status: 'not-started' },
+    feedbackLoop: createFeedbackLoopState(),
     workflow: {
       currentStage: 'trend-discovery',
       stages: workflowStages.map((stage, index) => ({
