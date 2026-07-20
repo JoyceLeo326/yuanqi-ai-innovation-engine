@@ -2,9 +2,97 @@ import { useState } from 'react'
 
 import { useAppState } from '../../state/AppStateContext'
 import { demoTrends, getTrendById, platformSources } from './demo-trends'
+import {
+  getVerifiedSourcesByCategory,
+  VERIFIED_RESEARCH_DATE,
+  verifiedSourceCategories,
+  type VerifiedSourceCategory,
+} from './verified-sources'
 
 function DemoBadge() {
   return <span className="metric-provenance">演示数据</span>
+}
+
+function VerifiedResearch() {
+  const [activeCategory, setActiveCategory] = useState<VerifiedSourceCategory>('市场')
+  const activeSources = getVerifiedSourcesByCategory(activeCategory)
+
+  return (
+    <section aria-labelledby="verified-research-title" className="trend-panel verified-research">
+      <div className="verified-research-heading">
+        <div>
+          <p className="eyebrow">VERIFIED RESEARCH</p>
+          <h2 id="verified-research-title">已核验外部证据</h2>
+          <p>研究截止 {VERIFIED_RESEARCH_DATE}</p>
+        </div>
+        <span className="verified-source-label">已核验外部来源 · 非实时抓取</span>
+      </div>
+
+      <div aria-label="外部证据分类" className="verified-source-tabs">
+        {verifiedSourceCategories.map((category) => (
+          <button
+            aria-pressed={activeCategory === category}
+            key={category}
+            onClick={() => setActiveCategory(category)}
+            type="button"
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      <div className="verified-source-grid">
+        {activeSources.map((source) => (
+          <article className="verified-source-card" key={source.url}>
+            <div className="verified-source-card-heading">
+              <span>{source.category}</span>
+              <a href={source.url} rel="noopener noreferrer" target="_blank">
+                {source.title}
+              </a>
+            </div>
+            <p className="verified-source-date">{source.publishedOrAccessed}</p>
+            <p>
+              <strong>支撑口径</strong>
+              {source.supports}
+            </p>
+            <p className="verified-source-boundary">
+              <strong>使用边界</strong>
+              {source.useBoundary}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function MarketingComplianceGuardrail() {
+  return (
+    <section aria-labelledby="marketing-guardrail-title" className="trend-panel marketing-guardrail">
+      <div className="guardrail-heading">
+        <p className="eyebrow">MARKETING SAFETY</p>
+        <h2 id="marketing-guardrail-title">营销合规护栏</h2>
+        <p>把法规约束前置到概念评审与营销文案生成，不把演示数据当作检测结论。</p>
+      </div>
+      <div className="guardrail-grid">
+        <article>
+          <span>01</span>
+          <h3>普通饮料功效禁区</h3>
+          <p>不得明示或暗示保健、疾病预防或治疗功能，也不得使用虚假专家背书或检测数据。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>无糖 / 低糖阈值</h3>
+          <p>现行 GB 28050-2011：液体低糖 ≤ 5g/100mL；无糖 ≤ 0.5g/100mL，声称须经配方或检测验证。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>2027 新标</h3>
+          <p>GB 28050-2025 于 2027-03-16 实施；原型可提前适配糖强制标示与盐油糖提示，但不得称为当前规则。</p>
+        </article>
+      </div>
+    </section>
+  )
 }
 
 export function TrendInsights() {
@@ -31,7 +119,7 @@ export function TrendInsights() {
             <p className="eyebrow">SIGNAL INPUT</p>
             <h2 id="platform-sources-title">平台数据源</h2>
           </div>
-          <span>5 类信号源 · 最近 30 天</span>
+          <span>5 类模拟信号源 · 演示周期 30 天</span>
         </div>
         <div className="source-grid">
           {platformSources.map((source) => (
@@ -48,11 +136,15 @@ export function TrendInsights() {
         </div>
       </section>
 
+      <VerifiedResearch />
+
+      <MarketingComplianceGuardrail />
+
       <div className="trend-content-grid">
         <section aria-labelledby="trend-ranking-title" className="trend-panel ranking-panel">
           <div className="section-heading compact">
             <div>
-              <p className="eyebrow">LIVE RANKING</p>
+              <p className="eyebrow">DEMO RANKING</p>
               <h2 id="trend-ranking-title">趋势 TOP10</h2>
             </div>
             <span>热度 / 周增长</span>
@@ -147,7 +239,7 @@ export function TrendInsights() {
             <div>
               <p className="eyebrow">TRACEABLE EVIDENCE</p>
               <h3>趋势证据链</h3>
-              <p>查看当前趋势的来源样本与信号摘要。</p>
+              <p>查看当前演示趋势的模拟来源样本与信号摘要。</p>
             </div>
             <button className="evidence-toggle" onClick={() => setShowEvidence((visible) => !visible)} type="button">
               {showEvidence ? '收起证据链' : '查看证据链'}
