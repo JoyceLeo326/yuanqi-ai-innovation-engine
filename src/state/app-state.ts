@@ -186,7 +186,7 @@ export function createInitialAppState(): AppState {
       },
     })),
     selectedCandidateId: demoCandidates[0].id,
-    selectedTrendId: 'trend-tea-fizz',
+    selectedTrendId: 'trend-daily-electrolyte',
     lightMarketingPrototype: {
       candidateId: null,
       status: 'draft',

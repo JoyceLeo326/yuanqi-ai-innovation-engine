@@ -28,13 +28,15 @@ describe('OverviewDashboard', () => {
       screen.getByRole('img', {
         name: '青梅盐气泡轻补水、白桃乌龙轻醒气泡茶与荔枝薄荷冰感气泡水三款 AI 生成概念饮品组合图',
       }),
-    ).toHaveAttribute('src', '/concept-drinks-hero.png')
+    ).toHaveAttribute('src', '/concept-drinks-hero.webp')
     expect(screen.getByText('AI 生成概念图 · 非上市产品')).toBeInTheDocument()
     const brandSystem = screen.getByRole('group', { name: '竞赛概念商标体系' })
     expect(within(brandSystem).getByText('元气森林')).toBeInTheDocument()
     expect(within(brandSystem).getByText('轻气候')).toBeInTheDocument()
     expect(within(brandSystem).getByText('LIGHT CLIMATE')).toBeInTheDocument()
     expect(within(brandSystem).getByText('竞赛概念商标体系')).toBeInTheDocument()
+    expect(within(brandSystem).getByRole('img', { name: '元气森林母品牌字标' })).toBeInTheDocument()
+    expect(within(brandSystem).getByRole('img', { name: '轻气候原创商标图形' })).toBeInTheDocument()
     for (const flavor of ['青梅盐气', '白桃乌龙', '荔枝薄荷']) {
       expect(within(brandSystem).getByText(flavor)).toBeInTheDocument()
     }

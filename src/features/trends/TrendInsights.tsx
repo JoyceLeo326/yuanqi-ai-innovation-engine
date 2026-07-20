@@ -108,7 +108,7 @@ export function TrendInsights() {
   return (
     <div className="trend-dashboard">
       <div className="demo-notice">
-        <span aria-hidden="true">DEMO SIGNAL LAB</span>
+        <span aria-hidden="true">SIMULATED SIGNAL STUDIO</span>
         <strong>本页全部指标均为演示数据</strong>
         <p>基于公开内容样本构造，仅用于产品流程演示，不代表真实市场结论。</p>
       </div>
@@ -144,7 +144,7 @@ export function TrendInsights() {
         <section aria-labelledby="trend-ranking-title" className="trend-panel ranking-panel">
           <div className="section-heading compact">
             <div>
-              <p className="eyebrow">DEMO RANKING</p>
+              <p className="eyebrow">SIMULATED RANKING</p>
               <h2 id="trend-ranking-title">趋势 TOP10</h2>
             </div>
             <span>热度 / 周增长</span>

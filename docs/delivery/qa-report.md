@@ -5,8 +5,11 @@
 
 ## 自动化质量门禁
 
-- `npm test -- --run`：11 个测试文件、35 个测试全部通过。
-- `npm run build`：TypeScript 检查与 Vite 生产构建通过，48 个模块完成构建。
+- `npm run lint`：ESLint 质量门禁通过，0 error / 0 warning。
+- `npm test`：12 个测试文件、40 个测试全部通过。
+- `npm run test:coverage`：语句 95.12%、分支 88.18%、函数 99.42%、行 94.75%，全部超过门槛。
+- `npm run build`：TypeScript 检查与 Vite 8.1.5 生产构建通过，35 个模块完成构建。
+- `npm audit --audit-level=moderate`：0 个已知漏洞。
 - `git diff --check`：通过，无空白错误。
 - 控制台错误：桌面与移动端完整案例流程均为 0 条。
 
@@ -53,14 +56,20 @@
 - [移动端总览](screenshots/09-overview-mobile.png)
 - [移动端营销工坊](screenshots/10-marketing-mobile.png)
 - [移动端飞书协同](screenshots/11-feishu-mobile.png)
+- [新版双层商标总览](screenshots/12-overview-brand-desktop.png)
+- [五步协同执行完成态](screenshots/13-feishu-executed-desktop.png)
+- [九角色 AI 陪审结果](screenshots/14-jury-nine-roles-desktop.png)
+- [全渠道量产营销素材](screenshots/15-mass-marketing-desktop.png)
+- [双轮验证与 V1.1 回流](screenshots/16-validation-feedback-desktop.png)
+- [移动端验证结果](screenshots/17-validation-feedback-mobile.png)
+- [移动端品牌首屏](screenshots/18-overview-brand-mobile.png)
 
 ## 生产环境验收
 
 - 生产地址：[https://yuanqi-ai-innovation-engine.vercel.app](https://yuanqi-ai-innovation-engine.vercel.app)
-- Vercel 部署：`dpl_8Ckb4gYZEkm9N9BZxMG3KGq2s7QQ`
-- 部署状态：`READY`，目标环境 `production`，框架识别为 Vite。
+- Vercel 项目：`yuanqi-ai-innovation-engine`；目标环境 `production`，框架识别为 Vite。
 - 在线首页：HTTP 200；HTML 标题、中文描述、JS/CSS 指纹资源与概念主视觉引用完整。
-- 对应远端版本：GitHub `main` 快照提交 `6ec2366142871253acc9cf6feed11a1c3710a92d`；链接回填后的最终文档提交将继续触发生产更新。
+- GitHub `main` 更新后由 Vercel 自动完成生产构建；最终交付以线上 `main` 和 Production 最新版本为准。
 
 ## 当前验收结论
 

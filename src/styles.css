@@ -1087,6 +1087,27 @@ h2 {
   font-size: 19px;
 }
 
+.trend-concept-bridge {
+  display: grid;
+  min-width: 250px;
+  gap: 4px;
+  padding: 11px 14px;
+  border: 1px solid rgb(116 232 173 / 28%);
+  border-radius: 10px;
+  background: rgb(17 56 42 / 72%);
+}
+
+.trend-concept-bridge span,
+.trend-concept-bridge small {
+  color: #8fb6a6;
+  font-size: 10px;
+}
+
+.trend-concept-bridge strong {
+  color: #bcffdb;
+  font-size: 13px;
+}
+
 .selected-concept-pill {
   display: grid;
   justify-items: end;
@@ -1131,6 +1152,20 @@ h2 {
 .concept-card.selected {
   border-color: #64d29e;
   box-shadow: 0 24px 70px rgb(40 151 102 / 18%);
+}
+
+.concept-card.trend-matched {
+  border-color: rgb(88 181 136 / 56%);
+}
+
+.trend-match-badge {
+  padding: 4px 7px;
+  border: 1px solid rgb(107 226 167 / 38%);
+  border-radius: 999px;
+  color: #a9f6cc;
+  background: rgb(27 85 60 / 74%);
+  font-size: 9px;
+  letter-spacing: 0.03em;
 }
 
 .concept-card.selected::before {
@@ -1667,6 +1702,10 @@ h2 {
   .selected-concept-pill {
     width: 100%;
     justify-items: start;
+  }
+
+  .trend-concept-bridge {
+    width: 100%;
   }
 
   .concept-comparison {
@@ -4935,6 +4974,9 @@ th {
 }
 
 .concept-parent-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   color: #f1fff8;
   font-size: 0.95rem;
   font-weight: var(--font-weight-bold);
@@ -4942,9 +4984,28 @@ th {
   line-height: 1.1;
 }
 
+.concept-parent-brand svg {
+  width: 1.8rem;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 10px rgb(142 231 189 / 20%));
+}
+
 .concept-family-mark {
   display: grid;
+  grid-template-columns: 2.55rem minmax(0, 1fr);
+  align-items: center;
   width: fit-content;
+  gap: 0.5rem;
+  color: #aaf2cf;
+}
+
+.concept-family-mark > svg {
+  width: 2.55rem;
+  filter: drop-shadow(0 0 14px rgb(101 214 162 / 24%));
+}
+
+.concept-family-wordmark {
+  display: grid;
   gap: 0.05rem;
 }
 
@@ -4957,7 +5018,7 @@ th {
   text-shadow: 0 0 18px rgb(101 214 162 / 28%);
 }
 
-.concept-family-mark span {
+.concept-family-wordmark span {
   color: #9bc9b5;
   font-family: var(--font-mono);
   font-size: 0.57rem;
@@ -5035,9 +5096,18 @@ th {
   font-size: 0.78rem;
 }
 
+.concept-brand-system .concept-parent-brand svg {
+  width: 1.45rem;
+}
+
 .concept-brand-system .concept-family-mark {
   grid-column: 2;
   grid-row: 1;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+}
+
+.concept-brand-system .concept-family-mark > svg {
+  width: 1.9rem;
 }
 
 .concept-brand-system .concept-family-mark strong {

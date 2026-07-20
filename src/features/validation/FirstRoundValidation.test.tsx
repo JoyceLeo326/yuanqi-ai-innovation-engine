@@ -81,7 +81,7 @@ describe('FirstRoundValidation', () => {
     expect(within(humanResults).getByText('样本量 48 人')).toBeInTheDocument()
     expect(within(humanResults).getByText('购买意愿')).toBeInTheDocument()
     expect(within(humanResults).getByText('口味期待')).toBeInTheDocument()
-    expect(screen.getByTestId('validation-state')).toHaveTextContent('completed:completed:48:pending:locked:first-validation')
+    expect(screen.getByTestId('validation-state')).toHaveTextContent('completed:completed:48:pending:locked:project-approval')
   })
 
   it('confirms project approval, advances shared workflow, and unlocks mass production without rendering assets early', async () => {

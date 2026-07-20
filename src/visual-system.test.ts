@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
 import indexHtml from '../index.html?raw'
+import conceptWorkspace from './features/concepts/ProductConcept.tsx?raw'
+import juryWorkspace from './features/jury/AiJury.tsx?raw'
+import marketingWorkspace from './features/marketing/MarketingWorkshop.tsx?raw'
+import overviewWorkspace from './features/overview/OverviewDashboard.tsx?raw'
+import trendWorkspace from './features/trends/TrendInsights.tsx?raw'
+import validationWorkspace from './features/validation/FirstRoundValidation.tsx?raw'
 import css from './styles.css?raw'
 
 describe('visual system delivery contracts', () => {
@@ -12,7 +18,7 @@ describe('visual system delivery contracts', () => {
     expect(indexHtml).toContain('<meta property="og:title" content="元气森林 AI 饮品创新引擎" />')
     expect(indexHtml).toMatch(/<meta property="og:description" content="[^"]+" \/>/)
     expect(indexHtml).toContain(
-      '<meta property="og:image" content="https://yuanqi-ai-innovation-engine.vercel.app/concept-drinks-hero.png" />',
+      '<meta property="og:image" content="https://yuanqi-ai-innovation-engine.vercel.app/concept-drinks-hero.webp" />',
     )
     expect(indexHtml).toContain(
       '<link rel="canonical" href="https://yuanqi-ai-innovation-engine.vercel.app" />',
@@ -57,5 +63,37 @@ describe('visual system delivery contracts', () => {
     expect(css).toMatch(/\.concept-brand-system\s*\{[\s\S]*?display:\s*grid/)
     expect(css).toMatch(/@media \(max-width: 1280px\)[\s\S]*?\.overview-brand-system\s*\{/)
     expect(css).toMatch(/@media \(max-width: 390px\)[\s\S]*?\.overview-brand-system\s*\{/)
+  })
+
+  it('presents a complete competition edition while keeping simulated outputs explicit', () => {
+    expect(overviewWorkspace).toContain('COMPETITION EDITION / END-TO-END DECISION OS')
+    expect(overviewWorkspace).toContain('FLOW CONTROL')
+
+    const workspaceSources = [
+      overviewWorkspace,
+      trendWorkspace,
+      conceptWorkspace,
+      marketingWorkspace,
+      juryWorkspace,
+      validationWorkspace,
+    ].join('\n')
+
+    for (const demoOnlyLabel of [
+      'COMPETITION DEMO',
+      'DEMO CONTROL',
+      'DEMO SIGNAL LAB',
+      'DEMO CONCEPT LAB',
+      'DEMO CREATIVE LAB',
+      'DEMO JURY LAB',
+      'HUMAN QUICK TEST DEMO',
+      'DEMO HUMAN SAMPLE RESULT',
+      'DETERMINISTIC DEMO',
+    ]) {
+      expect(workspaceSources).not.toContain(demoOnlyLabel)
+    }
+
+    expect(workspaceSources).toContain('SIMULATED DATA')
+    expect(workspaceSources).toContain('AI SIMULATION')
+    expect(workspaceSources).toContain('FIXED SAMPLE · NOT LIVE RESEARCH')
   })
 })

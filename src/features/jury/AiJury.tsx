@@ -31,7 +31,7 @@ export function AiJury() {
   return (
     <div className="jury-workbench">
       <div className="demo-notice">
-        <span aria-hidden="true">DEMO JURY LAB</span>
+        <span aria-hidden="true">AI JURY STUDIO / AI SIMULATION</span>
         <strong>本页基础产品与评分数据均为演示数据</strong>
         <p>陪审员是 AI 模拟角色，结果仅用于演示决策流程，不代表真实消费者或企业结论。</p>
       </div>

@@ -173,3 +173,24 @@ export const demoCandidates: CandidateProduct[] = [
 export function getCandidateById(candidates: CandidateProduct[], candidateId: string) {
   return candidates.find((candidate) => candidate.id === candidateId) ?? candidates[0]
 }
+
+export function rankCandidatesByTrend(candidates: CandidateProduct[], trendId: string) {
+  return candidates
+    .map((candidate, index) => ({
+      candidate,
+      index,
+      directlyMatches: candidate.trendEvidence.some((evidence) => evidence.trendId === trendId),
+    }))
+    .sort((left, right) => Number(right.directlyMatches) - Number(left.directlyMatches) || left.index - right.index)
+    .map(({ candidate }) => candidate)
+}
+
+export function getRecommendedCandidateIdForTrend(
+  candidates: CandidateProduct[],
+  trendId: string,
+  fallbackCandidateId: string,
+) {
+  return candidates.find((candidate) =>
+    candidate.trendEvidence.some((evidence) => evidence.trendId === trendId),
+  )?.id ?? fallbackCandidateId
+}

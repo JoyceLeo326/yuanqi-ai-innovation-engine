@@ -49,14 +49,18 @@ export function ProductVisual({ candidate, compact = false }: { candidate: Candi
           <path d="M102 163 L115 149 L123 166 L139 148 L153 165 L165 151" fill="none" stroke={candidate.visual.primary} strokeWidth="4" />
         </g>
       )}
-      <text fill="#f4fff9" fontFamily="sans-serif" fontSize="9" fontWeight="700" letterSpacing="1.5" textAnchor="middle" x="130" y="201">
-        GENKI FOREST
-      </text>
-      <text fill={candidate.visual.accent} fontFamily="sans-serif" fontSize="13" fontWeight="700" textAnchor="middle" x="130" y="220">
-        {candidate.name.slice(0, 4)}
-      </text>
+      <g aria-hidden="true" transform="translate(101 184)">
+        <circle cx="7" cy="7" fill="#f4fff9" r="7" />
+        <text fill="#0a2118" fontFamily="sans-serif" fontSize="7" fontWeight="900" textAnchor="middle" x="7" y="9.5">気</text>
+        <text fill="#f4fff9" fontFamily="sans-serif" fontSize="8" fontWeight="800" letterSpacing="1" x="18" y="10">元气森林</text>
+      </g>
+      <g aria-hidden="true" transform="translate(100 204)">
+        <circle cx="7" cy="7" fill="none" r="6.3" stroke={candidate.visual.accent} strokeWidth="1" />
+        <path d="M2.5 8c2-2.6 3.6-2.6 5.5 0s3.8 2.6 5.5 0" fill="none" stroke={candidate.visual.accent} strokeLinecap="round" strokeWidth="1.1" />
+        <text fill={candidate.visual.accent} fontFamily="sans-serif" fontSize="12" fontWeight="800" letterSpacing="1" x="18" y="10.5">轻气候</text>
+      </g>
       <text fill="#e8f2ed" fontFamily="monospace" fontSize="7" letterSpacing="1" textAnchor="middle" x="130" y="235">
-        CONCEPT / DEMO
+        CONCEPT STUDY / NOT FOR SALE
       </text>
     </svg>
   )
