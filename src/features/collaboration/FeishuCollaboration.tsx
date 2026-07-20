@@ -84,8 +84,8 @@ export function FeishuCollaboration() {
           <SectionHeading id="bitable-title" title="候选产品多维表" />
           <div className="record-meta"><span>候选 / 验证 / 版本统一视图</span><b>{feishuSync.bitable.status === 'synced' ? `${feishuSync.bitable.recordCount} 条演示记录` : '同步预览'}</b></div>
           <div className="bitable-preview" role="table" aria-label="候选产品多维表预览">
-            <div className="bitable-row bitable-header" role="row"><span>维度</span><span>当前值</span><span>来源</span></div>
-            {collaborationPackage.bitableRows.map((row) => <div className="bitable-row" key={row.dimension} role="row"><strong>{row.dimension}</strong><span>{row.value}</span><small>{row.source}</small></div>)}
+            <div className="bitable-row bitable-header" role="row"><span role="columnheader">维度</span><span role="columnheader">当前值</span><span role="columnheader">来源</span></div>
+            {collaborationPackage.bitableRows.map((row) => <div className="bitable-row" key={row.dimension} role="row"><strong role="cell">{row.dimension}</strong><span role="cell">{row.value}</span><small role="cell">{row.source}</small></div>)}
           </div>
         </section>
       </div>

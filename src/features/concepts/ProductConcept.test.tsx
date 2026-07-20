@@ -6,9 +6,14 @@ import { AppStateProvider, useAppState } from '../../state/AppStateContext'
 import { ProductConcept } from './ProductConcept'
 
 function SelectedCandidateProbe() {
-  const { selectedCandidateId } = useAppState()
+  const { selectTrend, selectedCandidateId } = useAppState()
 
-  return <output data-testid="selected-candidate-id">{selectedCandidateId}</output>
+  return (
+    <>
+      <button onClick={() => selectTrend('trend-tea-fizz')} type="button">测试选择真茶气泡趋势</button>
+      <output data-testid="selected-candidate-id">{selectedCandidateId}</output>
+    </>
+  )
 }
 
 function renderProductConcept() {
@@ -39,6 +44,8 @@ describe('ProductConcept', () => {
       expect(within(brandSystem).getByText('轻气候')).toBeInTheDocument()
       expect(within(brandSystem).getByText('LIGHT CLIMATE')).toBeInTheDocument()
       expect(within(brandSystem).getByText(flavor)).toBeInTheDocument()
+      expect(within(brandSystem).getByRole('img', { name: '元气森林母品牌字标' })).toBeInTheDocument()
+      expect(within(brandSystem).getByRole('img', { name: '轻气候原创商标图形' })).toBeInTheDocument()
     }
 
     for (const field of [
@@ -71,5 +78,23 @@ describe('ProductConcept', () => {
     expect(peachCandidate).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByTestId('selected-candidate-id')).toHaveTextContent('candidate-peach-oolong')
     expect(screen.getByText('已选概念：白桃乌龙轻醒气泡茶')).toBeInTheDocument()
+  })
+
+  it('prioritizes and explains the concepts that directly match the selected trend', async () => {
+    const user = userEvent.setup()
+    renderProductConcept()
+
+    await user.click(screen.getByRole('button', { name: '测试选择真茶气泡趋势' }))
+
+    expect(screen.getByText('当前趋势：真茶气泡化')).toBeInTheDocument()
+    expect(screen.getByText('2 款直接匹配')).toBeInTheDocument()
+    expect(screen.getAllByText('与当前趋势直接匹配')).toHaveLength(2)
+    expect(screen.getByTestId('selected-candidate-id')).toHaveTextContent('candidate-peach-oolong')
+
+    const headings = within(screen.getByRole('region', { name: '候选产品对比' })).getAllByRole('heading', {
+      level: 3,
+    })
+    expect(headings[0]).toHaveTextContent('白桃乌龙轻醒气泡茶')
+    expect(headings[1]).toHaveTextContent('荔枝薄荷冰感气泡水')
   })
 })

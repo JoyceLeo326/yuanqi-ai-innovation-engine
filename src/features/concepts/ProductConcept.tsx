@@ -1,5 +1,7 @@
 import { useAppState } from '../../state/AppStateContext'
+import { getTrendById } from '../trends/demo-trends'
 import { ConceptBrandSystem } from './ConceptBrandSystem'
+import { rankCandidatesByTrend } from './demo-candidates'
 import { ProductVisual } from './ProductVisual'
 
 const flavorMarkByCandidateId: Record<string, string> = {
@@ -18,13 +20,18 @@ const comparisonFields = [
 ] as const
 
 export function ProductConcept() {
-  const { candidates, selectedCandidateId, selectCandidate } = useAppState()
+  const { candidates, selectedCandidateId, selectedTrendId, selectCandidate } = useAppState()
   const selectedCandidate = candidates.find((candidate) => candidate.id === selectedCandidateId) ?? candidates[0]
+  const selectedTrend = getTrendById(selectedTrendId)
+  const rankedCandidates = rankCandidatesByTrend(candidates, selectedTrendId)
+  const directMatchCount = rankedCandidates.filter((candidate) =>
+    candidate.trendEvidence.some((evidence) => evidence.trendId === selectedTrendId),
+  ).length
 
   return (
     <div className="concept-workbench">
       <div className="demo-notice">
-        <span aria-hidden="true">DEMO CONCEPT LAB</span>
+        <span aria-hidden="true">CONCEPT STUDIO / SIMULATED DATA</span>
         <strong>本页全部产品信息均为演示数据</strong>
         <p>候选概念用于流程与评审演示，配方、价格和渠道尚未经过真实商业验证。</p>
       </div>
@@ -34,6 +41,11 @@ export function ProductConcept() {
           <p className="eyebrow">CONCEPT COMPARISON</p>
           <h2>三款候选并行对比</h2>
         </div>
+        <div className="trend-concept-bridge">
+          <span>当前趋势：{selectedTrend.name}</span>
+          <strong>{directMatchCount} 款直接匹配</strong>
+          <small>匹配概念已自动前置，选择后进入轻量营销验证</small>
+        </div>
         <div className="selected-concept-pill">
           <span>已选概念</span>
           <strong>{selectedCandidate.name}</strong>
@@ -41,15 +53,21 @@ export function ProductConcept() {
       </div>
 
       <section aria-label="候选产品对比" className="concept-comparison">
-        {candidates.map((candidate) => {
+        {rankedCandidates.map((candidate) => {
           const selected = candidate.id === selectedCandidateId
+          const directlyMatches = candidate.trendEvidence.some((evidence) => evidence.trendId === selectedTrendId)
 
           return (
-            <article className={selected ? 'concept-card selected' : 'concept-card'} key={candidate.id}>
+            <article
+              className={`concept-card${selected ? ' selected' : ''}${directlyMatches ? ' trend-matched' : ''}`}
+              key={candidate.id}
+            >
               <header className="concept-card-header">
                 <div>
                   <span className="concept-code">{candidate.code}</span>
-                  <span className="metric-provenance">演示数据</span>
+                  <span className={directlyMatches ? 'trend-match-badge' : 'metric-provenance'}>
+                    {directlyMatches ? '与当前趋势直接匹配' : '相邻机会候选'}
+                  </span>
                 </div>
                 <h3>{candidate.name}</h3>
               </header>

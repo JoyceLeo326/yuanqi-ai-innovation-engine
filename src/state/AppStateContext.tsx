@@ -1,5 +1,6 @@
 import { createContext, type ReactNode, useCallback, useContext, useMemo, useState } from 'react'
 
+import { getRecommendedCandidateIdForTrend } from '../features/concepts/demo-candidates'
 import {
   createFeedbackLoopState,
   createCompleteCaseState,
@@ -46,11 +47,41 @@ function advanceWorkflow(state: AppState, currentStage: AppState['workflow']['cu
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(createInitialAppState)
   const selectTrend = useCallback((trendId: string) => {
-    setState((current) => ({ ...current, selectedTrendId: trendId }))
+    setState((current) => {
+      const selectedCandidateId = getRecommendedCandidateIdForTrend(
+        current.candidates,
+        trendId,
+        current.selectedCandidateId,
+      )
+
+      return {
+        ...current,
+        selectedTrendId: trendId,
+        selectedCandidateId,
+        lightMarketingPrototype: { candidateId: null, status: 'draft' },
+        juryReview: { candidateId: null, status: 'not-run' },
+        firstRoundQuickTest: { candidateId: null, sampleSize: 0, status: 'not-started' },
+        projectApproval: { candidateId: null, status: 'pending' },
+        massProductionUnlocked: false,
+        massMarketing: { candidateId: null, status: 'locked' },
+        secondRoundValidation: { candidateId: null, sampleSize: 0, status: 'not-started' },
+        feedbackLoop: createFeedbackLoopState(selectedCandidateId),
+        feishuSync: createInitialFeishuSyncState(),
+        workflow: advanceWorkflow(current, 'product-concept'),
+      }
+    })
   }, [])
   const selectCandidate = useCallback((candidateId: string) => {
     setState((current) => {
       if (!current.candidates.some((candidate) => candidate.id === candidateId)) {
+        return current
+      }
+
+      if (
+        current.selectedCandidateId === candidateId &&
+        current.workflow.currentStage !== 'trend-discovery' &&
+        current.workflow.currentStage !== 'product-concept'
+      ) {
         return current
       }
 
@@ -69,6 +100,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         secondRoundValidation: { candidateId: null, sampleSize: 0, status: 'not-started' },
         feedbackLoop: createFeedbackLoopState(candidateId),
         feishuSync: createInitialFeishuSyncState(),
+        workflow: advanceWorkflow(current, 'light-marketing'),
       }
     })
   }, [])
@@ -87,6 +119,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       secondRoundValidation: { candidateId: null, sampleSize: 0, status: 'not-started' },
       feedbackLoop: createFeedbackLoopState(current.selectedCandidateId),
       feishuSync: createInitialFeishuSyncState(),
+      workflow: advanceWorkflow(current, 'light-marketing'),
     }))
   }, [])
   const confirmLightMarketingPrototype = useCallback(() => {
@@ -137,7 +170,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
           sampleSize: 48,
           status: 'completed',
         },
-        workflow: advanceWorkflow(current, 'first-validation'),
+        workflow: advanceWorkflow(current, 'project-approval'),
       }
     })
   }, [])
@@ -446,6 +479,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>
 }
 
+// Hook and provider intentionally share the context module so every workspace uses one state contract.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAppState() {
   const state = useContext(AppStateContext)
 

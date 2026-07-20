@@ -188,9 +188,9 @@ function MassMarketing({ candidate }: { candidate: CandidateProduct }) {
         <section aria-labelledby="content-matrix-title" className="mass-asset-card content-matrix-card">
           <AssetHeading eyebrow="AUDIENCE × SCENE × CONTENT" id="content-matrix-title" index="M06" title="人群 × 场景 × 内容矩阵" />
           <div className="matrix-table" role="table" aria-label="人群场景内容矩阵">
-            <div className="matrix-row matrix-header" role="row"><span>人群</span><span>场景</span><span>内容</span><span>形式 / CTA</span></div>
+            <div className="matrix-row matrix-header" role="row"><span role="columnheader">人群</span><span role="columnheader">场景</span><span role="columnheader">内容</span><span role="columnheader">形式 / CTA</span></div>
             {marketingPackage.contentMatrix.map((row) => (
-              <div className="matrix-row" key={`${row.audience}-${row.scene}`} role="row"><strong>{row.audience}</strong><span>{row.scene}</span><p>{row.content}</p><span>{row.format}<b>{row.cta}</b></span></div>
+              <div className="matrix-row" key={`${row.audience}-${row.scene}`} role="row"><strong role="cell">{row.audience}</strong><span role="cell">{row.scene}</span><p role="cell">{row.content}</p><span role="cell">{row.format}<b>{row.cta}</b></span></div>
             ))}
           </div>
         </section>
@@ -212,7 +212,7 @@ export function MarketingWorkshop() {
   return (
     <div className="marketing-workbench">
       <div className="demo-notice">
-        <span aria-hidden="true">DEMO CREATIVE LAB</span>
+        <span aria-hidden="true">CREATIVE STUDIO / SIMULATED DATA</span>
         <strong>本页全部营销内容均为演示数据</strong>
         <p>素材按候选产品与流程版本结构化生成，正式投放前仍需完成品牌、法务与产品合规审核。</p>
       </div>

@@ -99,7 +99,7 @@ export function FirstRoundValidation() {
         <section className="validation-panel quick-test-control">
           <div className="validation-panel-heading">
             <div>
-              <p className="eyebrow">HUMAN QUICK TEST DEMO</p>
+              <p className="eyebrow">FIXED SAMPLE · NOT LIVE RESEARCH</p>
               <h3>48 人真人快测演示</h3>
             </div>
             <span className="source-badge human-source">真人样本 · 演示</span>
@@ -118,7 +118,7 @@ export function FirstRoundValidation() {
         <section aria-label="48 人真人快测演示结果" className="human-result-panel">
           <div className="human-result-heading">
             <div>
-              <p className="eyebrow">DEMO HUMAN SAMPLE RESULT</p>
+              <p className="eyebrow">FIXED SAMPLE · NOT LIVE RESEARCH</p>
               <h3>48 人真人快测演示结果</h3>
             </div>
             <div className="human-provenance">
@@ -182,7 +182,7 @@ export function FirstRoundValidation() {
       {secondRoundComplete ? (
         <section aria-label="第二轮验证结果" className="second-round-results">
           <div className="human-result-heading">
-            <div><p className="eyebrow">ROUND 02 RESULT / DETERMINISTIC DEMO</p><h3>第二轮验证结果</h3></div>
+            <div><p className="eyebrow">ROUND 02 RESULT / FIXED SAMPLE · NOT LIVE RESEARCH</p><h3>第二轮验证结果</h3></div>
             <div className="human-provenance"><span className="source-badge human-source">240 人固定演示样本</span><strong>非真实调研</strong></div>
           </div>
           <div className="second-round-body">

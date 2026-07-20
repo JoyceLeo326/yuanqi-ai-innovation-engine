@@ -46,7 +46,7 @@ describe('TrendInsights', () => {
     const user = userEvent.setup()
     renderTrendInsights()
 
-    expect(screen.getByTestId('selected-trend-id')).toHaveTextContent('trend-tea-fizz')
+    expect(screen.getByTestId('selected-trend-id')).toHaveTextContent('trend-daily-electrolyte')
 
     const emotionalReliefTrend = screen.getByRole('button', { name: /夜间情绪疗愈/ })
     await user.click(emotionalReliefTrend)
