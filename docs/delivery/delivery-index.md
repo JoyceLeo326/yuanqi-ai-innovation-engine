@@ -22,6 +22,7 @@
 | 技术说明 | [`technical-architecture.md`](technical-architecture.md) | React/Vite 架构、状态流、飞书适配、安全、合规、可观测与部署 | 技术附件/答辩 |
 | 演示脚本 | [`demo-script.md`](demo-script.md) | 3–5 分钟点击路径、讲解词和备用方案 | 现场演示 |
 | 飞书回填 | [`feishu-writeback.md`](feishu-writeback.md) | 可追加到现有共创文档的完整结构化内容 | 项目协作归档 |
+| 产品验收 | [`qa-report.md`](qa-report.md) | 自动化门禁、桌面/移动端浏览器验收与逐屏截图 | 提交前与答辩现场核验 |
 | 交付总表 | [`delivery-index.md`](delivery-index.md) | 全部材料索引与发布前检查 | 提交负责人核对 |
 | 需求基线 | [`video-derived-requirements.md`](../requirements/video-derived-requirements.md) | 视频需求与验收标准 | 需求追溯 |
 | 实施计划 | [`2026-07-19-ai-new-product-jury-demo.md`](../plans/2026-07-19-ai-new-product-jury-demo.md) | 技术路径、任务和验收 | 执行追溯 |

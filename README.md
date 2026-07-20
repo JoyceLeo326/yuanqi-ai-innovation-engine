@@ -86,4 +86,5 @@ npm run preview
 - [技术架构](docs/delivery/technical-architecture.md)
 - [3–5 分钟演示脚本](docs/delivery/demo-script.md)
 - [飞书回填稿](docs/delivery/feishu-writeback.md)
+- [产品验收报告与逐屏截图](docs/delivery/qa-report.md)
 - [交付索引与最终检查表](docs/delivery/delivery-index.md)
