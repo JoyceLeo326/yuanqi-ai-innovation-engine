@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.worktrees/
+.codex_tmp/
+*.log
+*.tsbuildinfo
+.DS_Store
