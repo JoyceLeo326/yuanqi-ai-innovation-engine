@@ -7990,9 +7990,6 @@ body {
 }
 .package-share-stage > img {
   object-position: center top;
-  clip-path: inset(0 0 55% 0);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0 28%, transparent 44%);
-  mask-image: linear-gradient(to bottom, #000 0 28%, transparent 44%);
 }
 .package-cold-mist {
   position: absolute;
@@ -8123,9 +8120,13 @@ body {
 .package-brand-mark > b { font-family: var(--font-mono); font-size: clamp(0.35rem, 0.8vw, 0.68rem); letter-spacing: 0.09em; }
 .package-brand-mark > b { margin-top: 0.75rem; }
 .package-share-stage::after {
-  background:
-    linear-gradient(90deg, rgb(4 10 9 / 82%), transparent 58%),
-    linear-gradient(0deg, rgb(4 10 9 / 68%), transparent 62%);
+  inset: auto auto 14% 3%;
+  width: min(54%, 36rem);
+  height: 54%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 36% 50%, rgb(4 10 9 / 76%) 0, rgb(4 10 9 / 48%) 34%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
 }
 .package-share-product {
   position: absolute;
@@ -8208,7 +8209,13 @@ body {
   .package-pack-stage > img { object-position: center; }
   .package-pack-stage figcaption { top: 35%; left: 22%; width: 56%; }
   .package-brand-mark > b { display: none; }
-  .package-share-stage::after { background: linear-gradient(0deg, rgb(4 10 9 / 90%) 0 35%, transparent 70%); }
+  .package-share-stage::after {
+    inset: auto auto -3% -16%;
+    width: 106%;
+    height: 42%;
+    background: radial-gradient(ellipse at 36% 66%, rgb(4 10 9 / 76%) 0, rgb(4 10 9 / 42%) 38%, transparent 72%);
+    filter: blur(14px);
+  }
   .package-share-product { right: 5%; bottom: 13%; width: min(35%, 165px); }
   .package-share-stage blockquote { top: auto; right: 34%; bottom: 1.5rem; left: 1.2rem; max-width: none; font-size: 1.4rem; transform: none; }
   .package-share-stage blockquote span { height: 1.2rem; font-size: 3rem; }
