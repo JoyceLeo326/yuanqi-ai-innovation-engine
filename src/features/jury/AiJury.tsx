@@ -1,25 +1,26 @@
 import { getCandidateById } from '../concepts/demo-candidates'
 import { getJuryReview, type JuryRole } from './demo-jury'
 import { useAppState } from '../../state/AppStateContext'
+import { VisualChapterStrip } from '../gallery/VisualChapterGallery'
 
 const juryPerspectiveVisuals = [
   {
     alt: '大学生、健身用户和办公白领三种生活视角',
-    copy: '课间、训练后、午后三点，同一种口味会遇见完全不同的身体感受和生活节奏。',
+    copy: '课间想解渴，训练后想缓口气，午后三点想清醒一点。同一瓶，走进的是三种生活。',
     roles: ['大学生', '健身用户', '办公白领'],
     src: '/jury/perspectives-life.webp',
     title: '先听听，真正会喝的人',
   },
   {
     alt: '内容分享者、货架消费者和产品经理三种消费决策视角',
-    copy: '有人先被画面种草，有人会比较价格，也有人追问这款产品为什么值得被留下。',
+    copy: '有人先看包装，有人先看价格，也有人会问：它凭什么让我再拿一次？',
     roles: ['内容分享', '价格判断', '产品取舍'],
     src: '/jury/perspectives-decisions.webp',
     title: '拿起一瓶之前，心里各有一杆秤',
   },
   {
     alt: '饮料研发、品牌设计和渠道运营三种产品落地视角',
-    copy: '配方要好喝，品牌要好记，冰柜里还要一眼被看见。三个环节一起顺起来，故事才走得到货架。',
+    copy: '配方要好喝，名字要好记，放进冰柜还得一眼看见。三件事都顺了，故事才走得到货架。',
     roles: ['配方研发', '品牌表达', '渠道运营'],
     src: '/jury/perspectives-operations.webp',
     title: '再看看，把它做好的人',
@@ -59,14 +60,14 @@ export function AiJury() {
         <div>
           <p className="eyebrow">九种生活，九种说法</p>
           <h2>同一瓶，听见九种生活</h2>
-          <p>先让不同视角把问题说开，再把真正的答案交给真人试喝。</p>
+          <p>九位 AI 先把喜欢和担心摊开说，最后还得让真实的人喝一口。</p>
           <SourceBadge>AI 角色模拟</SourceBadge>
         </div>
       </section>
 
       <section aria-labelledby="jury-perspective-title" className="jury-perspective-gallery">
         <header>
-          <div><p className="eyebrow">九个人，各自站在自己的生活里</p><h2 id="jury-perspective-title">一张圆桌，慢慢听完三组声音</h2></div>
+          <div><p className="eyebrow">先把九种生活带到桌边</p><h2 id="jury-perspective-title">一张圆桌，慢慢听完三组声音</h2></div>
           <SourceBadge>AI 角色模拟</SourceBadge>
         </header>
         <div className="jury-perspective-grid">
@@ -88,15 +89,17 @@ export function AiJury() {
         </div>
       </section>
 
+      <VisualChapterStrip placement="jury" />
+
       <section className="jury-run-panel">
         <div>
           <p className="eyebrow">大家要聊的是 / {candidate.code}</p>
           <h2>{candidate.name}</h2>
-          <p>一边站在喝的人这边，一边站在做产品的团队这边，听听两边各自怎么想。</p>
+          <p>有人关心第一口够不够好喝，也有人惦记它能不能走进冰柜。两边的话，都值得先听完。</p>
         </div>
         <div className="jury-run-state">
           <SourceBadge>AI 角色模拟</SourceBadge>
-          <strong>{reviewComplete ? '9 位 AI 都聊完了' : prototypeConfirmed ? '故事准备好了，随时可以开聊' : '先为这瓶饮料准备一个故事'}</strong>
+          <strong>{reviewComplete ? '9 位 AI 都聊完了' : prototypeConfirmed ? '故事准备好了，随时可以开聊' : '故事还没选好，先去讲故事'}</strong>
         </div>
         <button disabled={!prototypeConfirmed || reviewComplete} onClick={runAiJuryReview} type="button">
           {reviewComplete ? '大家的意见都在这里' : '请 9 位 AI 来聊聊'}
@@ -130,8 +133,8 @@ export function AiJury() {
           <section aria-label="六维评分" className="dimension-panel">
             <div className="jury-section-heading">
               <div>
-                <p className="eyebrow">换 6 个角度再看看</p>
-                <h3>6 个角度，一起看</h3>
+                <p className="eyebrow">好喝、好记，也要真的做得出来</p>
+                <h3>六个问题，一次看清</h3>
               </div>
               <SourceBadge>AI 角色模拟</SourceBadge>
             </div>
@@ -154,13 +157,13 @@ export function AiJury() {
           <section aria-label="每个人怎么说" className="role-opinion-panel">
             <div className="jury-section-heading">
               <div>
-                <p className="eyebrow">九种生活，九种说法</p>
-                <h3>听听每个人怎么说</h3>
+                <p className="eyebrow">分数背后，还有人的心里话</p>
+                <h3>九个人，把话慢慢说完</h3>
               </div>
               <SourceBadge>AI 角色模拟</SourceBadge>
             </div>
             <section aria-label="AI 消费者陪审员" className="role-group">
-              <h4>站在“想喝的人”这边 · 5 位</h4>
+              <h4>先听想喝的人 · 5 位</h4>
               <div className="consumer-role-grid">
                 {review.consumerRoles.map((role) => (
                   <RoleCard key={role.name} role={role} />
@@ -168,7 +171,7 @@ export function AiJury() {
               </div>
             </section>
             <section aria-label="AI 企业陪审员" className="role-group">
-              <h4>站在“要把它做好的人”这边 · 4 位</h4>
+              <h4>再听把它做出来的人 · 4 位</h4>
               <div className="enterprise-role-grid">
                 {review.enterpriseRoles.map((role) => (
                   <RoleCard key={role.name} role={role} />
@@ -181,7 +184,7 @@ export function AiJury() {
             <section aria-labelledby="jury-risks-title" className="jury-insight-card risk">
               <div className="jury-section-heading">
                 <div>
-                  <p className="eyebrow">有人会担心什么</p>
+                  <p className="eyebrow">喜欢之外，也听听犹豫</p>
                   <h3 id="jury-risks-title">还要小心这几件事</h3>
                 </div>
                 <SourceBadge>AI 角色模拟</SourceBadge>
@@ -195,7 +198,7 @@ export function AiJury() {
             <section aria-labelledby="jury-suggestions-title" className="jury-insight-card suggestion">
               <div className="jury-section-heading">
                 <div>
-                  <p className="eyebrow">下一版可以更好</p>
+                  <p className="eyebrow">把意见带回下一版</p>
                   <h3 id="jury-suggestions-title">试着这样改一改</h3>
                 </div>
                 <SourceBadge>AI 角色模拟</SourceBadge>
@@ -212,7 +215,7 @@ export function AiJury() {
         <section className="jury-empty-state">
           <SourceBadge>AI 角色模拟</SourceBadge>
           <h3>大家还没开始聊</h3>
-          <p>先准备好这瓶饮料的故事，再邀请 9 位 AI 角色说说喜欢什么、担心什么。</p>
+          <p>先去给这瓶饮料选一个故事，再回来听 9 位 AI 说说喜欢什么、还在犹豫什么。</p>
         </section>
       )}
     </div>

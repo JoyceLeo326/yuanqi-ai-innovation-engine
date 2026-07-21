@@ -44,11 +44,13 @@ function ProductLightClimateLockup() {
 
 export function ProductVisual({ candidate, compact = false }: { candidate: CandidateProduct; compact?: boolean }) {
   const art = productArt[candidate.id as keyof typeof productArt] ?? productArt['candidate-plum-salt']
+  const peachLayout = candidate.id === 'candidate-peach-oolong'
 
   return (
     <figure
       aria-label={`${candidate.name}完整瓶身概念设计`}
       className={`product-visual${compact ? ' compact' : ''}`}
+      data-label-layout={peachLayout ? 'peach-balanced' : undefined}
       data-product={candidate.visual.motif}
       role="img"
       style={{ '--product-accent': candidate.visual.primary } as CSSProperties}

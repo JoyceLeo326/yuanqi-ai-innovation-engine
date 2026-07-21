@@ -6,6 +6,7 @@ import { getClimateProfileByCandidateIdOrDefault } from '../climate/climate-syst
 import { playClimateTransition } from '../climate/climate-audio'
 import { getCandidateById } from '../concepts/demo-candidates'
 import { ProductVisual } from '../concepts/ProductVisual'
+import { VisualChapterStrip } from '../gallery/VisualChapterGallery'
 
 const storyKitByCandidateId = {
   'candidate-plum-salt': {
@@ -69,7 +70,7 @@ export function MarketingWorkshop() {
       <header className="story-studio-heading">
         <p className="eyebrow">三瓶饮料 · 三种生活里的天气</p>
         <h2>这瓶，会在哪个时刻被记住？</h2>
-        <p>先看见那个时刻，再靠近它的味道，最后留下一张想发给朋友的画面。</p>
+        <p>地铁口有风，午后有雾，火锅店外正下雨。先走进一个时刻，味道会在故事里慢慢出现。</p>
       </header>
 
       <div aria-label="选择要讲故事的口味" className="story-flavour-switch" role="group">
@@ -100,15 +101,15 @@ export function MarketingWorkshop() {
           <p>{scene.line}</p>
           <button aria-label="听听这一幕" aria-pressed={soundEnabled} onClick={toggleSound} type="button">
             <ClimateGlyph name={soundEnabled ? 'sound' : 'quiet'} />
-            {soundEnabled ? '声音正陪着这一幕' : '听听这一幕'}
+            {soundEnabled ? '现场声正在播放' : '听听这一幕'}
           </button>
         </div>
       </section>
 
       <section className="story-chapter-heading">
-        <p className="eyebrow">三段生活，各有自己的画面</p>
-        <h3>同一瓶，在三个时刻被记住</h3>
-        <p>每一段都有自己的地点、人物、气候和画面。点开哪一张，哪一段就回到上面的主舞台。</p>
+        <p className="eyebrow">同一瓶，走进三段生活</p>
+        <h3>风、雾和雨，各有一个被记住的时刻</h3>
+        <p>点开一张，那一刻的天气和味道就会回到上面的画面。</p>
       </section>
 
       <div aria-label="三段完整饮料故事" className="story-stage-picker" role="group">
@@ -132,13 +133,15 @@ export function MarketingWorkshop() {
         ))}
       </div>
 
+      <VisualChapterStrip placement="story" />
+
       <section className="story-copy-shelf">
-        <header><p className="eyebrow">发出去时，像朋友说话</p><h3>给这段故事的三句开场</h3></header>
+        <header><p className="eyebrow">发给朋友，像平时说话</p><h3>挑一句自然的开场</h3></header>
         <ol>{candidate.marketingPrototype.xiaohongshuTitles.map((title) => <li key={title}>{title}</li>)}</ol>
       </section>
 
       <details className="story-film-details">
-        <summary>把 15 秒慢慢展开</summary>
+        <summary>看看 15 秒里会发生什么</summary>
         <ol>
           {candidate.marketingPrototype.script15Seconds.map((beat) => (
             <li key={beat.time}><time>{beat.time}</time><span>{beat.line}</span></li>
@@ -147,7 +150,7 @@ export function MarketingWorkshop() {
       </details>
 
       <section className="story-action-bar">
-        <div><span>{status === 'draft' ? '还在你手里' : status === 'generated' ? '已经收好第一版' : '这版故事会继续往前走'}</span><strong>{candidate.marketingPrototype.slogan}</strong></div>
+        <div><span>{status === 'draft' ? '故事还在你手里' : status === 'generated' ? '第一版已经收好' : '它会带着这一刻继续往前走'}</span><strong>{candidate.marketingPrototype.slogan}</strong></div>
         {status === 'draft' ? (
           <button onClick={generateLightMarketingPrototype} type="button">把这段故事收好</button>
         ) : status === 'generated' ? (

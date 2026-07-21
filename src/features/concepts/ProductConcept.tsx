@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import { GenkiForestOfficialMark, LightClimateMark } from '../../components/BrandMarks'
 import { useAppState } from '../../state/AppStateContext'
+import { VisualChapterStrip } from '../gallery/VisualChapterGallery'
 import { ProductVisual } from './ProductVisual'
 
 type PackageView = 'shelf' | 'close' | 'pack' | 'share'
@@ -62,7 +63,7 @@ export function ProductConcept() {
       <header className="package-showcase-heading">
         <p className="eyebrow">轻气候 · 三种口味</p>
         <h2>冰柜门一打开，哪瓶先被你看见？</h2>
-        <p>先凭感觉拿一瓶。想看包装细节，再把它转到手里。</p>
+        <p>先跟着颜色和气候纹样选一瓶。喜欢的话，再拿近看看。</p>
       </header>
 
       <section aria-label="三款轻气候包装体验" className="package-experience" data-view={packageView}>
@@ -96,7 +97,7 @@ export function ProductConcept() {
                     type="button"
                   >
                     <ProductVisual candidate={candidate} compact />
-                    <span><strong>{item?.shortName ?? candidate.name}</strong><small>{selected ? '先拿这瓶' : '看看这瓶'}</small></span>
+                    <span><strong>{item?.shortName ?? candidate.name}</strong><small>{selected ? '已经拿好' : '拿起看看'}</small></span>
                   </button>
                 )
               })}
@@ -109,7 +110,7 @@ export function ProductConcept() {
             <img alt={presentation.macroAlt} src={presentation.macro} />
             <div className="package-close-product"><ProductVisual candidate={selectedCandidate} /></div>
             <div className="package-close-copy">
-              <span>拿近一点</span>
+              <span>拿到手里</span>
               <h3>{presentation.shortName}</h3>
               <p>{presentation.macroLine}</p>
               <ul aria-label="包装上能看到的气候线索">
@@ -149,13 +150,15 @@ export function ProductConcept() {
         </div>
       </section>
 
+      <VisualChapterStrip placement="product" />
+
       <details className="package-back-label">
-        <summary>翻到背面，再看一眼</summary>
+        <summary>再看看瓶背的小心思</summary>
         <div>
-          <p><span>谁会喜欢</span>{selectedCandidate.audience}</p>
-          <p><span>什么时候喝</span>{selectedCandidate.scenario}</p>
-          <p><span>喝起来</span>{selectedCandidate.flavor}</p>
-          <p><span>还要试试</span>{selectedCandidate.risks[0]}</p>
+          <p><span>适合谁</span>{selectedCandidate.audience}</p>
+          <p><span>哪一刻打开</span>{selectedCandidate.scenario}</p>
+          <p><span>第一口像什么</span>{selectedCandidate.flavor}</p>
+          <p><span>上线前再试</span>{selectedCandidate.risks[0]}</p>
         </div>
       </details>
 

@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/visual/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

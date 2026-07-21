@@ -7,6 +7,7 @@ import { MarketingWorkshop } from './features/marketing/MarketingWorkshop'
 import { TrendInsights } from './features/trends/TrendInsights'
 import { FirstRoundValidation } from './features/validation/FirstRoundValidation'
 import { FeishuCollaboration } from './features/collaboration/FeishuCollaboration'
+import { VisualChapterProvider } from './features/gallery/VisualChapterGallery'
 import { OverviewDashboard } from './features/overview/OverviewDashboard'
 import { getWorkspace, workspaces, type WorkspaceId } from './navigation/workspaces'
 import { AppStateProvider, useAppState } from './state/AppStateContext'
@@ -32,7 +33,7 @@ function AppShell() {
       <div className="workspace-layout">
         <aside className="sidebar">
           <nav aria-label="继续探索">
-            <p className="nav-label">想多看一点？</p>
+            <p className="nav-label">故事从这里继续</p>
             {workspaces.map((workspace, index) => (
               <button
                 aria-current={activeWorkspace === workspace.id ? 'page' : undefined}
@@ -54,10 +55,10 @@ function AppShell() {
           {active.id !== 'overview' && !['concepts', 'marketing', 'jury', 'validation', 'feishu'].includes(active.id) ? (
             <div className="workspace-heading">
               <div>
-                <p className="eyebrow">想多看一点 / {active.id.toUpperCase()}</p>
+                <p className="eyebrow">轻气候故事线 / {active.id.toUpperCase()}</p>
                 <h1>{active.heading}</h1>
               </div>
-              <span className="candidate-count">这里有 {candidates.length} 款饮料等你挑</span>
+              <span className="candidate-count">{candidates.length} 个口味，慢慢挑</span>
             </div>
           ) : null}
 
@@ -89,7 +90,9 @@ function AppShell() {
 export default function App() {
   return (
     <AppStateProvider>
-      <AppShell />
+      <VisualChapterProvider>
+        <AppShell />
+      </VisualChapterProvider>
     </AppStateProvider>
   )
 }
