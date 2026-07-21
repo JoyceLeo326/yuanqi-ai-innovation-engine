@@ -98,7 +98,7 @@ describe('visual system delivery contracts', () => {
 
   it('leads with friendly story language while keeping AI and human evidence separate', () => {
     expect(climateJourney).toContain('把今天的状态，调成一瓶饮料')
-    expect(climateJourney).toContain('七月的城市热得发亮')
+    expect(climateJourney).toContain('七月的城市晒得发亮')
     expect(overviewWorkspace).toContain('想看看这段体验是怎么做出来的？')
     expect(overviewWorkspace).toContain('你只管感受故事，繁琐的事交给它们')
 

@@ -4,6 +4,7 @@ import { GenkiForestOfficialMark, LightClimateMark } from '../../components/Bran
 import { ClimateGlyph } from '../../components/ClimateGlyph'
 import { useAppState } from '../../state/AppStateContext'
 import { getCandidateById } from '../concepts/demo-candidates'
+import { VisualChapterStrip } from '../gallery/VisualChapterGallery'
 import { playClimateTransition } from './climate-audio'
 import {
   climateProfiles,
@@ -93,7 +94,7 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
         <div className="climate-story-lead">
           <p className="climate-kicker">今天，想喝进哪一种天气？</p>
           <h2>把今天的状态，调成一瓶饮料</h2>
-          <p className="climate-lede">七月的城市热得发亮。风停在楼缝里，桃色云雾压低了午后的声音，下一场雨还在路上。你想从哪一种心情出发？</p>
+          <p className="climate-lede">七月的城市晒得发亮。地铁口的热风、窗边的桃色雾气、火锅店外将落的雨，都在等一口转场。今天，你想走进哪一种天气？</p>
 
           <div aria-label="选择今天的气候" className="climate-chooser" role="group">
             {climateProfiles.map((item) => (
@@ -147,7 +148,7 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
 
       <div className="climate-reveal-card">
         <div className="climate-product-copy">
-          <p><span>01</span> 气候变成产品</p>
+          <p><span>01</span> 先尝一口天气</p>
           <h3>{candidate.name}</h3>
           <strong>{profile.tasteFormula}</strong>
           <p>{profile.response}</p>
@@ -234,8 +235,8 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
           <div className="climate-story-finale">
             <details>
               <summary>好奇为什么是它？</summary>
-              <p>趋势信号指向「{candidate.trendEvidence[0]?.label}」，产品用 {candidate.flavor} 回应「{candidate.scenario}」。</p>
-              <button onClick={onOpenTrends} type="button">查看完整趋势依据</button>
+              <p>我们从「{candidate.trendEvidence[0]?.label}」里看见这份小情绪，才让 {candidate.flavor} 出现在「{candidate.scenario}」的那一刻。</p>
+              <button onClick={onOpenTrends} type="button">回看我们找到的趋势</button>
             </details>
             <button
               aria-label="就这个故事，听听 AI 怎么说"
@@ -249,6 +250,8 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
           </div>
         </section>
       ) : null}
+
+      <VisualChapterStrip placement="climate" />
 
     </section>
   )
