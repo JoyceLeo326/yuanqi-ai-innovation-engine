@@ -39,7 +39,10 @@
 - `npm test`：17 个测试文件、59 项测试通过。
 - `npm run build`：TypeScript 与 Vite 生产构建通过；CSS 165.03 kB，JavaScript 303.48 kB。
 - 静态资产检查：20 张 WebP 与 20 张源 PNG 均存在；数据层引用 20 条且路径唯一，ffprobe 逐张解码 0 失败。
-- `git diff --check` 与线上检查将在发布步骤完成后记录。
+- `git diff --check`：通过。
+- GitHub：发布 PR #3 已合并到 `main`，合并提交为 `1726dd6`；主分支 Quality Gate 通过。
+- Vercel：生产部署 `Do8RonDgZNrM8X6AbTH7MKQJ3cwZ` 完成；首页、`/visual/lychee-summer-cinema` 与对应 WebP 均返回 HTTP 200。
+- 飞书：最终交付章节已更新到 revision 1022；标题、二十幅章节、桃子专属排版、59 项测试、PR #3 与生产部署信息均已回读确认。
 
 ## 线上入口
 
