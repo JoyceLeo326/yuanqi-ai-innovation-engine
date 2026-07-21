@@ -10,6 +10,7 @@ import marketingWorkspace from './features/marketing/MarketingWorkshop.tsx?raw'
 import overviewWorkspace from './features/overview/OverviewDashboard.tsx?raw'
 import trendWorkspace from './features/trends/TrendInsights.tsx?raw'
 import validationWorkspace from './features/validation/FirstRoundValidation.tsx?raw'
+import visualChapterGallery from './features/gallery/VisualChapterGallery.tsx?raw'
 import css from './styles.css?raw'
 
 describe('visual system delivery contracts', () => {
@@ -94,6 +95,23 @@ describe('visual system delivery contracts', () => {
       '.story-stage-picker button:nth-child(3):has(.product-visual[data-product="lychee"]) > img',
     )
     expect(css).toMatch(/data-product="lychee"[\s\S]*?clip-path:\s*inset\(0 0 47% 0\)/)
+  })
+
+  it('keeps the friend-share photo complete and limits the dark support to the copy area', () => {
+    const shareImageRule = css.match(/\.package-share-stage > img\s*\{([^}]*)\}/)?.[1] ?? ''
+    const shareOverlayRules = [...css.matchAll(/\.package-share-stage::after\s*\{([^}]*)\}/g)]
+    const shareOverlayRule = shareOverlayRules.find((rule) => rule[1].includes('width: min(54%, 36rem)'))?.[1] ?? ''
+
+    expect(shareImageRule).not.toContain('clip-path')
+    expect(shareImageRule).not.toContain('mask-image')
+    expect(shareOverlayRule).toContain('inset: auto auto 14% 3%')
+    expect(shareOverlayRule).toContain('width: min(54%, 36rem)')
+    expect(shareOverlayRule).toContain('pointer-events: none')
+  })
+
+  it('uses human, conversational language when inviting people to leave feedback', () => {
+    expect(visualChapterGallery).toContain('你说完，我们就接着改')
+    expect(visualChapterGallery).not.toContain('每一次反馈，都有人接住')
   })
 
   it('leads with friendly story language while keeping AI and human evidence separate', () => {

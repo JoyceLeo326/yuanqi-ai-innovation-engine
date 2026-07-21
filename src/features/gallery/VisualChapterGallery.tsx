@@ -28,7 +28,7 @@ const placementCopy: Record<VisualChapterPlacement, { eyebrow: string; title: st
   product: { eyebrow: '靠近一点', title: '味道，也有自己的纹理', note: '从果实、茶叶到气泡，看看瓶身上的每一层从哪里长出来。' },
   story: { eyebrow: '生活正在发生', title: '这六个时刻，真的会想起一瓶饮料', note: '通勤、发呆、夜游和散场，每幅画里都有一次自然的情绪转场。' },
   jury: { eyebrow: '把想法说开', title: '好概念，要经得起不同生活的追问', note: 'AI 先把问题找全，消费者再用真实选择告诉我们答案。' },
-  collaboration: { eyebrow: '故事继续往前', title: '每一次反馈，都有人接住', note: '从试喝便签到共创文档，下一版不靠猜，它从真实感受里长出来。' },
+  collaboration: { eyebrow: '故事继续往前', title: '你说完，我们就接着改', note: '试喝时想到什么，随手写下来。Joyce 和 Jerry 会把它整理好，带进下一版。' },
 }
 
 function chapterIndex(chapter: VisualChapter) {
