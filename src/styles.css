@@ -7360,6 +7360,17 @@ body {
   }
 }
 
+/* Touch targets verified at the narrowest supported viewport. */
+.nav-item,
+.complete-case-card button {
+  min-height: var(--touch-target);
+}
+
+.visual-chapter-page__topbar button {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+}
+
 /* A visitor's real moment now decides the product before the cinematic journey begins. */
 .climate-mission-card {
   position: relative;
