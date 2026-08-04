@@ -1,3 +1,5 @@
+import { assetUrl } from '../../lib/assets'
+
 type ConceptBrandSystemProps = {
   className: string
   flavorLabels: readonly string[]
@@ -8,7 +10,7 @@ export function ConceptBrandSystem({ className, flavorLabels, testId }: ConceptB
   return (
     <div aria-label="赛事命题品牌与轻气候概念标识" className={className} data-testid={testId} role="group">
       <div aria-label="命题品牌：元气森林" className="concept-parent-brand" role="img">
-        <img alt="" src="/brand/yuanqi-forest-official.png" />
+        <img alt="" src={assetUrl('/brand/yuanqi-forest-official.png')} />
       </div>
       <div className="concept-family-mark">
         <svg aria-label="轻气候原创商标图形" role="img" viewBox="0 0 64 64">

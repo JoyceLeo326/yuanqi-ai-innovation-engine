@@ -67,6 +67,7 @@ function AppShell() {
               onOpenFeishu={() => setActiveWorkspace('feishu')}
               onOpenJury={() => setActiveWorkspace('jury')}
               onOpenTrends={() => setActiveWorkspace('trends')}
+              onOpenValidation={() => setActiveWorkspace('validation')}
             />
           ) : active.id === 'trends' ? (
             <TrendInsights />

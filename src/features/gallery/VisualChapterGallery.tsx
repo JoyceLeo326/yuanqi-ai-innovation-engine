@@ -10,6 +10,10 @@ import {
   useState,
 } from 'react'
 
+import { assetUrl } from '../../lib/assets'
+
+import { chapterBrowserHref, chapterFromLocation } from './gallery-routing'
+
 import {
   getVisualChapters,
   visualChapters,
@@ -35,17 +39,12 @@ function chapterIndex(chapter: VisualChapter) {
   return visualChapters.findIndex((item) => item.id === chapter.id)
 }
 
-function chapterFromPath(pathname: string) {
-  const id = pathname.match(/^\/visual\/([^/]+)\/?$/)?.[1]
-  return id ? visualChapters.find((item) => item.id === id) ?? null : null
-}
-
 export function VisualChapterProvider({ children }: { children: ReactNode }) {
   const [activeChapter, setActiveChapter] = useState<VisualChapter | null>(() =>
-    typeof window === 'undefined' ? null : chapterFromPath(window.location.pathname),
+    typeof window === 'undefined' ? null : chapterFromLocation(window.location.pathname, window.location.search),
   )
   const originRef = useRef<HTMLElement | null>(null)
-  const returnUrlRef = useRef('/')
+  const returnUrlRef = useRef(typeof window === 'undefined' ? '/' : window.location.pathname)
 
   const restoreOrigin = useCallback(() => {
     originRef.current?.focus()
@@ -65,7 +64,7 @@ export function VisualChapterProvider({ children }: { children: ReactNode }) {
     }
     originRef.current = origin
     setActiveChapter(next)
-    if (typeof window !== 'undefined') window.history.pushState({ visualChapter: next.id }, '', next.href)
+    if (typeof window !== 'undefined') window.history.pushState({ visualChapter: next.id }, '', chapterBrowserHref(next))
   }, [activeChapter])
 
   const moveChapter = useCallback((direction: -1 | 1) => {
@@ -73,7 +72,7 @@ export function VisualChapterProvider({ children }: { children: ReactNode }) {
     const nextIndex = (chapterIndex(activeChapter) + direction + visualChapters.length) % visualChapters.length
     const next = visualChapters[nextIndex]
     setActiveChapter(next)
-    if (typeof window !== 'undefined') window.history.replaceState({ visualChapter: next.id }, '', next.href)
+    if (typeof window !== 'undefined') window.history.replaceState({ visualChapter: next.id }, '', chapterBrowserHref(next))
   }, [activeChapter])
 
   useEffect(() => {
@@ -116,7 +115,7 @@ export function VisualChapterProvider({ children }: { children: ReactNode }) {
           </header>
           <div className="visual-chapter-page__body">
             <figure className="visual-chapter-page__art">
-              <img alt={activeChapter.alt} decoding="async" src={activeChapter.image} />
+              <img alt={activeChapter.alt} decoding="async" src={assetUrl(activeChapter.image)} />
               <figcaption><span>{activeChapter.climate}</span><strong>{activeChapter.flavor}</strong></figcaption>
             </figure>
             <article className="visual-chapter-page__story">
@@ -161,12 +160,12 @@ export function VisualChapterStrip({ placement }: { placement: VisualChapterPlac
         {chapters.map((chapterItem, index) => (
           <a
             aria-label={`走进画面：${chapterItem.title}`}
-            href={chapterItem.href}
+            href={chapterBrowserHref(chapterItem)}
             key={chapterItem.id}
             onClick={(event) => handleOpen(event, chapterItem)}
             style={{ '--chapter-primary': chapterItem.palette[0], '--chapter-deep': chapterItem.palette[1] } as React.CSSProperties}
           >
-            <img alt="" decoding="async" loading="lazy" src={chapterItem.image} />
+            <img alt="" decoding="async" loading="lazy" src={assetUrl(chapterItem.image)} />
             <span className="visual-chapter-strip__number">{String(index + 1).padStart(2, '0')}</span>
             <span className="visual-chapter-strip__copy"><small>{chapterItem.kicker}</small><strong>{chapterItem.title}</strong><i>点开，走进去</i></span>
           </a>

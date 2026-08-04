@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 
 import { GenkiForestOfficialMark } from '../../components/BrandMarks'
+import { assetUrl } from '../../lib/assets'
 import type { CandidateProduct } from './demo-candidates'
 
 const productArt = {
@@ -55,7 +56,7 @@ export function ProductVisual({ candidate, compact = false }: { candidate: Candi
       role="img"
       style={{ '--product-accent': candidate.visual.primary } as CSSProperties}
     >
-      <img alt="" className="product-photo" decoding="async" src={art.image} />
+      <img alt="" className="product-photo" decoding="async" src={assetUrl(art.image)} />
       <figcaption className="product-label-art" aria-hidden="true">
         <GenkiForestOfficialMark className="product-parent-wordmark" />
         <div className="product-label-hero">

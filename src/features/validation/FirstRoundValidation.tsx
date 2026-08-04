@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 
 import { useAppState } from '../../state/AppStateContext'
+import { assetUrl } from '../../lib/assets'
 import { getCandidateById } from '../concepts/demo-candidates'
 import { getJuryReview } from '../jury/demo-jury'
 
@@ -151,7 +152,7 @@ export function FirstRoundValidation() {
   return (
     <div className="real-validation">
       <section className="real-validation-hero">
-        <img alt="轻气候消费者共创试饮现场" src="/scenes/consumer-tasting-workshop.webp" />
+        <img alt="轻气候消费者共创试饮现场" src={assetUrl('/scenes/consumer-tasting-workshop.webp')} />
         <div>
           <p className="eyebrow">真人试喝 · 数据从零开始</p>
           <h2>把第一口，交给真的人</h2>
@@ -239,7 +240,7 @@ export function FirstRoundValidation() {
         <header><p className="eyebrow">下一轮，换三个角度</p><h3>味道、包装、场景，分别问清楚</h3></header>
         <div>{detailImages.map((image, index) => (
           <article key={image.src}>
-            <img alt={image.alt} src={image.src} />
+            <img alt={image.alt} src={assetUrl(image.src)} />
             <span>0{index + 1}</span>
             <strong>{['盲喝：只听味蕾', '货架：只看第一眼', '带走：问会不会分享'][index]}</strong>
           </article>

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { VisualChapterProvider, VisualChapterStrip } from './VisualChapterGallery'
+import { chapterBrowserHref } from './gallery-routing'
 import { visualChapters } from './visual-chapters'
 
 beforeEach(() => window.history.replaceState({}, '', '/'))
@@ -17,6 +18,10 @@ function renderGallery() {
 }
 
 describe('VisualChapterGallery', () => {
+  it('uses a refresh-safe query URL inside a nested static mirror', () => {
+    expect(chapterBrowserHref(visualChapters[0], './')).toBe(`?visual=${visualChapters[0].id}`)
+  })
+
   it('renders all twenty images as real links instead of decorative thumbnails', () => {
     render(
       <VisualChapterProvider>

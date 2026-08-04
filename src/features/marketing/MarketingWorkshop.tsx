@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { ClimateGlyph } from '../../components/ClimateGlyph'
+import { assetUrl } from '../../lib/assets'
 import { useAppState } from '../../state/AppStateContext'
 import { getClimateProfileByCandidateIdOrDefault } from '../climate/climate-system'
 import { playClimateTransition } from '../climate/climate-audio'
@@ -92,7 +93,7 @@ export function MarketingWorkshop() {
       </div>
 
       <section aria-label={`${storyKit.shortName}完整故事`} className="story-canvas" data-scene={activeScene + 1}>
-        <img alt={scene.alt} src={scene.src} />
+        <img alt={scene.alt} src={assetUrl(scene.src)} />
         <div aria-hidden="true" className="story-canvas-weather" />
         <div className="story-canvas-product"><ProductVisual candidate={candidate} compact /></div>
         <div className="story-canvas-copy">
@@ -121,7 +122,7 @@ export function MarketingWorkshop() {
             onClick={() => setActiveScene(index)}
             type="button"
           >
-            <img alt="" src={item.src} />
+            <img alt="" src={assetUrl(item.src)} />
             <span>STORY 0{index + 1}</span>
             <div aria-hidden="true" className="story-card-product"><ProductVisual candidate={candidate} compact /></div>
             <div className="story-card-copy">
