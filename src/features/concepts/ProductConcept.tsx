@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { GenkiForestOfficialMark, LightClimateMark } from '../../components/BrandMarks'
+import { assetUrl } from '../../lib/assets'
 import { useAppState } from '../../state/AppStateContext'
 import { VisualChapterStrip } from '../gallery/VisualChapterGallery'
 import { ProductVisual } from './ProductVisual'
@@ -82,7 +83,7 @@ export function ProductConcept() {
 
         {packageView === 'shelf' ? (
           <div className="package-shelf-stage">
-            <img alt="便利店冰柜场景" src="/scenes/convenience-fridge.webp" />
+            <img alt="便利店冰柜场景" src={assetUrl('/scenes/convenience-fridge.webp')} />
             <div aria-hidden="true" className="package-cold-mist" />
             <div className="package-shelf-products">
               {candidates.map((candidate) => {
@@ -107,7 +108,7 @@ export function ProductConcept() {
 
         {packageView === 'close' ? (
           <div className="package-close-stage">
-            <img alt={presentation.macroAlt} src={presentation.macro} />
+            <img alt={presentation.macroAlt} src={assetUrl(presentation.macro)} />
             <div className="package-close-product"><ProductVisual candidate={selectedCandidate} /></div>
             <div className="package-close-copy">
               <span>拿到手里</span>
@@ -122,14 +123,14 @@ export function ProductConcept() {
 
         {packageView === 'pack' ? (
           <figure className="package-pack-stage">
-            <img alt="轻气候三口味组合装" src="/scenes/light-climate-multipack.webp" />
+            <img alt="轻气候三口味组合装" src={assetUrl('/scenes/light-climate-multipack.webp')} />
             <figcaption><LightClimatePackMark /></figcaption>
           </figure>
         ) : null}
 
         {packageView === 'share' ? (
           <div className="package-share-stage">
-            <img alt={`${presentation.shortName}的生活分享场景`} src={presentation.share} />
+            <img alt={`${presentation.shortName}的生活分享场景`} src={assetUrl(presentation.share)} />
             <div className="package-share-product"><ProductVisual candidate={selectedCandidate} compact /></div>
             <blockquote><span>“</span>{presentation.shareLine}</blockquote>
           </div>

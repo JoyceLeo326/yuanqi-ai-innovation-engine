@@ -64,6 +64,17 @@ describe('visual system delivery contracts', () => {
     expect(css).toMatch(/button[\s\S]*?min-height:\s*var\(--touch-target\)/)
   })
 
+  it('keeps the narrow-screen navigation, delivery CTA, and chapter close control at least 44px', () => {
+    expect(css).toContain(`.nav-item,
+.complete-case-card button {
+  min-height: var(--touch-target);
+}`)
+    expect(css).toContain(`.visual-chapter-page__topbar button {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+}`)
+  })
+
   it('keeps the climate art, motion, official parent brand, and stacked family logo responsive', () => {
     expect(climateJourney).toContain('/light-climate-atlas-v2.webp')
     expect(climateJourney).toContain('GenkiForestOfficialMark')

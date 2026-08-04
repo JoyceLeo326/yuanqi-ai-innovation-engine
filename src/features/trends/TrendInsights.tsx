@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { ClimateGlyph } from '../../components/ClimateGlyph'
+import { assetUrl } from '../../lib/assets'
 import { useAppState } from '../../state/AppStateContext'
 import { demoTrends, getTrendById } from './demo-trends'
 import {
@@ -138,7 +139,7 @@ export function TrendInsights() {
         <div>
           {trendVisualStories.map((story, index) => (
             <article key={story.src}>
-              <img alt={story.alt} decoding="async" loading="lazy" src={story.src} />
+              <img alt={story.alt} decoding="async" loading="lazy" src={assetUrl(story.src)} />
               <span>0{index + 1}</span>
               <div>
                 <small>{story.eyebrow}</small>

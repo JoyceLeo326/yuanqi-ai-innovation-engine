@@ -1,5 +1,6 @@
 node_modules/
 dist/
+public-mirror/
 coverage/
 .vite/
 .worktrees/
@@ -7,6 +8,8 @@ coverage/
 *.log
 *.tsbuildinfo
 .DS_Store
+.env*
+!.env.example
 
 # Local research and rejected visual iterations
 docs/assets/yuanqi-logo-reference.rar

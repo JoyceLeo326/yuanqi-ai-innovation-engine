@@ -1,11 +1,13 @@
-import { useState, type CSSProperties } from 'react'
+import { useCallback, useState, type CSSProperties } from 'react'
 
 import { GenkiForestOfficialMark, LightClimateMark } from '../../components/BrandMarks'
 import { ClimateGlyph } from '../../components/ClimateGlyph'
+import { assetUrl } from '../../lib/assets'
 import { useAppState } from '../../state/AppStateContext'
 import { getCandidateById } from '../concepts/demo-candidates'
 import { VisualChapterStrip } from '../gallery/VisualChapterGallery'
 import { playClimateTransition } from './climate-audio'
+import { ClimateMissionCard } from './ClimateMissionCard'
 import {
   climateProfiles,
   getClimateProfileByCandidateIdOrDefault,
@@ -17,13 +19,14 @@ import {
 type ClimateJourneyProps = {
   onOpenJury: () => void
   onOpenTrends: () => void
+  onOpenValidation?: () => void
 }
 
 function ClimateIcon({ icon }: { icon: ClimateProfile['icon'] }) {
   return <ClimateGlyph className="climate-glyph" name={icon} />
 }
 
-export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps) {
+export function ClimateJourney({ onOpenJury, onOpenTrends, onOpenValidation = () => undefined }: ClimateJourneyProps) {
   const {
     candidates,
     confirmLightMarketingPrototype,
@@ -42,12 +45,15 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
     lightMarketingPrototype.candidateId === selectedCandidateId &&
     (lightMarketingPrototype.status === 'generated' || lightMarketingPrototype.status === 'confirmed')
 
-  const handleClimateChoice = (nextProfile: ClimateProfile) => {
+  const chooseClimateProfile = useCallback((profileId: ClimateProfileId) => {
+    const nextProfile = getClimateProfileByIdOrDefault(profileId)
     setActiveStoryFrame(0)
     setActiveStoryProfileId(nextProfile.id)
     selectTrend(nextProfile.trendId)
     if (soundEnabled) void playClimateTransition(nextProfile.id)
-  }
+  }, [selectTrend, soundEnabled])
+
+  const handleClimateChoice = (nextProfile: ClimateProfile) => chooseClimateProfile(nextProfile.id)
 
   const handleSoundToggle = () => {
     const nextEnabled = !soundEnabled
@@ -90,6 +96,8 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
         </div>
       </div>
 
+      <ClimateMissionCard onChooseProfile={chooseClimateProfile} onOpenValidation={onOpenValidation} />
+
       <div className="climate-hero-grid">
         <div className="climate-story-lead">
           <p className="climate-kicker">今天，想喝进哪一种天气？</p>
@@ -131,7 +139,7 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
             alt="轻气候三种感官气候原创艺术图"
             height="960"
             loading="eager"
-            src="/light-climate-atlas-v2.webp"
+            src={assetUrl('/light-climate-atlas-v2.webp')}
             width="1440"
           />
           <div aria-hidden="true" className="climate-contours" />
@@ -197,7 +205,7 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
                 }}
                 type="button"
               >
-                <img alt={`${story.storyVisual.alt}缩略图`} height="480" loading="lazy" src={story.storyVisual.src} width="720" />
+                <img alt={`${story.storyVisual.alt}缩略图`} height="480" loading="lazy" src={assetUrl(story.storyVisual.src)} width="720" />
                 <span><small>{story.moment}</small><strong>{story.storyVisual.title}</strong></span>
               </button>
             ))}
@@ -207,7 +215,7 @@ export function ClimateJourney({ onOpenJury, onOpenTrends }: ClimateJourneyProps
               alt={storyProfile.storyVisual.alt}
               height="900"
               loading="lazy"
-              src={storyProfile.storyVisual.src}
+              src={assetUrl(storyProfile.storyVisual.src)}
               width="1440"
             />
             <div aria-hidden="true" className="climate-story-weather" />

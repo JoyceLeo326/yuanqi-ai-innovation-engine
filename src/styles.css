@@ -7360,6 +7360,142 @@ body {
   }
 }
 
+/* Touch targets verified at the narrowest supported viewport. */
+.nav-item,
+.complete-case-card button {
+  min-height: var(--touch-target);
+}
+
+.visual-chapter-page__topbar button {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+}
+
+/* A visitor's real moment now decides the product before the cinematic journey begins. */
+.climate-mission-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.62fr) minmax(0, 1.38fr);
+  gap: clamp(1.2rem, 3vw, 2.8rem);
+  margin-bottom: 1.4rem;
+  padding: clamp(1.2rem, 3vw, 2.6rem);
+  overflow: hidden;
+  border: 1px solid rgb(226 239 168 / 38%);
+  border-radius: 30px;
+  color: #12231d;
+  background:
+    radial-gradient(circle at 6% 8%, rgb(215 246 87 / 54%), transparent 17rem),
+    linear-gradient(135deg, #f5f8e8, #dceee3 65%, #cae3da);
+  box-shadow: 0 28px 80px rgb(0 0 0 / 30%);
+}
+
+.climate-mission-card::after {
+  position: absolute;
+  top: -5rem;
+  right: -4rem;
+  width: 15rem;
+  height: 15rem;
+  border: 1px solid rgb(30 94 68 / 18%);
+  border-radius: 50%;
+  content: '';
+  box-shadow: 0 0 0 2.8rem rgb(30 94 68 / 5%), 0 0 0 5.6rem rgb(30 94 68 / 4%);
+}
+
+.climate-mission-intro { position: relative; z-index: 1; align-self: center; }
+.climate-mission-intro .eyebrow { color: #38614e; }
+.climate-mission-intro h2 { margin: 0.6rem 0 1rem; color: #0b1e18; font-size: clamp(2.5rem, 4.8vw, 5.1rem); letter-spacing: -0.075em; line-height: 0.92; }
+.climate-mission-intro > p:last-child { max-width: 29rem; margin: 0; color: #496258; font-size: 0.76rem; line-height: 1.8; }
+.climate-mission-workbench { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1.28fr); gap: 0.8rem; }
+
+.climate-mission-form {
+  display: grid;
+  align-content: start;
+  gap: 0.68rem;
+  padding: 1rem;
+  border: 1px solid rgb(22 64 48 / 16%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 58%);
+}
+
+.climate-mission-form label { display: grid; gap: 0.36rem; color: #355246; font-size: 0.62rem; font-weight: 800; }
+.climate-mission-form input,
+.climate-mission-form select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.68rem 0.74rem;
+  border: 1px solid rgb(25 70 52 / 20%);
+  border-radius: 12px;
+  outline: 0;
+  color: #11251c;
+  background-color: rgb(255 255 255 / 82%);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.climate-mission-form select { padding-right: 2rem; }
+.climate-mission-form input:focus,
+.climate-mission-form select:focus { border-color: #2d7b59; box-shadow: 0 0 0 3px rgb(45 123 89 / 14%); }
+
+.climate-mission-result {
+  display: grid;
+  align-content: start;
+  padding: clamp(1rem, 2.2vw, 1.55rem);
+  border: 1px solid rgb(215 246 87 / 18%);
+  border-radius: 20px;
+  color: #eaf5ef;
+  background:
+    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+    #0b1e18;
+  background-size: 100% 28px;
+  box-shadow: 0 18px 40px rgb(8 35 26 / 22%);
+}
+.climate-mission-ticket { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #d7f657; font-family: var(--font-mono); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; }
+.climate-mission-ticket small { color: #91b5a5; font-size: inherit; }
+.climate-mission-story { margin: 1rem 0; color: #b7cec4; font-size: 0.69rem; line-height: 1.75; }
+.climate-mission-choice { padding: 1rem; border-left: 3px solid #d7f657; border-radius: 0 13px 13px 0; background: rgb(215 246 87 / 8%); }
+.climate-mission-choice > span { color: #88a99a; font-size: 0.58rem; font-weight: 800; }
+.climate-mission-choice > strong { display: block; margin-top: 0.3rem; color: #f5ffe3; font-size: clamp(1.2rem, 2vw, 1.75rem); letter-spacing: -0.045em; }
+.climate-mission-choice > p { margin: 0.45rem 0 0; color: #a9c3b8; font-size: 0.64rem; line-height: 1.65; }
+.climate-mission-result dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0.8rem 0 0; border-top: 1px solid #254237; }
+.climate-mission-result dl > div { padding: 0.72rem 0.6rem 0.72rem 0; border-bottom: 1px solid #254237; }
+.climate-mission-result dl > div:nth-child(even) { padding-right: 0; padding-left: 0.6rem; border-left: 1px solid #254237; }
+.climate-mission-result dt { color: #d7f657; font-family: var(--font-mono); font-size: 0.52rem; font-weight: 800; }
+.climate-mission-result dd { margin: 0.32rem 0 0; color: #a4bdb2; font-size: 0.6rem; line-height: 1.58; }
+.climate-mission-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.85rem; }
+.climate-mission-actions button { min-height: 44px; padding: 0.65rem 0.9rem; border: 1px solid #47685b; border-radius: 999px; cursor: pointer; color: #d6e5de; background: transparent; font-size: 0.62rem; font-weight: 800; }
+.climate-mission-actions button.primary { border-color: #d7f657; color: #10241b; background: #d7f657; }
+.climate-mission-actions button:hover { transform: translateY(-1px); }
+.climate-mission-status { min-height: 1.2rem; margin-top: 0.5rem; color: #728f82; font-size: 0.55rem; }
+
+@media (max-width: 1180px) {
+  .climate-mission-card { grid-template-columns: 1fr; }
+  .climate-mission-intro { display: grid; grid-template-columns: minmax(15rem, 0.8fr) minmax(18rem, 1.2fr); column-gap: 2rem; align-items: end; }
+  .climate-mission-intro .eyebrow { grid-column: 1 / -1; }
+  .climate-mission-intro h2 { margin-bottom: 0; }
+}
+
+@media (max-width: 760px) {
+  .climate-mission-card { border-radius: 22px; }
+  .climate-mission-intro { display: block; }
+  .climate-mission-intro h2 { margin-bottom: 1rem; }
+  .climate-mission-workbench { grid-template-columns: 1fr; }
+  .climate-mission-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .climate-mission-card { padding: 1rem; }
+  .climate-mission-intro h2 { font-size: 3rem; }
+  .climate-mission-form { grid-template-columns: 1fr; }
+  .climate-mission-result dl { grid-template-columns: 1fr; }
+  .climate-mission-result dl > div:nth-child(even) { padding-left: 0; border-left: 0; }
+  .climate-mission-actions button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .climate-mission-actions button { transition: none; }
+  .climate-mission-actions button:hover { transform: none; }
+}
+
 /* Twenty addressable visual chapters: every image is an entrance, never decoration. */
 .visual-chapter-strip {
   display: grid;

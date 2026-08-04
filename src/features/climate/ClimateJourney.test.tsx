@@ -51,7 +51,7 @@ describe('ClimateJourney', () => {
       expect(within(chooser).getByRole('button', { name: climate })).toBeInTheDocument()
     }
     expect(within(chooser).getByRole('button', { name: '烈日转清风' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByText('青梅盐气泡轻补水')).toBeInTheDocument()
+    expect(screen.getAllByText('青梅盐气泡轻补水').length).toBeGreaterThanOrEqual(2)
     expect(screen.getByText('AI 感官预判 · 等真人试喝')).toBeInTheDocument()
     expect(screen.queryByRole('region', { name: '三帧气候故事' })).not.toBeInTheDocument()
   })

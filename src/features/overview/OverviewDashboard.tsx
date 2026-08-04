@@ -23,9 +23,15 @@ type OverviewDashboardProps = {
   onOpenFeishu: () => void
   onOpenJury: () => void
   onOpenTrends: () => void
+  onOpenValidation?: () => void
 }
 
-export function OverviewDashboard({ onOpenFeishu, onOpenJury, onOpenTrends }: OverviewDashboardProps) {
+export function OverviewDashboard({
+  onOpenFeishu,
+  onOpenJury,
+  onOpenTrends,
+  onOpenValidation = () => undefined,
+}: OverviewDashboardProps) {
   const { candidates, feedbackLoop, loadCompleteCase, resetDemo, selectedCandidateId, workflow } = useAppState()
   const [demoStatus, setDemoStatus] = useState('幕后伙伴都准备好了')
   const candidate = getCandidateById(candidates, selectedCandidateId)
@@ -44,7 +50,11 @@ export function OverviewDashboard({ onOpenFeishu, onOpenJury, onOpenTrends }: Ov
 
   return (
     <div className="overview-dashboard climate-overview">
-      <ClimateJourney onOpenJury={onOpenJury} onOpenTrends={onOpenTrends} />
+      <ClimateJourney
+        onOpenJury={onOpenJury}
+        onOpenTrends={onOpenTrends}
+        onOpenValidation={onOpenValidation}
+      />
 
       <div className="experience-bridge" aria-label="体验路径">
         <span><b>01</b> 选今天的感觉</span>

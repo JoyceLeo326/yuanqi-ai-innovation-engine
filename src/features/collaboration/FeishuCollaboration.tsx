@@ -1,5 +1,6 @@
 import { useAppState } from '../../state/AppStateContext'
 import { GenkiForestOfficialMark, LightClimateMark } from '../../components/BrandMarks'
+import { assetUrl } from '../../lib/assets'
 import { getCandidateById } from '../concepts/demo-candidates'
 import { ProductVisual } from '../concepts/ProductVisual'
 import { VisualChapterStrip } from '../gallery/VisualChapterGallery'
@@ -32,7 +33,7 @@ export function FeishuCollaboration() {
   return (
     <div className="delivery-hub">
       <section className="delivery-hub-hero">
-        <img alt="轻气候共创工作室" src="/scenes/co-creation-studio.webp" />
+        <img alt="轻气候共创工作室" src={assetUrl('/scenes/co-creation-studio.webp')} />
         <div className="delivery-hub-copy">
           <div className="delivery-brand-lockup">
             <GenkiForestOfficialMark inverted />
@@ -62,7 +63,7 @@ export function FeishuCollaboration() {
 
       <section aria-labelledby="shared-work-title" className="shared-work-section">
         <div className="shared-work-visual">
-          <img alt="轻气候三款包装材料板" src="/scenes/package-material-board.webp" />
+          <img alt="轻气候三款包装材料板" src={assetUrl('/scenes/package-material-board.webp')} />
           <div aria-label="同步展示三款最新瓶身" className="shared-work-products">
             {candidates.map((item) => <ProductVisual candidate={item} compact key={item.id} />)}
           </div>
@@ -72,9 +73,9 @@ export function FeishuCollaboration() {
           <p className="eyebrow">一个找证据，一个把感觉做出来</p>
           <h3 id="shared-work-title">Joyce 和 Jerry，接下来怎么接力</h3>
           <div aria-label="轻气候三款风味材料细节" className="shared-work-material-grid" role="img">
-            <img alt="青梅、盐晶与风轨" src="/details/qingmei-macro.webp" />
-            <img alt="白桃、乌龙与桃雾" src="/details/peach-macro.webp" />
-            <img alt="荔枝、薄荷与冰裂" src="/details/lychee-macro.webp" />
+            <img alt="青梅、盐晶与风轨" src={assetUrl('/details/qingmei-macro.webp')} />
+            <img alt="白桃、乌龙与桃雾" src={assetUrl('/details/peach-macro.webp')} />
+            <img alt="荔枝、薄荷与冰裂" src={assetUrl('/details/lychee-macro.webp')} />
           </div>
           <article>
             <span>JOYCE</span><strong>研究、连接、把依据说清楚</strong>

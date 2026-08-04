@@ -2,6 +2,7 @@ import { getCandidateById } from '../concepts/demo-candidates'
 import { getJuryReview, type JuryRole } from './demo-jury'
 import { useAppState } from '../../state/AppStateContext'
 import { VisualChapterStrip } from '../gallery/VisualChapterGallery'
+import { assetUrl } from '../../lib/assets'
 
 const juryPerspectiveVisuals = [
   {
@@ -56,7 +57,7 @@ export function AiJury() {
   return (
     <div className="jury-workbench">
       <section className="jury-visual-hero">
-        <img alt="九位不同生活视角围坐讨论三款饮料" src="/scenes/ai-jury-roundtable.webp" />
+        <img alt="九位不同生活视角围坐讨论三款饮料" src={assetUrl('/scenes/ai-jury-roundtable.webp')} />
         <div>
           <p className="eyebrow">九种生活，九种说法</p>
           <h2>同一瓶，听见九种生活</h2>
@@ -74,7 +75,7 @@ export function AiJury() {
           {juryPerspectiveVisuals.map((visual, index) => (
             <article key={visual.src}>
               <div className="jury-perspective-image">
-                <img alt={visual.alt} decoding="async" loading="lazy" src={visual.src} />
+                <img alt={visual.alt} decoding="async" loading="lazy" src={assetUrl(visual.src)} />
                 <span>0{index + 1}</span>
               </div>
               <div className="jury-perspective-copy">

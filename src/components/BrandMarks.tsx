@@ -1,3 +1,5 @@
+import { assetUrl } from '../lib/assets'
+
 type MarkProps = {
   className?: string
   compact?: boolean
@@ -11,7 +13,7 @@ export function GenkiForestOfficialMark({ className = '', inverted = false }: Om
       className={`genki-official-mark${inverted ? ' is-inverted' : ''}${className ? ` ${className}` : ''}`}
       role="img"
     >
-      <img alt="" decoding="async" src="/brand/yuanqi-forest-official-transparent.png" />
+      <img alt="" decoding="async" src={assetUrl('/brand/yuanqi-forest-official-transparent.png')} />
     </span>
   )
 }
