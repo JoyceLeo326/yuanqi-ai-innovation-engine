@@ -40,12 +40,12 @@ describe('App shell', () => {
     expect(screen.getByRole('button', { name: label })).toHaveAttribute('aria-current', 'page')
   })
 
-  it('loads the complete case from the overview and opens the collaboration workspace', async () => {
+  it('opens the current collaboration workspace without inventing completed steps', async () => {
     const user = userEvent.setup()
     render(<App />)
 
     await user.click(screen.getByText('想看看这段体验是怎么做出来的？'))
-    await user.click(screen.getByRole('button', { name: '直接看完整交付' }))
+    await user.click(screen.getByRole('button', { name: '查看当前协作记录' }))
 
     expect(screen.getByRole('heading', { name: '让好想法，在同一份文档里继续长' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '回到飞书' })).toHaveAttribute('aria-current', 'page')

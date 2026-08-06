@@ -137,8 +137,32 @@ export const visualChapters: readonly VisualChapter[] = [
   chapter({
     id: 'feishu-co-creation-table', placement: 'collaboration', kicker: '共创收束 02', title: 'Joyce 和 Jerry，把同一个故事继续往前推',
     story: '屏幕里是共创文档，桌面上是包装样、试喝记录与下一轮待办。每一次选择都有来源，也有人接着把它做完。',
-    image: '/chapters/feishu-co-creation-table.webp', alt: '两位创作者在桌边用飞书文档整理包装与试喝材料', climate: '持续共创', flavor: '完整交付',
-    judgeHighlight: '文档、代码、线上体验与验证记录保持同源，评委能看见概念如何成为可交付产品。', palette: ['#ffbf8a', '#496b91'],
+    image: '/chapters/feishu-co-creation-table.webp', alt: '两位创作者在桌边用飞书文档整理包装与试喝材料', climate: '持续共创', flavor: '协作接力',
+    judgeHighlight: '文档、代码、线上体验与验证记录保持同源，团队能看见概念如何成为可交付产品。', palette: ['#ffbf8a', '#496b91'],
+  }),
+  chapter({
+    id: 'mission-conflict-subway', placement: 'climate', kicker: '真实起点 01', title: '赶到换乘口，身体先提出了问题',
+    story: '林澈刚穿过闷热的人流，甜味刺激和温和恢复不能同时占满这一口。选择从具体时刻与真实冲突开始。',
+    image: '/chapters/mission-conflict-subway.webp', alt: '闷热早高峰中林澈在地铁换乘图前停下判断', climate: '城市闷热', flavor: '用户冲突',
+    judgeHighlight: '先让用户说出时刻、需要与同行关系，再生成候选，避免用画像标签代替真实情境。', palette: ['#b8e3cb', '#17221e'],
+  }),
+  chapter({
+    id: 'mission-candidate-comparison', placement: 'jury', kicker: '同尺比较 01', title: '三杯放在一起，价值和代价才都看得见',
+    story: '青梅盐气、白桃乌龙与荔枝薄荷拥有相同的信息尺度：承诺、代价、匹配度和第一步，缺一项都不能进入确认。',
+    image: '/chapters/mission-candidate-comparison.webp', alt: '林澈与宁在工作室同尺比较三杯无品牌饮料样品', climate: '三条路线', flavor: '候选比较',
+    judgeHighlight: '推荐不是唯一答案；三条候选使用同一套字段，用户可以看见被牺牲的部分。', palette: ['#d9efca', '#e7b7a6'],
+  }),
+  chapter({
+    id: 'mission-human-confirmation', placement: 'jury', kicker: '人工确认 02', title: '系统先推荐，人再把选择放进确认框',
+    story: '林澈与宁保留另外两张候选卡，只把主动选择的一张放入透明确认框。下载与后续试饮在这一步之后才开放。',
+    image: '/chapters/mission-human-confirmation.webp', alt: '两位共创者把绿色方案卡放入透明确认框', climate: '责任时刻', flavor: '显式确认',
+    judgeHighlight: '把选择、确认与交付拆开，防止系统推荐被误解为已经替用户做出决定。', palette: ['#b9dcc8', '#f1c3a5'],
+  }),
+  chapter({
+    id: 'mission-feedback-rerank', placement: 'collaboration', kicker: '反馈回流 03', title: '第二轮不是重来，而是带着证据改顺序',
+    story: '四个人把盐感、清醒速度与分享阻力变成结构化反馈。下一轮的匹配度、理由与第一步因此真正重排。',
+    image: '/chapters/mission-feedback-rerank.webp', alt: '四位年轻人围绕三杯饮料与反馈标记进行第二轮试饮', climate: '第二轮', flavor: '反馈重排',
+    judgeHighlight: '反馈不是结束页上的一句感谢，而是下一轮候选分数、理由和验证动作的输入。', palette: ['#8cc6b2', '#f0b49d'],
   }),
 ]
 

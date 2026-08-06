@@ -16,14 +16,14 @@ function WorkflowHarness() {
       <button onClick={state.runAiJuryReview} type="button">运行陪审</button>
       <button onClick={() => state.launchFirstRoundQuickTest(1)} type="button">完成首轮快测</button>
       <button onClick={state.confirmProjectApproval} type="button">确认立项</button>
-      <button onClick={state.loadCompleteCase} type="button">载入完整案例</button>
+      <button onClick={state.resetJourney} type="button">重新开始</button>
 
       <output data-testid="decision-state">
         {state.selectedTrendId}:{state.selectedCandidateId}:{state.workflow.currentStage}
       </output>
       <output data-testid="downstream-state">
         {state.lightMarketingPrototype.status}:{state.juryReview.status}:{state.firstRoundQuickTest.status}:
-        {state.projectApproval.status}:{state.massMarketing.status}:{state.feedbackLoop.status}
+        {state.projectApproval.status}
       </output>
     </>
   )
@@ -59,19 +59,20 @@ describe('AppStateContext workflow', () => {
     expect(screen.getByTestId('decision-state')).toHaveTextContent('project-approval')
 
     await user.click(screen.getByRole('button', { name: '确认立项' }))
-    expect(screen.getByTestId('decision-state')).toHaveTextContent('mass-marketing')
+    expect(screen.getByTestId('decision-state')).toHaveTextContent('feishu-collaboration')
   })
 
   it('resets completed downstream decisions when another concept is selected', async () => {
     const user = userEvent.setup()
     render(<AppStateProvider><WorkflowHarness /></AppStateProvider>)
 
-    await user.click(screen.getByRole('button', { name: '载入完整案例' }))
+    await user.click(screen.getByRole('button', { name: '生成轻量原型' }))
+    await user.click(screen.getByRole('button', { name: '确认轻量原型' }))
     await user.click(screen.getByRole('button', { name: '选择荔枝概念' }))
 
     expect(screen.getByTestId('decision-state')).toHaveTextContent('candidate-lychee-mint:light-marketing')
     expect(screen.getByTestId('downstream-state')).toHaveTextContent(
-      'draft:not-run:not-started:pending:locked:not-applied',
+      'draft:not-run:not-started:pending',
     )
   })
 })

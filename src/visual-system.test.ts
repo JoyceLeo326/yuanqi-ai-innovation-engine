@@ -13,6 +13,8 @@ import validationWorkspace from './features/validation/FirstRoundValidation.tsx?
 import visualChapterGallery from './features/gallery/VisualChapterGallery.tsx?raw'
 import css from './styles.css?raw'
 
+const normalizedCss = css.replace(/\r\n/g, '\n')
+
 describe('visual system delivery contracts', () => {
   it('publishes stable competition metadata and the production concept image for link previews', () => {
     expect(indexHtml).toContain('<title>轻气候｜把今天调成一瓶饮料</title>')
@@ -65,11 +67,11 @@ describe('visual system delivery contracts', () => {
   })
 
   it('keeps the narrow-screen navigation, delivery CTA, and chapter close control at least 44px', () => {
-    expect(css).toContain(`.nav-item,
+    expect(normalizedCss).toContain(`.nav-item,
 .complete-case-card button {
   min-height: var(--touch-target);
 }`)
-    expect(css).toContain(`.visual-chapter-page__topbar button {
+    expect(normalizedCss).toContain(`.visual-chapter-page__topbar button {
   min-width: var(--touch-target);
   min-height: var(--touch-target);
 }`)

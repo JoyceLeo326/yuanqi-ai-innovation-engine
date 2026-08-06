@@ -118,7 +118,13 @@ export function FirstRoundValidation() {
       note: note.trim(),
     }
     const nextEntries = [...entries, entry]
-    window.localStorage.setItem(storageKey(candidate.id), JSON.stringify(nextEntries))
+    try {
+      if (typeof window.localStorage?.setItem === 'function') {
+        window.localStorage.setItem(storageKey(candidate.id), JSON.stringify(nextEntries))
+      }
+    } catch {
+      // Keep the submitted record in this session when browser storage is unavailable.
+    }
     setEntriesByCandidate((current) => ({ ...current, [candidate.id]: nextEntries }))
     setTaste(0)
     setPackageAppeal(0)

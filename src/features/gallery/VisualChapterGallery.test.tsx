@@ -22,7 +22,7 @@ describe('VisualChapterGallery', () => {
     expect(chapterBrowserHref(visualChapters[0], './')).toBe(`?visual=${visualChapters[0].id}`)
   })
 
-  it('renders all twenty images as real links instead of decorative thumbnails', () => {
+  it('renders all twenty-four images as real links instead of decorative thumbnails', () => {
     render(
       <VisualChapterProvider>
         <VisualChapterStrip placement="climate" />
@@ -34,8 +34,10 @@ describe('VisualChapterGallery', () => {
     )
 
     const links = screen.getAllByRole('link')
-    expect(links).toHaveLength(20)
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(visualChapters.map((chapter) => chapter.href))
+    expect(links).toHaveLength(24)
+    expect(new Set(links.map((link) => link.getAttribute('href')))).toEqual(
+      new Set(visualChapters.map((chapter) => chapter.href)),
+    )
   })
 
   it('reopens a shared chapter URL as a complete page after refresh', () => {

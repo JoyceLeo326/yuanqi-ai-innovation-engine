@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { visualChapters } from './visual-chapters'
 
 describe('visualChapters', () => {
-  it('ships at least twenty distinct, addressable visual stories', () => {
-    expect(visualChapters).toHaveLength(20)
-    expect(new Set(visualChapters.map((chapter) => chapter.id)).size).toBe(20)
-    expect(new Set(visualChapters.map((chapter) => chapter.image)).size).toBe(20)
+  it('ships twenty-four distinct, addressable visual stories', () => {
+    expect(visualChapters).toHaveLength(24)
+    expect(new Set(visualChapters.map((chapter) => chapter.id)).size).toBe(24)
+    expect(new Set(visualChapters.map((chapter) => chapter.image)).size).toBe(24)
 
     for (const chapter of visualChapters) {
       expect(chapter.href).toBe(`/visual/${chapter.id}`)
@@ -23,10 +23,10 @@ describe('visualChapters', () => {
       return groups
     }, {})
 
-    expect(counts.climate).toHaveLength(3)
+    expect(counts.climate).toHaveLength(4)
     expect(counts.product).toHaveLength(6)
     expect(counts.story).toHaveLength(6)
-    expect(counts.jury).toHaveLength(3)
-    expect(counts.collaboration).toHaveLength(2)
+    expect(counts.jury).toHaveLength(5)
+    expect(counts.collaboration).toHaveLength(3)
   })
 })
