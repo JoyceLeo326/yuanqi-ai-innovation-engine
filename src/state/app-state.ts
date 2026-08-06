@@ -1,6 +1,6 @@
 import { demoCandidates, type CandidateProduct } from '../features/concepts/demo-candidates'
 
-export type DataProvenance = 'demo' | 'ai-simulation' | 'human-validation'
+export type DataProvenance = 'product-concept' | 'ai-simulation' | 'human-validation'
 
 export type { CandidateProduct }
 
@@ -27,77 +27,12 @@ export type ProjectApprovalState = {
   status: 'pending' | 'approved'
 }
 
-export type MassMarketingState = {
-  candidateId: string | null
-  status: 'locked' | 'ready' | 'generated'
-}
-
-export type SecondRoundValidationState = {
-  candidateId: string | null
-  sampleSize: number
-  status: 'not-started' | 'completed'
-}
-
-export type ProductVersion = 'V1.0' | 'V1.1'
-
-export type ProductScoreRecord = {
-  version: ProductVersion
-  score: number
-}
-
-export type TrendFeedbackRecord = {
-  id: string
-  source: 'human-feedback-round'
-  sampleSize: 240
-  trendIds: string[]
-  signal: string
-  decision: string
-}
-
-export type FeedbackLoopState = {
-  candidateId: string | null
-  status: 'not-applied' | 'applied'
-  currentVersion: ProductVersion
-  scoreHistory: ProductScoreRecord[]
-  trendFeedbackRecords: TrendFeedbackRecord[]
-}
-
-export type FeishuTaskItem = {
-  id: string
-  title: string
-  owner: 'Joyce' | 'Jerry'
-  responsibility: string
-  dueAt: string
-  status: 'todo'
-}
-
-export type FeishuTimelineRecord = {
-  id: string
-  action: string
-  detail: string
-  actor: string
-  timestamp: string
-  source: 'local-working-copy'
-}
-
-export type FeishuSyncState = {
-  projectDoc: { status: 'not-created' | 'created'; documentId: string | null }
-  bitable: { status: 'not-synced' | 'synced'; recordCount: number }
-  approval: { status: 'not-launched' | 'launched'; approvalId: string | null }
-  tasks: { status: 'not-assigned' | 'assigned'; items: FeishuTaskItem[] }
-  reminders: { status: 'not-enabled' | 'enabled'; rules: string[] }
-  timeline: FeishuTimelineRecord[]
-}
-
 export type WorkflowStageId =
   | 'trend-discovery'
   | 'product-concept'
   | 'light-marketing'
   | 'first-validation'
   | 'project-approval'
-  | 'mass-marketing'
-  | 'second-validation'
-  | 'feedback-loop'
   | 'feishu-collaboration'
 
 export type WorkflowStageStatus = 'pending' | 'active' | 'completed'
@@ -122,11 +57,6 @@ export type AppState = {
   juryReview: JuryReviewState
   firstRoundQuickTest: FirstRoundQuickTestState
   projectApproval: ProjectApprovalState
-  massProductionUnlocked: boolean
-  massMarketing: MassMarketingState
-  secondRoundValidation: SecondRoundValidationState
-  feedbackLoop: FeedbackLoopState
-  feishuSync: FeishuSyncState
   workflow: WorkflowState
 }
 
@@ -136,40 +66,12 @@ const workflowStages: Array<Pick<WorkflowStage, 'id' | 'label'>> = [
   { id: 'light-marketing', label: '轻量营销' },
   { id: 'first-validation', label: '首轮验证' },
   { id: 'project-approval', label: '确认立项' },
-  { id: 'mass-marketing', label: '上新传播' },
-  { id: 'second-validation', label: '二轮验证' },
-  { id: 'feedback-loop', label: '结果回流' },
   { id: 'feishu-collaboration', label: '飞书协同' },
 ]
 
-export function getCandidateBaselineScore(candidateId: string) {
-  return candidateId === 'candidate-plum-salt' ? 90 : candidateId === 'candidate-peach-oolong' ? 91 : 88
-}
-
-export function createFeedbackLoopState(candidateId?: string): FeedbackLoopState {
-  return {
-    candidateId: null,
-    status: 'not-applied',
-    currentVersion: 'V1.0',
-    scoreHistory: [{ version: 'V1.0', score: getCandidateBaselineScore(candidateId ?? demoCandidates[0].id) }],
-    trendFeedbackRecords: [],
-  }
-}
-
-export function createInitialFeishuSyncState(): FeishuSyncState {
-  return {
-    projectDoc: { status: 'not-created', documentId: null },
-    bitable: { status: 'not-synced', recordCount: 0 },
-    approval: { status: 'not-launched', approvalId: null },
-    tasks: { status: 'not-assigned', items: [] },
-    reminders: { status: 'not-enabled', rules: [] },
-    timeline: [],
-  }
-}
-
 export function createInitialAppState(): AppState {
   return {
-    dataProvenance: 'demo',
+    dataProvenance: 'product-concept',
     candidates: demoCandidates.map((candidate) => ({
       ...candidate,
       channels: [...candidate.channels],
@@ -204,43 +106,11 @@ export function createInitialAppState(): AppState {
       candidateId: null,
       status: 'pending',
     },
-    massProductionUnlocked: false,
-    massMarketing: { candidateId: null, status: 'locked' },
-    secondRoundValidation: { candidateId: null, sampleSize: 0, status: 'not-started' },
-    feedbackLoop: createFeedbackLoopState(),
-    feishuSync: createInitialFeishuSyncState(),
     workflow: {
       currentStage: 'trend-discovery',
       stages: workflowStages.map((stage, index) => ({
         ...stage,
         status: index === 0 ? 'active' : 'pending',
-      })),
-    },
-  }
-}
-
-export function createCompleteCaseState(): AppState {
-  const state = createInitialAppState()
-  const candidate = state.candidates[0]
-
-  return {
-    ...state,
-    selectedTrendId: 'trend-daily-electrolyte',
-    selectedCandidateId: candidate.id,
-    lightMarketingPrototype: { candidateId: candidate.id, status: 'confirmed' },
-    juryReview: { candidateId: candidate.id, status: 'completed' },
-    firstRoundQuickTest: { candidateId: candidate.id, sampleSize: 0, status: 'not-started' },
-    projectApproval: { candidateId: candidate.id, status: 'pending' },
-    massProductionUnlocked: false,
-    massMarketing: { candidateId: candidate.id, status: 'generated' },
-    secondRoundValidation: { candidateId: candidate.id, sampleSize: 0, status: 'not-started' },
-    feedbackLoop: createFeedbackLoopState(),
-    feishuSync: createInitialFeishuSyncState(),
-    workflow: {
-      currentStage: 'feishu-collaboration',
-      stages: state.workflow.stages.map((stage) => ({
-        ...stage,
-        status: stage.id === 'feishu-collaboration' ? 'active' : 'completed',
       })),
     },
   }

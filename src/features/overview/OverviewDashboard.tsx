@@ -32,20 +32,19 @@ export function OverviewDashboard({
   onOpenTrends,
   onOpenValidation = () => undefined,
 }: OverviewDashboardProps) {
-  const { candidates, feedbackLoop, loadCompleteCase, resetDemo, selectedCandidateId, workflow } = useAppState()
-  const [demoStatus, setDemoStatus] = useState('幕后伙伴都准备好了')
+  const { candidates, resetJourney, selectedCandidateId, workflow } = useAppState()
+  const [progressStatus, setProgressStatus] = useState('这里会如实保留你已经完成的步骤')
   const candidate = getCandidateById(candidates, selectedCandidateId)
   const currentStage = workflow.stages.find((stage) => stage.id === workflow.currentStage)
 
-  const handleLoadCompleteCase = () => {
-    loadCompleteCase()
-    setDemoStatus('完整结局准备好了，带你去飞书看看')
+  const handleOpenCollaboration = () => {
+    setProgressStatus('已打开当前协作记录；未完成的步骤仍会保持原样')
     onOpenFeishu()
   }
 
   const handleReset = () => {
-    resetDemo()
-    setDemoStatus('又是新的一天，从第一种气候开始吧')
+    resetJourney()
+    setProgressStatus('已经清空本次进度，可以从第一种气候重新开始')
   }
 
   return (
@@ -137,14 +136,14 @@ export function OverviewDashboard({
             </section>
 
             <aside className="complete-case-card">
-              <span>完整体验</span>
-              <h3>想直接看看完整交付？</h3>
-              <p>{candidate.name} · {feedbackLoop.currentVersion} · 故事、产品和协作都在里面</p>
+              <span>你的当前进度</span>
+              <h3>每一步，都来自你的真实选择</h3>
+              <p>{candidate.name} · 当前走到“{currentStage?.label}”</p>
               <div>
-                <button className="secondary" onClick={handleReset} type="button">从头再玩一次</button>
-                <button onClick={handleLoadCompleteCase} type="button">直接看完整交付</button>
+                <button className="secondary" onClick={handleReset} type="button">重新开始这次共创</button>
+                <button onClick={handleOpenCollaboration} type="button">查看当前协作记录</button>
               </div>
-              <small aria-live="polite" role="status">{demoStatus}</small>
+              <small aria-live="polite" role="status">{progressStatus}</small>
             </aside>
           </div>
         </div>
