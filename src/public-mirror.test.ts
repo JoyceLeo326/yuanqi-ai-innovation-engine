@@ -17,6 +17,7 @@ describe('public mirror contract', () => {
     expect(pagesWorkflow).toContain('npm run build:pages')
     expect(pagesWorkflow).toContain('--dir pages-dist')
     expect(pagesWorkflow).toContain('actions/upload-pages-artifact@v4')
+    expect(pagesWorkflow).toContain('include-hidden-files: true')
     expect(pagesWorkflow).toContain('actions/deploy-pages@v4')
     expect(ignore).toMatch(/^pages-dist\/$/m)
     expect(ignore).toMatch(/^\.env\*$/m)
