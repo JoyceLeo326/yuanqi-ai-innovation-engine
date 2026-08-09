@@ -16,6 +16,7 @@ const publicPath = process.env.PUBLIC_MIRROR_PATH
   || '/liujiarui-product-lab/mirrors/yuanqi-ai-innovation-engine/'
 const sourceVisibility = process.env.PUBLIC_MIRROR_SOURCE_VISIBILITY || 'private'
 const usePortfolioCopy = process.env.PUBLIC_MIRROR_PORTFOLIO_COPY !== 'false'
+const includeNoJekyll = process.env.PUBLIC_MIRROR_NOJEKYLL !== 'false'
 
 await build({
   root,
@@ -55,7 +56,7 @@ for (const file of initialFiles) {
   if (sanitized !== original) await writeFile(file, sanitized, 'utf8')
 }
 
-await writeFile(resolve(output, '.nojekyll'), '', 'utf8')
+if (includeNoJekyll) await writeFile(resolve(output, '.nojekyll'), '', 'utf8')
 const files = await walk(output)
 const inventory = []
 for (const file of files) {

@@ -4,6 +4,7 @@ import workflow from '../.github/workflows/ci.yml?raw'
 import pagesWorkflow from '../.github/workflows/pages.yml?raw'
 import ignore from '../.gitignore?raw'
 import packageJsonRaw from '../package.json?raw'
+import pagesBuild from '../scripts/build-pages.mjs?raw'
 
 describe('public mirror contract', () => {
   it('builds a static mirror and scans source plus output for credentials', () => {
@@ -17,8 +18,8 @@ describe('public mirror contract', () => {
     expect(pagesWorkflow).toContain('npm run build:pages')
     expect(pagesWorkflow).toContain('--dir pages-dist')
     expect(pagesWorkflow).toContain('actions/upload-pages-artifact@v4')
-    expect(pagesWorkflow).toContain('include-hidden-files: true')
     expect(pagesWorkflow).toContain('actions/deploy-pages@v4')
+    expect(pagesBuild).toContain("PUBLIC_MIRROR_NOJEKYLL = 'false'")
     expect(ignore).toMatch(/^pages-dist\/$/m)
     expect(ignore).toMatch(/^\.env\*$/m)
     expect(ignore).toMatch(/^!\.env\.example$/m)

@@ -4,5 +4,6 @@ process.env.PUBLIC_MIRROR_REPOSITORY_LINK = 'https://github.com/JoyceLeo326/yuan
 process.env.PUBLIC_MIRROR_PATH = '/yuanqi-ai-innovation-engine/'
 process.env.PUBLIC_MIRROR_SOURCE_VISIBILITY = 'public'
 process.env.PUBLIC_MIRROR_PORTFOLIO_COPY = 'false'
+process.env.PUBLIC_MIRROR_NOJEKYLL = 'false'
 
 await import('./build-public-mirror.mjs')
