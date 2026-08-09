@@ -135,9 +135,9 @@ export const visualChapters: readonly VisualChapter[] = [
     judgeHighlight: '把消费者语言直接连接产品、包装与传播调整，形成能持续运行的共创闭环。', palette: ['#f4cf77', '#6f7b9e'],
   }),
   chapter({
-    id: 'feishu-co-creation-table', placement: 'collaboration', kicker: '共创收束 02', title: 'Joyce 和 Jerry，把同一个故事继续往前推',
+    id: 'feishu-co-creation-table', placement: 'collaboration', kicker: '共创收束 02', title: '同一张桌，把故事继续往前推',
     story: '屏幕里是共创文档，桌面上是包装样、试喝记录与下一轮待办。每一次选择都有来源，也有人接着把它做完。',
-    image: '/chapters/feishu-co-creation-table.webp', alt: '两位创作者在桌边用飞书文档整理包装与试喝材料', climate: '持续共创', flavor: '协作接力',
+    image: '/chapters/feishu-co-creation-table.webp', alt: '共创桌上的飞书文档、包装与试喝材料', climate: '持续共创', flavor: '协作接力',
     judgeHighlight: '文档、代码、线上体验与验证记录保持同源，团队能看见概念如何成为可交付产品。', palette: ['#ffbf8a', '#496b91'],
   }),
   chapter({

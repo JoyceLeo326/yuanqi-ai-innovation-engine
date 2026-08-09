@@ -4,9 +4,9 @@
 
 **轻气候 / LIGHT CLIMATE**
 
-## 共创者
+## 创作者
 
-**Joyce × Jerry**
+**Joyce**
 
 ## 核心故事
 

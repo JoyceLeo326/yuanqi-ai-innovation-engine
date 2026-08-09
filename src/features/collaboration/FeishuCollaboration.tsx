@@ -39,9 +39,9 @@ export function FeishuCollaboration() {
             <GenkiForestOfficialMark inverted />
             <LightClimateMark compact inverted />
           </div>
-          <p className="eyebrow">Joyce × Jerry × 轻气候</p>
+          <p className="eyebrow">Joyce × 轻气候</p>
           <h2>让好想法，在同一份文档里继续长</h2>
-          <p>故事、包装、参考和每轮反馈都在这里接着长。Joyce 和 Jerry 打开飞书，看到的永远是同一版。</p>
+          <p>故事、包装、参考和每轮反馈都在这里接着长。Joyce 打开飞书，看到的始终是同一版。</p>
           <a href={deliveryLinks[0].href} rel="noreferrer" target="_blank">回到飞书共创</a>
         </div>
         <div className="delivery-hub-product"><ProductVisual candidate={candidate} compact /></div>
@@ -70,19 +70,19 @@ export function FeishuCollaboration() {
           <span>一眼像一家人，各自又有自己的天气</span>
         </div>
         <div className="shared-work-copy">
-          <p className="eyebrow">一个找证据，一个把感觉做出来</p>
-          <h3 id="shared-work-title">Joyce 和 Jerry，接下来怎么接力</h3>
+          <p className="eyebrow">从证据到体验，把每一步接起来</p>
+          <h3 id="shared-work-title">Joyce，接下来怎么把它继续做下去</h3>
           <div aria-label="轻气候三款风味材料细节" className="shared-work-material-grid" role="img">
             <img alt="青梅、盐晶与风轨" src={assetUrl('/details/qingmei-macro.webp')} />
             <img alt="白桃、乌龙与桃雾" src={assetUrl('/details/peach-macro.webp')} />
             <img alt="荔枝、薄荷与冰裂" src={assetUrl('/details/lychee-macro.webp')} />
           </div>
           <article>
-            <span>JOYCE</span><strong>研究、连接、把依据说清楚</strong>
+            <span>JOYCE / RESEARCH</span><strong>研究、连接、把依据说清楚</strong>
             <ul><li>继续核对趋势、产品线和公开来源</li><li>把飞书里的资料整理得随时找得到</li><li>让每一次真人试喝都回到产品判断里</li></ul>
           </article>
           <article>
-            <span>JERRY</span><strong>体验、实现、把产品做得好用</strong>
+            <span>JOYCE / PRODUCT</span><strong>体验、实现、把产品做得好用</strong>
             <ul><li>把手机、平板和电脑上的体验都磨顺</li><li>照看代码、测试和线上版本</li><li>把每轮反馈变成看得见的下一版</li></ul>
           </article>
         </div>
