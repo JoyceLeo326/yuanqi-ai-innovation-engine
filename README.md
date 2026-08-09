@@ -1,14 +1,18 @@
 # 轻气候 LIGHT CLIMATE
 
+![轻气候：三种城市天气、三瓶饮料与一段可进入的新品共创旅程](docs/readme-hero.png)
+
 把城市里正在发生的燥热、低气压和热闹，写成三瓶可以走进去感受的饮料故事。
 
 这是一段可以直接进入、选择并留下判断的新品共创体验。Joyce 与 Jerry 从真实公开资料里寻找饮品机会，设计了「轻气候」三口味产品家族，并把包装、故事、二十四幅可进入的视觉章节、多角色讨论、真人快测入口和协作交付放进同一段渐进体验。
 
 ## 现在就看
 
-- 在线作品：[公开体验镜像](https://joyceleo326.github.io/liujiarui-product-lab/mirrors/yuanqi-ai-innovation-engine/)
+- 在线作品：[轻气候完整体验](https://yuanqi-ai-innovation-engine.vercel.app/)
+- 源码与实现：[JoyceLeo326/yuanqi-ai-innovation-engine](https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine)
 - 飞书共创：[轻气候共创文档](https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc)
-- 源码仓库：私有维护；公开镜像只包含编译后的客户端与本地素材，不包含源码、环境文件、服务端代码或凭据。
+
+页面打开即可体验，不要求登录。Vercel 入口运行编译后的静态客户端，不包含服务端函数、环境文件或项目凭据。
 
 ## 三瓶饮料，三种生活天气
 
@@ -64,6 +68,40 @@ npm run build:public-mirror
 ```
 
 输出位于 `public-mirror/`，入口与全部运行时资源使用相对路径；`mirror-manifest.json` 记录公开边界和每个文件的 SHA-256。
+
+## 构建与部署
+
+标准生产构建：
+
+```bash
+npm ci
+npm run quality
+```
+
+`npm run quality` 会依次执行 ESLint、Vitest、TypeScript/Vite 构建、公开镜像构建，以及源码和公开产物的密钥检查。Vercel 按 Vite 项目构建并发布 `dist/`；项目不需要配置浏览器可见的 API Key。
+
+如果部署到任意静态子目录，请使用：
+
+```bash
+npm run build:public-mirror
+```
+
+发布 `public-mirror/` 前核对 `mirror-manifest.json`，并再次执行 `npm run security:secrets -- --dir public-mirror`。不要把 `.env`、平台 Token、AI Key 或未脱敏调研原文放入 `public/`、`docs/` 或构建目录。
+
+## 数据如何保存
+
+- 气候任务、人工确认与真人快测反馈只写入当前浏览器的 `localStorage`，不会提交到仓库或远程数据库。
+- 页面没有运行时 AI API 调用；“AI 陪审团”是预先编写并明确标注的多角色讨论材料，不冒充实时模型或真人研究。
+- 只有用户主动点击时才会离开站点访问飞书、GitHub 或公开资料来源。
+- 清除浏览器站点数据会删除本机任务与反馈；当前版本不提供跨设备同步或云端恢复。
+
+## 当前边界
+
+- 轻气候是可交互的新品概念与设计研究，不是已经生产、检测或上市的饮料。
+- 页面中的真人快测只保存访问者自己的本地回答，不统计虚构人数，也不能当作代表性消费者研究。
+- 配方、营养、标签、功能声称、保质期与包装量产仍需研发、检测、供应链和法务验证。
+- “元气森林”商标归其权利人所有；本项目不代表品牌官方发布、授权或商业合作。
+- 第三方托管入口的可达性会受平台和网络状态影响；本地构建与静态镜像是可复核的备用运行方式。
 
 ## 项目结构
 
