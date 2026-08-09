@@ -7,7 +7,7 @@ const directoryFlag = process.argv.indexOf('--dir')
 const target = directoryFlag >= 0 && process.argv[directoryFlag + 1]
   ? resolve(repository, process.argv[directoryFlag + 1])
   : repository
-const generated = target === repository ? ['dist', 'public-mirror'] : []
+const generated = target === repository ? ['dist', 'public-mirror', 'pages-dist'] : []
 const ignoredDirectories = new Set(['.git', 'node_modules', 'coverage', ...generated])
 const ignoredFile = resolve(repository, 'scripts/check-secrets.mjs')
 const binaryExtensions = new Set([

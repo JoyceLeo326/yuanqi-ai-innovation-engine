@@ -11,13 +11,14 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:public-mirror": "tsc -b && node scripts/build-public-mirror.mjs",
+    "build:pages": "tsc -b && node scripts/build-pages.mjs",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
     "preview": "vite preview",
     "security:secrets": "node scripts/check-secrets.mjs",
-    "quality": "npm run lint && npm test && npm run build && npm run build:public-mirror && npm run security:secrets && npm run security:secrets -- --dir public-mirror"
+    "quality": "npm run lint && npm test && npm run build && npm run build:public-mirror && npm run build:pages && npm run security:secrets && npm run security:secrets -- --dir public-mirror && npm run security:secrets -- --dir pages-dist"
   },
   "dependencies": {
     "react": "19.1.1",

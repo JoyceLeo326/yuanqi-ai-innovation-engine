@@ -5,9 +5,17 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const output = resolve(root, 'public-mirror')
-const publicUrl = 'https://joyceleo326.github.io/liujiarui-product-lab/mirrors/yuanqi-ai-innovation-engine'
-const portfolioUrl = 'https://joyceleo326.github.io/liujiarui-product-lab/'
+const outputName = process.env.PUBLIC_MIRROR_OUTPUT || 'public-mirror'
+const output = resolve(root, outputName)
+const publicUrl = process.env.PUBLIC_MIRROR_URL
+  || 'https://joyceleo326.github.io/liujiarui-product-lab/mirrors/yuanqi-ai-innovation-engine'
+const repositoryUrl = 'https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine'
+const repositoryLink = process.env.PUBLIC_MIRROR_REPOSITORY_LINK
+  || 'https://joyceleo326.github.io/liujiarui-product-lab/'
+const publicPath = process.env.PUBLIC_MIRROR_PATH
+  || '/liujiarui-product-lab/mirrors/yuanqi-ai-innovation-engine/'
+const sourceVisibility = process.env.PUBLIC_MIRROR_SOURCE_VISIBILITY || 'private'
+const usePortfolioCopy = process.env.PUBLIC_MIRROR_PORTFOLIO_COPY !== 'false'
 
 await build({
   root,
@@ -35,15 +43,19 @@ for (const file of initialFiles) {
   const extension = file.slice(file.lastIndexOf('.')).toLowerCase()
   if (!textExtensions.has(extension)) continue
   const original = await readFile(file, 'utf8')
-  const sanitized = original
+  let sanitized = original
     .replaceAll('https://yuanqi-ai-innovation-engine.vercel.app', publicUrl)
-    .replaceAll('https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine', portfolioUrl)
-    .replaceAll('GitHub 工程', '作品集入口')
-    .replaceAll('前端、测试和图片都能打开看，也能继续改', '从这里返回作品集，继续查看其他完整作品')
-    .replaceAll('查看代码', '返回作品集')
+    .replaceAll(repositoryUrl, repositoryLink)
+  if (usePortfolioCopy) {
+    sanitized = sanitized
+      .replaceAll('GitHub 工程', '作品集入口')
+      .replaceAll('前端、测试和图片都能打开看，也能继续改', '从这里返回作品集，继续查看其他完整作品')
+      .replaceAll('查看代码', '返回作品集')
+  }
   if (sanitized !== original) await writeFile(file, sanitized, 'utf8')
 }
 
+await writeFile(resolve(output, '.nojekyll'), '', 'utf8')
 const files = await walk(output)
 const inventory = []
 for (const file of files) {
@@ -61,11 +73,11 @@ await writeFile(resolve(output, 'mirror-manifest.json'), `${JSON.stringify({
   kind: 'compiled-static-experience',
   entry: 'index.html',
   assetBase: './',
-  publicPath: '/liujiarui-product-lab/mirrors/yuanqi-ai-innovation-engine/',
-  sourceVisibility: 'private',
+  publicPath,
+  sourceVisibility,
   includes: ['compiled client application', 'local product and story media'],
   excludes: ['source files', 'git history', 'environment files', 'server code', 'credentials'],
   files: inventory,
 }, null, 2)}\n`, 'utf8')
 
-console.log(`Public mirror built with ${inventory.length} verified static files.`)
+console.log(`Public mirror built in ${outputName} with ${inventory.length} verified static files.`)
