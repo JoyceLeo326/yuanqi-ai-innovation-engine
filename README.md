@@ -11,6 +11,7 @@ Joyce 没有先问“还能做一瓶什么饮料”。她先看见三个具体�
 ## 现在就看
 
 - 在线作品：[轻气候完整体验](https://yuanqi-ai-innovation-engine.vercel.app/)
+- 备用入口：[GitHub Pages](https://joyceleo326.github.io/yuanqi-ai-innovation-engine/)
 - 源码与实现：[JoyceLeo326/yuanqi-ai-innovation-engine](https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine)
 - 飞书共创：[轻气候共创文档](https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc)
 
@@ -70,6 +71,14 @@ npm run build:public-mirror
 ```
 
 输出位于 `public-mirror/`，入口与全部运行时资源使用相对路径；`mirror-manifest.json` 记录公开边界和每个文件的 SHA-256。
+
+生成 GitHub Pages 备用入口：
+
+```bash
+npm run build:pages
+```
+
+输出位于 `pages-dist/`。每次合并到 `main` 后，Pages 工作流会重新执行测试、构建与密钥检查，再发布同一份静态产品体验。
 
 ## 构建与部署
 

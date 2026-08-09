@@ -1,6 +1,7 @@
 node_modules/
 dist/
 public-mirror/
+pages-dist/
 coverage/
 .vite/
 .worktrees/
