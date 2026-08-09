@@ -10,12 +10,12 @@ Joyce 没有先问“还能做一瓶什么饮料”。她先看见三个具体�
 
 ## 现在就看
 
-- 在线作品：[轻气候完整体验](https://yuanqi-ai-innovation-engine.vercel.app/)
-- 备用入口：[GitHub Pages](https://joyceleo326.github.io/yuanqi-ai-innovation-engine/)
+- 在线作品：[轻气候完整体验](https://joyceleo326.github.io/yuanqi-ai-innovation-engine/)
+- 备用入口：[Vercel](https://yuanqi-ai-innovation-engine.vercel.app/)
 - 源码与实现：[JoyceLeo326/yuanqi-ai-innovation-engine](https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine)
 - 飞书共创：[轻气候共创文档](https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc)
 
-页面打开后会直接进入完整旅程。Vercel 入口运行编译后的静态客户端，不包含服务端函数、环境文件或项目凭据。
+页面打开后会直接进入完整旅程：先写下此刻的场景，再比较三条方向、亲自确认并留下试饮反馈。
 
 ## 三瓶饮料，三种生活天气
 
