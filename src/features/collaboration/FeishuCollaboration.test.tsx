@@ -30,12 +30,12 @@ describe('FeishuCollaboration', () => {
     expect(screen.queryByText(/48 人|240 人|流程演示|不会真的写进飞书/)).not.toBeInTheDocument()
   })
 
-  it('keeps Joyce and Jerry responsibilities and the complete delivery map visible', () => {
+  it('keeps Joyce responsibilities and the complete delivery map visible', () => {
     render(<AppStateProvider><FeishuCollaboration /></AppStateProvider>)
 
-    const sharedWork = screen.getByRole('region', { name: 'Joyce 和 Jerry，接下来怎么接力' })
-    expect(within(sharedWork).getByText('JOYCE')).toBeInTheDocument()
-    expect(within(sharedWork).getByText('JERRY')).toBeInTheDocument()
+    const sharedWork = screen.getByRole('region', { name: 'Joyce，接下来怎么把它继续做下去' })
+    expect(within(sharedWork).getByText('JOYCE / RESEARCH')).toBeInTheDocument()
+    expect(within(sharedWork).getByText('JOYCE / PRODUCT')).toBeInTheDocument()
     expect(within(sharedWork).getByText('研究、连接、把依据说清楚')).toBeInTheDocument()
     expect(within(sharedWork).getByText('体验、实现、把产品做得好用')).toBeInTheDocument()
     expect(within(sharedWork).getAllByRole('img', { name: /完整瓶身概念设计/ })).toHaveLength(3)

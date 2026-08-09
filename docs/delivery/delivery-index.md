@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 完整作品 | https://yuanqi-ai-innovation-engine.vercel.app | 评审与公开体验 |
 | GitHub | https://github.com/JoyceLeo326/yuanqi-ai-innovation-engine | 源码、资产与版本 |
-| 飞书共创 | https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc | Joyce × Jerry 继续协作 |
+| 飞书共创 | https://my.feishu.cn/wiki/Dtq4wRQfViMRFGkbwlFc1lfEnEc | Joyce 继续整理与迭代 |
 
 ## 交付文档
 
