@@ -10,6 +10,17 @@ export const workspaces = [
 
 export type WorkspaceId = (typeof workspaces)[number]['id']
 
+export function getWorkspaceFromHash(hash: string): WorkspaceId {
+  const workspaceId = hash.replace(/^#/, '')
+  return workspaces.some((workspace) => workspace.id === workspaceId)
+    ? workspaceId as WorkspaceId
+    : 'overview'
+}
+
+export function getWorkspaceHash(workspaceId: WorkspaceId) {
+  return workspaceId === 'overview' ? '' : `#${workspaceId}`
+}
+
 export function getWorkspace(workspaceId: WorkspaceId) {
   return workspaces.find((workspace) => workspace.id === workspaceId) ?? workspaces[0]
 }

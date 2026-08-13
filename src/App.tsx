@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { LightClimateMark } from './components/BrandMarks'
 import { ProductConcept } from './features/concepts/ProductConcept'
@@ -9,14 +9,41 @@ import { FirstRoundValidation } from './features/validation/FirstRoundValidation
 import { FeishuCollaboration } from './features/collaboration/FeishuCollaboration'
 import { VisualChapterProvider } from './features/gallery/VisualChapterGallery'
 import { OverviewDashboard } from './features/overview/OverviewDashboard'
-import { getWorkspace, workspaces, type WorkspaceId } from './navigation/workspaces'
+import {
+  getWorkspace,
+  getWorkspaceFromHash,
+  getWorkspaceHash,
+  workspaces,
+  type WorkspaceId,
+} from './navigation/workspaces'
 import { AppStateProvider, useAppState } from './state/AppStateContext'
 import './styles.css'
 
 function AppShell() {
-  const [activeWorkspace, setActiveWorkspace] = useState<WorkspaceId>('overview')
+  const [activeWorkspace, setActiveWorkspace] = useState<WorkspaceId>(() => getWorkspaceFromHash(window.location.hash))
   const { candidates } = useAppState()
   const active = getWorkspace(activeWorkspace)
+
+  useEffect(() => {
+    function restoreWorkspaceFromUrl() {
+      setActiveWorkspace(getWorkspaceFromHash(window.location.hash))
+    }
+
+    window.addEventListener('hashchange', restoreWorkspaceFromUrl)
+    window.addEventListener('popstate', restoreWorkspaceFromUrl)
+    return () => {
+      window.removeEventListener('hashchange', restoreWorkspaceFromUrl)
+      window.removeEventListener('popstate', restoreWorkspaceFromUrl)
+    }
+  }, [])
+
+  function openWorkspace(workspaceId: WorkspaceId) {
+    const nextHash = getWorkspaceHash(workspaceId)
+    if (window.location.hash !== nextHash) {
+      window.history.pushState({}, '', `${window.location.pathname}${window.location.search}${nextHash}`)
+    }
+    setActiveWorkspace(workspaceId)
+  }
 
   return (
     <div className="app-shell">
@@ -38,8 +65,9 @@ function AppShell() {
               <button
                 aria-current={activeWorkspace === workspace.id ? 'page' : undefined}
                 className="nav-item"
+                data-workspace={workspace.id}
                 key={workspace.id}
-                onClick={() => setActiveWorkspace(workspace.id)}
+                onClick={() => openWorkspace(workspace.id)}
                 type="button"
               >
                 <span aria-hidden="true" className="nav-index">
@@ -64,10 +92,10 @@ function AppShell() {
 
           {active.id === 'overview' ? (
             <OverviewDashboard
-              onOpenFeishu={() => setActiveWorkspace('feishu')}
-              onOpenJury={() => setActiveWorkspace('jury')}
-              onOpenTrends={() => setActiveWorkspace('trends')}
-              onOpenValidation={() => setActiveWorkspace('validation')}
+              onOpenFeishu={() => openWorkspace('feishu')}
+              onOpenJury={() => openWorkspace('jury')}
+              onOpenTrends={() => openWorkspace('trends')}
+              onOpenValidation={() => openWorkspace('validation')}
             />
           ) : active.id === 'trends' ? (
             <TrendInsights />

@@ -31,6 +31,8 @@ jobs:
         run: npm test
       - name: Build Pages artifact
         run: npm run build:pages
+      - name: Verify desktop and mobile product journey
+        run: npm run test:journey:pages
       - name: Scan source for credentials
         run: npm run security:secrets
       - name: Scan Pages artifact for credentials

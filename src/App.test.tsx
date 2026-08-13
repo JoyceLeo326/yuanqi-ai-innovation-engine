@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import App from './App'
 
@@ -15,6 +15,8 @@ const workspaces = [
 ] as const
 
 describe('App shell', () => {
+  afterEach(() => window.history.replaceState({}, '', '/'))
+
   it('shows all seven workspaces and opens on the overview', () => {
     render(<App />)
 
@@ -49,6 +51,23 @@ describe('App shell', () => {
 
     expect(screen.getByRole('heading', { name: '让好想法，在同一份文档里继续长' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '回到飞书' })).toHaveAttribute('aria-current', 'page')
+    expect(window.location.hash).toBe('#feishu')
+  })
+
+  it('opens a copied workspace link and keeps browser navigation meaningful', async () => {
+    window.history.replaceState({}, '', '/#validation')
+    const user = userEvent.setup()
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: '把第一口，交给真的人' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '听听 AI' }))
+    expect(window.location.hash).toBe('#jury')
+    expect(screen.getByRole('heading', { name: '同一瓶，听见九种生活' })).toBeInTheDocument()
+
+    window.history.back()
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: '把第一口，交给真的人' })).toBeInTheDocument()
+    })
   })
 
   it('hands the climate story to the AI jury without leaving the guided flow early', async () => {
