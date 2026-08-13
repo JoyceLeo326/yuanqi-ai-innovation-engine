@@ -7501,7 +7501,7 @@ body {
 .climate-mission-intro { position: relative; z-index: 1; align-self: center; }
 .climate-mission-intro .eyebrow { color: #38614e; }
 .climate-mission-intro h2 { margin: 0.6rem 0 1rem; color: #0b1e18; font-size: clamp(2.5rem, 4.8vw, 5.1rem); letter-spacing: -0.075em; line-height: 0.92; }
-.climate-mission-intro > p { max-width: 29rem; margin: 0; color: #496258; font-size: 0.76rem; line-height: 1.8; }
+.climate-mission-intro > p { max-width: 29rem; margin: 0; color: #496258; font-size: 0.78rem; line-height: 1.8; }
 .climate-mission-state-visual {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -7522,7 +7522,7 @@ body {
   border-radius: 999px;
   color: #0b1e18;
   background: rgb(231 255 128 / 88%);
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   font-weight: 850;
   backdrop-filter: blur(8px);
 }
@@ -7538,7 +7538,7 @@ body {
   background: rgb(255 255 255 / 58%);
 }
 
-.climate-mission-form label { display: grid; gap: 0.36rem; color: #355246; font-size: 0.62rem; font-weight: 800; }
+.climate-mission-form label { display: grid; gap: 0.36rem; color: #355246; font-size: 0.75rem; font-weight: 800; }
 .climate-mission-form input,
 .climate-mission-form select {
   width: 100%;
@@ -7550,7 +7550,7 @@ body {
   color: #11251c;
   background-color: rgb(255 255 255 / 82%);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 .climate-mission-form select { padding-right: 2rem; }
@@ -7570,9 +7570,9 @@ body {
   background-size: 100% 28px;
   box-shadow: 0 18px 40px rgb(8 35 26 / 22%);
 }
-.climate-mission-ticket { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #d7f657; font-family: var(--font-mono); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; }
+.climate-mission-ticket { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #d7f657; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; }
 .climate-mission-ticket small { color: #91b5a5; font-size: inherit; }
-.climate-mission-story { margin: 1rem 0; color: #b7cec4; font-size: 0.69rem; line-height: 1.75; }
+.climate-mission-story { margin: 1rem 0; color: #b7cec4; font-size: 0.78rem; line-height: 1.75; }
 .climate-mission-choice { padding: 1rem; border-left: 3px solid #d7f657; border-radius: 0 13px 13px 0; background: rgb(215 246 87 / 8%); }
 .climate-mission-choice > span { color: #88a99a; font-size: 0.58rem; font-weight: 800; }
 .climate-mission-choice > strong { display: block; margin-top: 0.3rem; color: #f5ffe3; font-size: clamp(1.2rem, 2vw, 1.75rem); letter-spacing: -0.045em; }
@@ -7580,15 +7580,15 @@ body {
 .climate-mission-result dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0.8rem 0 0; border-top: 1px solid #254237; }
 .climate-mission-result dl > div { padding: 0.72rem 0.6rem 0.72rem 0; border-bottom: 1px solid #254237; }
 .climate-mission-result dl > div:nth-child(even) { padding-right: 0; padding-left: 0.6rem; border-left: 1px solid #254237; }
-.climate-mission-result dt { color: #d7f657; font-family: var(--font-mono); font-size: 0.52rem; font-weight: 800; }
-.climate-mission-result dd { margin: 0.32rem 0 0; color: #a4bdb2; font-size: 0.6rem; line-height: 1.58; }
+.climate-mission-result dt { color: #d7f657; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 800; }
+.climate-mission-result dd { margin: 0.32rem 0 0; color: #a4bdb2; font-size: 0.75rem; line-height: 1.58; }
 .climate-mission-comparison-visual { position: relative; aspect-ratio: 16 / 7; margin: 0.9rem 0; overflow: hidden; border: 1px solid #315548; border-radius: 15px; background: #10251d; }
 .climate-mission-comparison-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .climate-mission-comparison-visual figcaption { right: auto; left: 0.7rem; max-width: calc(100% - 1.4rem); }
 .climate-candidate-list,
 .climate-mission-feedback fieldset { display: grid; gap: 0.58rem; margin: 0; padding: 0; border: 0; }
 .climate-candidate-list legend,
-.climate-mission-feedback legend { margin-bottom: 0.2rem; color: #d7f657; font-family: var(--font-mono); font-size: 0.58rem; font-weight: 850; }
+.climate-mission-feedback legend { margin-bottom: 0.2rem; color: #d7f657; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 850; }
 .climate-candidate-list > label {
   position: relative;
   display: grid;
@@ -7608,27 +7608,27 @@ body {
 .climate-candidate-list input { width: 1rem; height: 1rem; margin: 0.16rem 0 0; accent-color: #d7f657; }
 .climate-candidate-copy { display: grid; gap: 0.34rem; min-width: 0; }
 .climate-candidate-copy b { color: #f0fbf5; font-size: 0.78rem; }
-.climate-candidate-copy small { color: #d7f657; font-size: 0.55rem; }
+.climate-candidate-copy small { color: #d7f657; font-size: 0.75rem; }
 .climate-candidate-copy p,
-.climate-candidate-copy em { margin: 0; color: #9ab5aa; font-size: 0.58rem; line-height: 1.55; }
+.climate-candidate-copy em { margin: 0; color: #9ab5aa; font-size: 0.75rem; line-height: 1.55; }
 .climate-candidate-copy em { color: #78978a; font-style: normal; }
 .climate-candidate-score { display: grid; justify-items: end; color: #f2ffe8; font-family: var(--font-mono); font-size: 1rem; font-weight: 850; }
-.climate-candidate-score small { color: #728f82; font-size: 0.48rem; font-weight: 700; }
-.climate-candidate-list > label > strong { position: absolute; top: -1px; right: 0.8rem; padding: 0.24rem 0.45rem; border-radius: 0 0 7px 7px; color: #10241b; background: #d7f657; font-size: 0.46rem; }
+.climate-candidate-score small { color: #728f82; font-size: 0.75rem; font-weight: 700; }
+.climate-candidate-list > label > strong { position: absolute; top: -1px; right: 0.8rem; padding: 0.24rem 0.45rem; border-radius: 0 0 7px 7px; color: #10241b; background: #d7f657; font-size: 0.75rem; }
 .climate-mission-selection { margin-top: 0.8rem; padding: 0.8rem; border: 1px solid #29483d; border-radius: 14px; background: #0a1915; }
-.climate-mission-selection > p { margin: 0; color: #b9d0c6; font-size: 0.6rem; line-height: 1.65; }
+.climate-mission-selection > p { margin: 0; color: #b9d0c6; font-size: 0.75rem; line-height: 1.65; }
 .climate-mission-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.85rem; }
-.climate-mission-actions button { min-height: 44px; padding: 0.65rem 0.9rem; border: 1px solid #47685b; border-radius: 999px; cursor: pointer; color: #d6e5de; background: transparent; font-size: 0.62rem; font-weight: 800; }
+.climate-mission-actions button { min-height: 44px; padding: 0.65rem 0.9rem; border: 1px solid #47685b; border-radius: 999px; cursor: pointer; color: #d6e5de; background: transparent; font-size: 0.75rem; font-weight: 800; }
 .climate-mission-actions button.primary { border-color: #d7f657; color: #10241b; background: #d7f657; }
 .climate-mission-actions button:hover { transform: translateY(-1px); }
 .climate-mission-actions button:disabled,
 .climate-mission-feedback button:disabled { border-color: #2b443a; color: #61776e; background: #14261f; cursor: not-allowed; transform: none; }
 .climate-mission-feedback { margin-top: 0.8rem; }
-.climate-mission-feedback label { display: flex; min-height: 44px; align-items: center; gap: 0.55rem; padding: 0.58rem 0.68rem; border: 1px solid #29483d; border-radius: 12px; color: #a9c1b7; background: rgb(18 43 34 / 70%); font-size: 0.58rem; cursor: pointer; }
+.climate-mission-feedback label { display: flex; min-height: 44px; align-items: center; gap: 0.55rem; padding: 0.58rem 0.68rem; border: 1px solid #29483d; border-radius: 12px; color: #a9c1b7; background: rgb(18 43 34 / 70%); font-size: 0.75rem; cursor: pointer; }
 .climate-mission-feedback label:has(input:checked) { border-color: #d7f657; color: #f0fbf5; }
 .climate-mission-feedback input { width: 1rem; height: 1rem; margin: 0; accent-color: #d7f657; }
-.climate-mission-feedback button { min-height: 44px; padding: 0.65rem 0.9rem; border: 1px solid #d7f657; border-radius: 999px; color: #10241b; background: #d7f657; font-size: 0.62rem; font-weight: 850; cursor: pointer; }
-.climate-mission-status { min-height: 1.2rem; margin-top: 0.5rem; color: #728f82; font-size: 0.55rem; }
+.climate-mission-feedback button { min-height: 44px; padding: 0.65rem 0.9rem; border: 1px solid #d7f657; border-radius: 999px; color: #10241b; background: #d7f657; font-size: 0.75rem; font-weight: 850; cursor: pointer; }
+.climate-mission-status { min-height: 1.2rem; margin-top: 0.5rem; color: #728f82; font-size: 0.75rem; }
 
 @media (max-width: 1180px) {
   .climate-mission-card { grid-template-columns: 1fr; }

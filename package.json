@@ -16,9 +16,11 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
+    "test:journey": "node scripts/verify-product-journey.mjs dist",
+    "test:journey:pages": "node scripts/verify-product-journey.mjs pages-dist",
     "preview": "vite preview",
     "security:secrets": "node scripts/check-secrets.mjs",
-    "quality": "npm run lint && npm test && npm run build && npm run build:public-mirror && npm run build:pages && npm run security:secrets && npm run security:secrets -- --dir public-mirror && npm run security:secrets -- --dir pages-dist"
+    "quality": "npm run lint && npm test && npm run build && npm run test:journey && npm run build:public-mirror && npm run build:pages && npm run test:journey:pages && npm run security:secrets && npm run security:secrets -- --dir public-mirror && npm run security:secrets -- --dir pages-dist"
   },
   "dependencies": {
     "react": "19.1.1",

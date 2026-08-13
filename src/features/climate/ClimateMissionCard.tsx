@@ -158,7 +158,7 @@ export function ClimateMissionCard({ onChooseProfile, onOpenValidation }: Climat
         }
 
   return (
-    <section aria-label="我的今日气候坐标" className="climate-mission-card">
+    <section aria-label="我的今日气候坐标" className="climate-mission-card" data-mission-card>
       <div className="climate-mission-intro">
         <p className="eyebrow">TODAY / CITY WEATHER / ROUND {String(journey.round).padStart(2, '0')}</p>
         <h2>先说说今天，<br />再确认一瓶。</h2>
@@ -170,7 +170,7 @@ export function ClimateMissionCard({ onChooseProfile, onOpenValidation }: Climat
       </div>
 
       <div className="climate-mission-workbench">
-        <form className="climate-mission-form">
+        <form className="climate-mission-form" data-mission-form>
           <label>
             <span>今天怎么称呼你</span>
             <input maxLength={20} name="name" onChange={handleChange} value={journey.profile.name} />
@@ -214,7 +214,7 @@ export function ClimateMissionCard({ onChooseProfile, onOpenValidation }: Climat
           <fieldset className="climate-candidate-list">
             <legend>选择一条路线</legend>
             {mission.candidates.map((candidate) => (
-              <label className={journey.selectedProfileId === candidate.profileId ? 'is-selected' : ''} key={candidate.profileId}>
+              <label className={journey.selectedProfileId === candidate.profileId ? 'is-selected' : ''} data-mission-candidate={candidate.profileId} key={candidate.profileId}>
                 <input
                   aria-label={`选择${candidate.name}`}
                   checked={journey.selectedProfileId === candidate.profileId}
@@ -242,13 +242,13 @@ export function ClimateMissionCard({ onChooseProfile, onOpenValidation }: Climat
                 : `已选择“${selectedCandidate.name}”，请确认后再生成交付。`
               : `当前推荐“${mission.candidates[0].name}”，仍需由你选择。`}</p>
             <div className="climate-mission-actions">
-              <button disabled={!selectedCandidate || journey.confirmed} onClick={handleConfirm} type="button">确认这条路线</button>
-              <button disabled={!journey.confirmed} onClick={handleDownload} type="button">下载今日决策卡</button>
-              <button className="primary" disabled={!journey.confirmed} onClick={onOpenValidation} type="button">带着确认路线去试喝</button>
+              <button data-mission-confirm disabled={!selectedCandidate || journey.confirmed} onClick={handleConfirm} type="button">确认这条路线</button>
+              <button data-mission-download disabled={!journey.confirmed} onClick={handleDownload} type="button">下载今日决策卡</button>
+              <button className="primary" data-mission-validation disabled={!journey.confirmed} onClick={onOpenValidation} type="button">带着确认路线去试喝</button>
             </div>
           </div>
 
-          <form className="climate-mission-feedback" onSubmit={handleFeedback}>
+          <form className="climate-mission-feedback" data-mission-feedback onSubmit={handleFeedback}>
             <fieldset disabled={!journey.confirmed}>
               <legend>试饮后，哪项具体反馈要进入下一轮？</legend>
               {climateMissionOptions.feedback.map((option) => (
